@@ -50,8 +50,9 @@ Ninguna nueva: cambian Presupuesto (los ingresos y sus totales), Cobrar e Inicio
 3. [x] **La app** (2026-12-11): Presupuesto, Cobrar, Inicio y los totales. Con la copia de
    la nube en local, diciembre se arregló como lo hará el autor: Cobrar propone lo que
    falta, avisa de lo que pasa de lo esperado y, con el plan subido, lo propone solo.
-4. [ ] **Diciembre:** subir lo esperado y el plan, y la segunda parte como cobro, desde la
-   app.
+4. [x] **Diciembre** (2026-12-11, desde la app, por el autor): lo esperado y el plan subidos,
+   y la segunda parte como cobro. El ingreso queda ✅ con sus dos cobros, cada uno con su
+   tasa, y el mes cuadra.
 5. [ ] **En los teléfonos.**
 
 Cada paso termina con su commit y con un push, para probarlo en el teléfono.
