@@ -1,6 +1,6 @@
 # Estado
 
-## Ahora: M15 · Registrar desde una captura, y M14 en los teléfonos
+## Ahora: ningún módulo en curso
 
 El **2026-11-01 fue el corte**: octubre se terminó en el Excel, la base se recargó una
 última vez (todo hasta octubre, y el presupuesto y las deudas de noviembre), con los 468
@@ -8,13 +8,8 @@ saldos iguales al Excel, y desde ese día la fuente es la app. El Excel se jubil
 libros quedan en `privado/excels/` como histórico. Lo registrado en la app hasta octubre
 ya estaba en el Excel; su copia está en `privado/respaldos/`.
 
-M14 sale otra vez del uso: «Todo» en Mover, el teclado que se abre solo al volver a la
-app, las fuentes y las acciones del plan, y cuánto pone cada fuente en un sobre que tiene
-dos. Está construido y en la nube; falta usarlo en los teléfonos, su paso 6. Su plan:
-`docs/modulos/M14-lo-que-pidio-el-uso-ii.md`.
-
-Mientras tanto, M15: leer la captura del pago, o la foto de una factura, en el propio
-teléfono y rellenar Registrar. Su plan: `docs/modulos/M15-registrar-desde-una-captura.md`.
+M14 y M15 se cerraron el 2026-12-11: los dos se usan a diario. El siguiente sale del uso,
+como M13 y M14, y se conversa antes de construirlo.
 
 Desde el corte, la marca está puesta (la recarga se niega), lo importado se corrige como
 lo demás, los meses se cierran solos el día 5 del siguiente (`R21`) y hay copias de la base
@@ -32,8 +27,10 @@ Histórico el 2026-10-15 (`docs/modulos/M1-historico.md`), M2 · Inicio y cuenta
 M9 · Cobros y reparto, M10 · El mes y M11 · Sobres y cuentas el 2026-11-01
 (`docs/modulos/M8-entre-sobres-y-cuentas.md`, `M9-cobros-y-reparto.md`, `M10-el-mes.md` y
 `M11-sobres-y-cuentas.md`), M12 · Después del corte el 2026-11-07
-(`docs/modulos/M12-despues-del-corte.md`), y M13 · Lo que pidió el uso el 2026-11-15
-(`docs/modulos/M13-lo-que-pidio-el-uso.md`).
+(`docs/modulos/M12-despues-del-corte.md`), M13 · Lo que pidió el uso el 2026-11-15
+(`docs/modulos/M13-lo-que-pidio-el-uso.md`), y M14 · Lo que pidió el uso, II y M15 ·
+Registrar desde una captura el 2026-12-11 (`docs/modulos/M14-lo-que-pidio-el-uso-ii.md` y
+`M15-registrar-desde-una-captura.md`).
 
 ## Cómo se publica
 

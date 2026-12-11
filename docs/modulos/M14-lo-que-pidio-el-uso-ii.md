@@ -1,6 +1,7 @@
 # M14 · Lo que pidió el uso, II
 
-- **Estado:** en curso (desde 2026-11-15). El plan está aprobado.
+- **Estado:** cerrado el 2026-12-11 (empezó el 2026-11-15). Congelado: lo que siga vigente
+  vive en `docs/DOMINIO.md` (`R22`), `docs/DESIGN_SYSTEM.md` y el código.
 - **Objetivo:** lo que salió de dos semanas de uso: mover todo lo de un sobre sin escribir
   la cifra, que el teclado no se abra solo al volver a la app, que la fuente de fondos no
   ignore un ingreso sin avisar, que las acciones del plan no salten al elegir una, y que
@@ -71,7 +72,7 @@ Ninguna nueva: cambian Mover, el plan (Presupuesto y su edición) y Cobrar.
 5. [x] **La parte de cada fuente** (2026-11-15): deducirla, enseñarla en el plan y en su
    editor, y usarla en Cobrar (`R22`). Con la copia de la nube, cobrar el Bono propone lo
    que se corrigió a mano.
-6. [ ] **En los teléfonos.**
+6. [x] **En los teléfonos** (2026-12-11): lo usan a diario desde que se publicó.
 
 Cada paso termina con su commit y con un push, para probarlo en el teléfono.
 

@@ -1,6 +1,7 @@
 # M15 · Registrar desde una captura
 
-- **Estado:** en curso (desde 2026-11-15). El plan está aprobado.
+- **Estado:** cerrado el 2026-12-11 (empezó el 2026-11-15). Congelado: lo que siga vigente
+  vive en el ADR 0010, `docs/DESIGN_SYSTEM.md`, el código y las migraciones.
 - **Objetivo:** registrar un gasto desde la captura del pago, o desde la foto de una
   factura, sin copiar a mano lo que ya dice: la app lee la imagen en el propio teléfono y
   rellena Registrar; la persona revisa, elige el sobre y guarda.
@@ -76,7 +77,8 @@ Ninguna nueva: cambian Registrar y la ficha de cada cuenta en Ajustes.
    Agrandar la foto no la leyó mejor: cada tamaño confundía otra cifra. Una foto girada no
    se lee y tardaba 25 s en un teléfono: ahora una foto no se relee entera, que era lo
    lento, y mientras lee se puede «Dejar de leer».
-6. [ ] **En los teléfonos.**
+6. [x] **En los teléfonos** (2026-12-11): lo usan a diario, con las pistas de las cinco
+   cuentas desde las que se paga puestas en Ajustes.
 
 Cada paso termina con su commit y con un push, para probarlo en el teléfono.
 
