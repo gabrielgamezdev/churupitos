@@ -1,6 +1,6 @@
 # Estado
 
-## Ahora: ningún módulo en curso
+## Ahora: M16 · Cobros en partes
 
 El **2026-11-01 fue el corte**: octubre se terminó en el Excel, la base se recargó una
 última vez (todo hasta octubre, y el presupuesto y las deudas de noviembre), con los 468
@@ -8,8 +8,8 @@ saldos iguales al Excel, y desde ese día la fuente es la app. El Excel se jubil
 libros quedan en `privado/excels/` como histórico. Lo registrado en la app hasta octubre
 ya estaba en el Excel; su copia está en `privado/respaldos/`.
 
-M14 y M15 se cerraron el 2026-12-11: los dos se usan a diario. El siguiente sale del uso,
-como M13 y M14, y se conversa antes de construirlo.
+M16 sale del uso: en diciembre un ingreso llegó en dos partes, y la app solo admitía un
+cobro por ingreso. Su plan: `docs/modulos/M16-cobros-en-partes.md`.
 
 Desde el corte, la marca está puesta (la recarga se niega), lo importado se corrige como
 lo demás, los meses se cierran solos el día 5 del siguiente (`R21`) y hay copias de la base
@@ -60,6 +60,7 @@ dispara una sola CI y un solo despliegue. Las migraciones van a la nube a mano
 | M13 | Lo que pidió el uso | Lo que le falta a cada sobre, comisiones sueltas y pagar una deuda en un paso | Lo usan a diario |
 | M14 | Lo que pidió el uso, II | «Todo» en Mover, el teclado al volver, las fuentes y las acciones del plan, y la parte de cada fuente | Lo usan a diario |
 | M15 | Registrar desde una captura | Rellenar monto, fecha, cuenta y concepto leyendo una captura o la foto de una factura en el propio teléfono | Ídem, si en los teléfonos va rápido |
+| M16 | Cobros en partes | Un ingreso esperado se cobra en varias partes, cada una con su tasa, y dice cuánto falta | Lo usan a diario |
 
 ## Decisiones ya tomadas — no volver a preguntarlas
 
