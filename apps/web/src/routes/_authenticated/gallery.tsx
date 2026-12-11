@@ -442,42 +442,39 @@ function GalleryPage() {
 
         <Section
           title="Ingresos del mes"
-          description="Los totales, como las filas «Total» del Excel. Al tocar un ingreso cobrado se despliega su reparto."
+          description="Los totales, como las filas «Total» del Excel. Al tocar un ingreso con cobros se despliega su reparto; uno a medias dice cuánto falta y ofrece «Cobrar»."
         >
           <BudgetTotals
             items={[
-              { label: "Se espera", cents: 17000 },
-              { label: "Cobrado", cents: 15000 },
-              { label: "Falta", cents: 2000 },
+              { label: "Se espera", cents: 21000 },
+              { label: "Cobrado", cents: 17500 },
+              { label: "Falta", cents: 3500 },
             ]}
-            progress={{ label: "Cobrado", cents: 15000, of: 17000 }}
+            progress={{ label: "Cobrado", cents: 17500, of: 21000 }}
           />
           <List>
-            {SAMPLE_INCOMES.map((income) => {
-              const operation = income.receipt && SAMPLE_OPERATIONS[income.receipt.operationId];
-              return (
-                <IncomeRow
-                  key={income.id}
-                  income={income}
-                  accountName={
-                    income.receipt
-                      ? SAMPLE_ACCOUNT_BY_ID[
-                          income.receipt.accountId as keyof typeof SAMPLE_ACCOUNT_BY_ID
-                        ]?.name
-                      : undefined
-                  }
-                  detail={
+            {SAMPLE_INCOMES.map((income) => (
+              <IncomeRow
+                key={income.id}
+                income={income}
+                accountNameOf={(accountId) =>
+                  SAMPLE_ACCOUNT_BY_ID[accountId as keyof typeof SAMPLE_ACCOUNT_BY_ID]?.name
+                }
+                detail={income.receipts.map((receipt) => {
+                  const operation = SAMPLE_OPERATIONS[receipt.operationId];
+                  return (
                     operation && (
                       <OperationEntries
+                        key={receipt.operationId}
                         operation={operation}
                         accountById={SAMPLE_ACCOUNT_BY_ID}
                         envelopeById={SAMPLE_ENVELOPE_BY_ID}
                       />
                     )
-                  }
-                />
-              );
-            })}
+                  );
+                })}
+              />
+            ))}
           </List>
         </Section>
 

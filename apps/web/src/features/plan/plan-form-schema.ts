@@ -82,7 +82,8 @@ export function planFromMonth(
       name: income.name,
       emoji: income.emoji,
       usd: amountInputText(income.expectedUsdCents),
-      received: income.receipt !== null,
+      // Con un cobro, aunque sea una parte, no se quita (R19).
+      received: income.receipts.length > 0,
     })),
     lines: [...lines]
       .sort((a, b) => at(a.envelopeId) - at(b.envelopeId))

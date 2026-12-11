@@ -1,3 +1,4 @@
+import type { ExpectedIncome } from "@/features/budget/queries";
 import { z } from "zod";
 
 import { amountInputText, parseAmountInput } from "@/lib/amount-input";
@@ -140,21 +141,26 @@ export function receiptEntries(
   return entries;
 }
 
-// Un formulario vacío: los dólares esperados ya puestos y el reparto propuesto desde el
-// plan (o una línea en blanco si el plan no dice nada de este ingreso).
+// Un formulario vacío: los dólares que faltan del ingreso ya puestos (todo lo esperado, en
+// el primer cobro) y el reparto propuesto desde el plan, o una línea en blanco si el plan no
+// dice nada de este ingreso. El concepto, el nombre del ingreso o, en una parte que no es la
+// primera, cuál es (M16).
 export function emptyReceiveForm(options: {
   accountId: string;
   day: string;
   incomeName: string;
-  expectedUsdCents: number;
+  pendingUsdCents: number;
+  // Cuántos cobros tiene ya el ingreso.
+  partsBefore?: number;
   proposal: AllocationLine[];
 }): ReceiveFormValues {
+  const part = (options.partsBefore ?? 0) + 1;
   return {
     accountId: options.accountId,
     received: "",
-    usd: amountInputText(options.expectedUsdCents),
+    usd: amountInputText(options.pendingUsdCents),
     day: options.day,
-    description: options.incomeName,
+    description: part > 1 ? `${options.incomeName}, parte ${part}` : options.incomeName,
     lines:
       options.proposal.length > 0
         ? options.proposal.map((line) => ({
@@ -203,5 +209,32 @@ export function receiveFormValues(operation: {
       amount: fee ? amountInputText(fee.amountCents) : "",
       description: fee?.description || FEE_DESCRIPTION,
     },
+  };
+}
+
+export type IncomeToReceive = {
+  id: string;
+  month: string;
+  name: string;
+  emoji: string | null;
+  expectedUsdCents: number;
+  // Lo que ya llegó en sus otros cobros (M16): al corregir uno, sin contar ese.
+  receivedBeforeUsdCents: number;
+};
+
+// El ingreso como lo necesita Cobrar; al corregir un cobro, sin contar ese en lo que llegó.
+export function toReceive(
+  income: ExpectedIncome & { month: string },
+  correcting?: string,
+): IncomeToReceive {
+  return {
+    id: income.id,
+    month: income.month,
+    name: income.name,
+    emoji: income.emoji,
+    expectedUsdCents: income.expectedUsdCents,
+    receivedBeforeUsdCents: income.receipts
+      .filter((receipt) => receipt.operationId !== correcting)
+      .reduce((sum, receipt) => sum + receipt.usdCents, 0),
   };
 }

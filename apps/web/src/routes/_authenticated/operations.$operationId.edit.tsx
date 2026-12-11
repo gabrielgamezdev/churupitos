@@ -16,8 +16,12 @@ import { moveFormValues } from "@/features/operations/move-form-schema";
 import { OperationForm } from "@/features/operations/operation-form";
 import { operationFormValues } from "@/features/operations/operation-form-schema";
 import type { SaveOperationArgs } from "@/features/operations/save";
-import { ReceiveForm, type IncomeToReceive } from "@/features/receipts/receive-form";
-import { receiveFormValues } from "@/features/receipts/receive-form-schema";
+import { ReceiveForm } from "@/features/receipts/receive-form";
+import {
+  receiveFormValues,
+  toReceive,
+  type IncomeToReceive,
+} from "@/features/receipts/receive-form-schema";
 import type { SaveReceiptArgs } from "@/features/receipts/save";
 import { monthOf } from "@/lib/months";
 
@@ -109,7 +113,7 @@ function EditReceipt({
   return (
     <ReceiptForm
       operationId={operationId}
-      income={income.data}
+      income={toReceive(income.data, operationId)}
       plan={plan.data}
       operation={operation}
     />

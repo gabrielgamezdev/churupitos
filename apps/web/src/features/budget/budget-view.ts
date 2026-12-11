@@ -2,15 +2,20 @@ import type { Envelope } from "@/features/envelopes/queries";
 
 import type { BudgetChecks, BudgetLine, ExpectedIncome } from "./queries";
 
-// Los totales de los ingresos del mes, con las cuentas del Excel: lo cobrado suma lo
-// esperado de los ✅, y lo que falta, lo de los ⏳.
+// Lo que falta por cobrar de un ingreso: lo esperado menos lo que ya llegó en sus cobros
+// (M16). Lo que llegó de más no resta de otro.
+export const incomePendingUsdCents = (income: ExpectedIncome) =>
+  Math.max(income.expectedUsdCents - income.receivedUsdCents, 0);
+
+// Los totales de los ingresos del mes: lo cobrado suma lo que llegó en dólares, también de los
+// que van a medias, y lo que falta, lo que le falta a cada uno (M16).
 export function incomeTotals(incomes: ExpectedIncome[]) {
-  const sum = (list: ExpectedIncome[]) =>
-    list.reduce((total, income) => total + income.expectedUsdCents, 0);
+  const sum = (amount: (income: ExpectedIncome) => number) =>
+    incomes.reduce((total, income) => total + amount(income), 0);
   return {
-    expectedUsdCents: sum(incomes),
-    receivedUsdCents: sum(incomes.filter((income) => income.receipt)),
-    pendingUsdCents: sum(incomes.filter((income) => !income.receipt)),
+    expectedUsdCents: sum((income) => income.expectedUsdCents),
+    receivedUsdCents: sum((income) => income.receivedUsdCents),
+    pendingUsdCents: sum(incomePendingUsdCents),
   };
 }
 

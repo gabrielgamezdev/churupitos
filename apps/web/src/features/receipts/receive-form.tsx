@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery } from "@tanstack/react-query";
-import { X } from "lucide-react";
+import { TriangleAlert, X } from "lucide-react";
 import { useEffect, useMemo, useRef } from "react";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 
@@ -40,17 +40,10 @@ import {
   receiveFormSchema,
   receivePending,
   recognizedUsd,
+  type IncomeToReceive,
   type ReceiveFormValues,
 } from "./receive-form-schema";
 import { undoSavedReceipt, useSaveReceipt, type SaveReceiptArgs } from "./save";
-
-export type IncomeToReceive = {
-  id: string;
-  month: string;
-  name: string;
-  emoji: string | null;
-  expectedUsdCents: number;
-};
 
 interface ReceiveFormProps {
   // Lo pone quien abre el formulario, una sola vez: guardar dos veces no duplica (ADR 0008).
@@ -149,6 +142,10 @@ export function ReceiveForm({
     currency === "VES" && receivedCents !== null && usd !== null && usd > 0
       ? formatRate(receivedCents, usd)
       : null;
+  // Lo que faltaba antes de este cobro, y lo que quedará después (M16).
+  const before = income.receivedBeforeUsdCents;
+  const lackedBefore = Math.max(income.expectedUsdCents - before, 0);
+  const overExpected = usd !== null ? before + usd - income.expectedUsdCents : 0;
   const entries = receiptEntries(values, currency) ?? [];
   const previousEntries = (previous?.entries ?? []).filter(
     (entry) => entry.account_id === values.accountId,
@@ -176,9 +173,14 @@ export function ReceiveForm({
         entries: savedEntries,
       });
       if (rememberFor) rememberAccount(rememberFor, submitted.accountId);
+      const stillLacking = income.expectedUsdCents - before - (usd ?? 0);
       showToast({
         message: previous ? "Corrección guardada" : "Cobro guardado",
-        detail: `${income.name} queda cobrado${rate ? ` · tasa Bs ${rate}` : ""}`,
+        detail: `${
+          stillLacking > 0
+            ? `De ${income.name} faltan ${formatMoney(stillLacking, "USD")}`
+            : `${income.name} queda cobrado`
+        }${rate ? ` · tasa Bs ${rate}` : ""}`,
         action: { label: "Deshacer", run: undoSavedReceipt(operationId, previous) },
       });
       onSaved();
@@ -205,6 +207,13 @@ export function ReceiveForm({
             {income.name}
           </p>
           <p className="text-caption text-ink-muted">{monthLabel(income.month)}</p>
+          {before > 0 && (
+            // Una parte que no es la primera (M16): lo que ya llegó y lo que faltaba.
+            <p className="text-caption text-ink">
+              Llegaron <Money cents={before} currency="USD" /> · faltan{" "}
+              <Money cents={lackedBefore} currency="USD" />
+            </p>
+          )}
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
           <Money cents={income.expectedUsdCents} currency="USD" className="text-amount" />
@@ -241,6 +250,16 @@ export function ReceiveForm({
       {rate && (
         // La tasa sale de los dos montos y no se guarda (R8).
         <p className="-mt-3 text-caption text-ink-muted">Tasa: Bs {rate} por dólar</p>
+      )}
+      {overExpected > 0 && (
+        // Llega más de lo esperado (M16): se guarda igual, como un descubierto.
+        <p className="-mt-3 flex items-start gap-1.5 text-caption text-overdrawn">
+          <TriangleAlert aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
+          <span>
+            <Money cents={overExpected} currency="USD" /> más de lo esperado: se guarda igual. Si es
+            un aumento, súbelo también en el plan.
+          </span>
+        </p>
       )}
 
       <fieldset className="flex flex-col gap-3">

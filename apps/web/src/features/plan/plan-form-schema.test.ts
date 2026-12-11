@@ -22,16 +22,20 @@ const income = (id: string, name: string, usd: number, received = false): Expect
   name,
   emoji: name === "Bono" ? "💰" : null,
   expectedUsdCents: usd,
-  receipt: received
-    ? {
-        operationId: "op",
-        day: "2026-10-05",
-        accountId: "bank",
-        currency: "USD",
-        amountCents: usd,
-        usdCents: usd,
-      }
-    : null,
+  receipts: received
+    ? [
+        {
+          operationId: "op",
+          day: "2026-10-05",
+          accountId: "bank",
+          currency: "USD",
+          amountCents: usd,
+          usdCents: usd,
+        },
+      ]
+    : [],
+  receivedUsdCents: received ? usd : 0,
+  isReceived: received,
 });
 
 const line = (envelopeId: string, planned: number, funding = "", action = ""): BudgetLine => ({

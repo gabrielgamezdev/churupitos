@@ -7,26 +7,32 @@ import { formatRate } from "@/lib/money";
 import { budgetBalance, incomeTotals, summarizePlan } from "./budget-view";
 import type { BudgetLine, ExpectedIncome } from "./queries";
 
-const income = (expectedUsdCents: number, received: boolean): ExpectedIncome => ({
+// Un ingreso con lo que le llegó en dólares: nada, todo, una parte o de más (M16).
+const income = (expectedUsdCents: number, receivedUsdCents: number): ExpectedIncome => ({
   id: String(expectedUsdCents),
   name: "Bono",
   emoji: null,
   expectedUsdCents,
-  receipt: received
-    ? {
-        operationId: "op",
-        day: "2026-01-10",
-        accountId: "Banco A",
-        currency: "VES",
-        amountCents: expectedUsdCents * 400,
-        usdCents: expectedUsdCents,
-      }
-    : null,
+  receipts:
+    receivedUsdCents > 0
+      ? [
+          {
+            operationId: "op",
+            day: "2026-01-10",
+            accountId: "Banco A",
+            currency: "VES",
+            amountCents: receivedUsdCents * 400,
+            usdCents: receivedUsdCents,
+          },
+        ]
+      : [],
+  receivedUsdCents,
+  isReceived: receivedUsdCents >= expectedUsdCents,
 });
 
 describe("los ingresos del mes", () => {
   it("suman como el Excel: lo cobrado son los ✅ y lo que falta, los ⏳", () => {
-    expect(incomeTotals([income(100000, true), income(10000, false), income(5000, true)])).toEqual({
+    expect(incomeTotals([income(100000, 100000), income(10000, 0), income(5000, 5000)])).toEqual({
       expectedUsdCents: 115000,
       receivedUsdCents: 105000,
       pendingUsdCents: 10000,
@@ -35,6 +41,19 @@ describe("los ingresos del mes", () => {
       expectedUsdCents: 0,
       receivedUsdCents: 0,
       pendingUsdCents: 0,
+    });
+  });
+
+  it("uno a medias suma lo que llegó y falta lo demás; lo de más no resta de otro (M16)", () => {
+    expect(incomeTotals([income(100000, 80000), income(10000, 0)])).toEqual({
+      expectedUsdCents: 110000,
+      receivedUsdCents: 80000,
+      pendingUsdCents: 30000,
+    });
+    expect(incomeTotals([income(100000, 130000), income(10000, 0)])).toEqual({
+      expectedUsdCents: 110000,
+      receivedUsdCents: 130000,
+      pendingUsdCents: 10000,
     });
   });
 

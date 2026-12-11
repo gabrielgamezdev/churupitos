@@ -211,17 +211,19 @@ function IncomesSection({
                 key={income.id}
                 income={income}
                 canReceive={!closed}
-                accountName={
-                  income.receipt ? accountById[income.receipt.accountId]?.name : undefined
-                }
+                accountNameOf={(accountId) => accountById[accountId]?.name}
                 detail={
-                  income.receipt && (
-                    <OperationDetail
-                      operationId={income.receipt.operationId}
-                      accountById={accountById}
-                      envelopeById={envelopeById}
-                    />
-                  )
+                  // Cada cobro con su reparto: uno, o una caja por cada parte (M16).
+                  <div className="flex flex-col gap-2">
+                    {income.receipts.map((receipt) => (
+                      <OperationDetail
+                        key={receipt.operationId}
+                        operationId={receipt.operationId}
+                        accountById={accountById}
+                        envelopeById={envelopeById}
+                      />
+                    ))}
+                  </div>
                 }
               />
             ))}

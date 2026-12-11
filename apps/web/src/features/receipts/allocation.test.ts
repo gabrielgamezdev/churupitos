@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { allocationInBs, fundingShares, proposeAllocation, sharesOf } from "./allocation";
+import {
+  allocationInBs,
+  fundingShares,
+  proposeAllocation,
+  sharesLeft,
+  sharesOf,
+} from "./allocation";
 
 const line = (envelopeId: string, planned: number, allocated: number, fundingNote: string) => ({
   envelopeId,
@@ -137,6 +143,23 @@ describe("cuánto pone cada fuente, deducido del plan (R22)", () => {
     expect(
       proposeAllocation("Bono", 81500, lines, ["outings", "food", "person"], [], shares),
     ).toContainEqual({ envelopeId: "food", usdCents: 2000 });
+  });
+
+  it("otra parte del ingreso no vuelve a dar lo que ya le dio a un sobre (M16)", () => {
+    // La primera parte del bono dio $30 a la comida, de los $50 que le tocan.
+    const given = new Map([
+      ["outings", 68000],
+      ["food", 3000],
+    ]);
+    const lines = plan.map((l) => ({ ...l, allocatedUsdCents: given.get(l.envelopeId) ?? 0 }));
+    const left = sharesLeft(sharesOf(fundingShares(incomes, plan), "bonus"), given);
+    expect(
+      proposeAllocation("Bono", 10500, lines, ["outings", "food", "person"], [], left),
+    ).toEqual([
+      { envelopeId: "food", usdCents: 2000 },
+      { envelopeId: "person", usdCents: 8500 },
+    ]);
+    expect(sharesLeft(undefined, given)).toBeUndefined();
   });
 });
 

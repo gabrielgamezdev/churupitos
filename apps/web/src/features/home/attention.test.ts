@@ -53,22 +53,31 @@ describe("lo que Inicio pone a revisar", () => {
 });
 
 describe("lo que falta por cobrar del mes", () => {
-  const income = (id: string, usd: number, received: boolean) => ({
-    id,
-    name: id,
-    emoji: null,
-    expectedUsdCents: usd,
-    receipt: received
-      ? {
-          operationId: "op",
-          day: TODAY,
-          accountId: "a",
-          currency: "USD" as const,
-          amountCents: usd,
-          usdCents: usd,
-        }
-      : null,
-  });
+  // Lo que llegó: nada, todo o una parte (M16).
+  const income = (id: string, usd: number, received: boolean | number) => {
+    const receivedUsdCents = received === true ? usd : received === false ? 0 : received;
+    return {
+      id,
+      name: id,
+      emoji: null,
+      expectedUsdCents: usd,
+      receipts:
+        receivedUsdCents > 0
+          ? [
+              {
+                operationId: "op",
+                day: TODAY,
+                accountId: "a",
+                currency: "USD" as const,
+                amountCents: receivedUsdCents,
+                usdCents: receivedUsdCents,
+              },
+            ]
+          : [],
+      receivedUsdCents,
+      isReceived: receivedUsdCents >= usd,
+    };
+  };
 
   it("cuántos siguen pendientes y lo que suman en dólares", () => {
     expect(
@@ -78,6 +87,13 @@ describe("lo que falta por cobrar del mes", () => {
         income("c", 5000, false),
       ]),
     ).toEqual({ count: 2, usdCents: 25000 });
+  });
+
+  it("uno a medias sigue pendiente, por lo que le falta (M16)", () => {
+    expect(incomesToReceive([income("a", 10000, 6000), income("b", 5000, true)])).toEqual({
+      count: 1,
+      usdCents: 4000,
+    });
   });
 
   it("con todo cobrado, nada que revisar", () => {

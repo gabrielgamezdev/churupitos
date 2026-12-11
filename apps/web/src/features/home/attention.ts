@@ -1,5 +1,6 @@
 import type { OverdrawnCell } from "@/features/accounts/queries";
 import { daysBetween } from "@/features/debts/debt-view";
+import { incomePendingUsdCents } from "@/features/budget/budget-view";
 import type { ExpectedIncome } from "@/features/budget/queries";
 import { addMonths, monthOf, today as dayOf } from "@/lib/months";
 import type { Debt } from "@/features/debts/queries";
@@ -32,15 +33,15 @@ export function attention(cells: OverdrawnCell[], debts: Debt[], today: string) 
   return { overdrafts, dueSoon };
 }
 
-// Los ingresos esperados del mes que siguen sin cobrar (M9): en Inicio son una sola línea,
-// con cuántos son y lo que suman en dólares, no una por ingreso, que serían siete todo el
-// mes. Sin ninguno, null.
+// Los ingresos esperados del mes que siguen sin cobrar (M9), también los que van a medias
+// (M16): en Inicio son una sola línea, con cuántos son y lo que les falta en dólares, no una
+// por ingreso, que serían siete todo el mes. Sin ninguno, null.
 export function incomesToReceive(incomes: ExpectedIncome[]) {
-  const pending = incomes.filter((income) => income.receipt === null);
+  const pending = incomes.filter((income) => !income.isReceived);
   if (pending.length === 0) return null;
   return {
     count: pending.length,
-    usdCents: pending.reduce((sum, income) => sum + income.expectedUsdCents, 0),
+    usdCents: pending.reduce((sum, income) => sum + incomePendingUsdCents(income), 0),
   };
 }
 

@@ -47,7 +47,9 @@ Ninguna nueva: cambian Presupuesto (los ingresos y sus totales), Cobrar e Inicio
 1. [x] **Plan aprobado** por el autor (2026-12-11).
 2. [x] **La base** (2026-12-11, también en la nube): varios cobros por ingreso, la vista de
    los cobros, el resumen y sus pruebas. Antes, una copia de la nube, restaurada en local.
-3. [ ] **La app:** Presupuesto, Cobrar, Inicio y los totales.
+3. [x] **La app** (2026-12-11): Presupuesto, Cobrar, Inicio y los totales. Con la copia de
+   la nube en local, diciembre se arregló como lo hará el autor: Cobrar propone lo que
+   falta, avisa de lo que pasa de lo esperado y, con el plan subido, lo propone solo.
 4. [ ] **Diciembre:** subir lo esperado y el plan, y la segunda parte como cobro, desde la
    app.
 5. [ ] **En los teléfonos.**

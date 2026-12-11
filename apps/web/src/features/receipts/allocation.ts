@@ -72,6 +72,21 @@ export function sharesOf(shares: FundingShare[] | null, incomeId: string) {
   );
 }
 
+// Lo que este ingreso pone en cada sobre (R22) menos lo que ya le dieron sus otras partes
+// (M16): otra parte no vuelve a proponer lo que el ingreso ya puso.
+export function sharesLeft(
+  shares: ReadonlyMap<string, number> | undefined,
+  given: ReadonlyMap<string, number>,
+) {
+  if (!shares) return undefined;
+  return new Map(
+    [...shares].map(([envelopeId, usdCents]) => [
+      envelopeId,
+      Math.max(usdCents - (given.get(envelopeId) ?? 0), 0),
+    ]),
+  );
+}
+
 // El reparto que se propone al cobrar: los sobres del plan cuya fuente de fondos nombra
 // el ingreso, cada uno con lo que le falta de lo planeado y sin pasar de lo que se cobra.
 // Con la parte de cada fuente (`shares`, R22), cada sobre recibe la suya, sin pasar de lo que

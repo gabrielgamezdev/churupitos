@@ -22,7 +22,7 @@ const form = emptyReceiveForm({
   accountId: "bank",
   day: "2026-10-21",
   incomeName: "Bono",
-  expectedUsdCents: 10000,
+  pendingUsdCents: 10000,
   proposal: [
     { envelopeId: "savings", usdCents: 6000 },
     { envelopeId: "food", usdCents: 4000 },
@@ -86,10 +86,22 @@ describe("el formulario de Cobrar", () => {
       accountId: "",
       day: "2026-10-21",
       incomeName: "Extra",
-      expectedUsdCents: 2000,
+      pendingUsdCents: 2000,
       proposal: [],
     });
     expect(blank.lines).toEqual([{ envelopeId: "", usd: "" }]);
+  });
+
+  it("otra parte de un ingreso: lo que falta y, de concepto, qué parte es (M16)", () => {
+    const second = emptyReceiveForm({
+      accountId: "",
+      day: "2026-10-21",
+      incomeName: "Bono",
+      pendingUsdCents: 3000,
+      partsBefore: 1,
+      proposal: [{ envelopeId: "savings", usdCents: 3000 }],
+    });
+    expect([second.usd, second.description]).toEqual(["30,00", "Bono, parte 2"]);
   });
 });
 

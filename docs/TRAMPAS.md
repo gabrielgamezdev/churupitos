@@ -199,6 +199,14 @@ sin su verde o su rojo y las etiquetas, con el tamaño del texto de alrededor.
 rechaza el paquete `cn` a secas, que es como lo trae shadcn al añadir un componente.
 Un nombre nuevo en `@theme` (styles.css) se añade también allí.
 
+### Un Map en una consulta vuelve como {} al recargar
+La caché de TanStack Query se guarda en el teléfono como JSON, y un `Map` (o un `Set`, o
+una fecha) se guarda como `{}`. Mientras la página no se recarga se ve bien; al abrir la
+app otra vez, la consulta llega de la caché sin sus métodos, y la pantalla se rompe
+(«t.get is not a function») solo cuando el dato aún no ha caducado (M16, en Cobrar).
+**Lo que devuelve una consulta es JSON llano: objetos y listas.** El `Map` se arma
+después, en el componente.
+
 ### La caché guardada vuelve vacía al abrir la app
 TanStack Query tira las consultas sin uso al cumplirse su `gcTime`, y al arrancar la
 caché aparece vacía **sin un solo aviso**: lo guardado está bien, pero se descarta

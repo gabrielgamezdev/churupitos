@@ -189,38 +189,72 @@ export const SAMPLE_OPERATIONS: Record<string, OperationDetail> = {
   },
 };
 
-// Los ingresos de un mes: uno cobrado en bolívares (el de arriba), otro en dólares y
-// uno que todavía no llega.
+// Los ingresos de un mes: uno cobrado en bolívares (el de arriba), otro en dólares, uno
+// que todavía no llega y otro que llegó a medias (M16).
 export const SAMPLE_INCOMES: ExpectedIncome[] = [
   {
     id: "bono",
     name: "Bono",
     emoji: "💰",
     expectedUsdCents: 10000,
-    receipt: {
-      operationId: "cobro",
-      day: "2026-10-09",
-      accountId: "banco-a",
-      currency: "VES",
-      amountCents: 4000000,
-      usdCents: 10000,
-    },
+    receipts: [
+      {
+        operationId: "cobro",
+        day: "2026-10-09",
+        accountId: "banco-a",
+        currency: "VES",
+        amountCents: 4000000,
+        usdCents: 10000,
+      },
+    ],
+    receivedUsdCents: 10000,
+    isReceived: true,
   },
   {
     id: "quincena",
     name: "Quincena",
     emoji: "💵",
     expectedUsdCents: 5000,
-    receipt: {
-      operationId: "cobro-quincena",
-      day: "2026-09-30",
-      accountId: "billetera-b",
-      currency: "USD",
-      amountCents: 5000,
-      usdCents: 5000,
-    },
+    receipts: [
+      {
+        operationId: "cobro-quincena",
+        day: "2026-09-30",
+        accountId: "billetera-b",
+        currency: "USD",
+        amountCents: 5000,
+        usdCents: 5000,
+      },
+    ],
+    receivedUsdCents: 5000,
+    isReceived: true,
   },
-  { id: "extra", name: "Extra", emoji: null, expectedUsdCents: 2000, receipt: null },
+  {
+    id: "extra",
+    name: "Extra",
+    emoji: null,
+    expectedUsdCents: 2000,
+    receipts: [],
+    receivedUsdCents: 0,
+    isReceived: false,
+  },
+  {
+    id: "aguinaldo",
+    name: "Aguinaldo",
+    emoji: null,
+    expectedUsdCents: 4000,
+    receipts: [
+      {
+        operationId: "cobro-aguinaldo",
+        day: "2026-10-12",
+        accountId: "banco-a",
+        currency: "VES",
+        amountCents: 1000000,
+        usdCents: 2500,
+      },
+    ],
+    receivedUsdCents: 2500,
+    isReceived: false,
+  },
 ];
 
 const planLine = (
