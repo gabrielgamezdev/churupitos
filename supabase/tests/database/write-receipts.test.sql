@@ -1,6 +1,6 @@
 -- Cobrar un ingreso esperado y repartirlo desde la app (M9): enlazado a su línea, con el
--- valor en dólares de cada línea en bolívares (R8, R9), un solo cobro por línea, y el ✅ y
--- lo que recibe cada sobre calculados (R10, R18). Cuentas, sobres e importes inventados.
+-- valor en dólares de cada línea en bolívares (R8, R9), en una o varias partes (M16), y el
+-- ✅ y lo que recibe cada sobre calculados (R10, R18). Cuentas, sobres e importes inventados.
 begin;
 create extension if not exists pgtap with schema extensions;
 
@@ -89,12 +89,13 @@ select results_eq(
   'R18: el plan de los sobres queda entregado'
 );
 
-select throws_ok(
+-- Otra parte del mismo bono, que trae $10 más de lo esperado: no se rechaza (M16).
+select lives_ok(
   $$ select public.save_receipt(
-       gen_random_uuid(), '00000000-0000-4000-e000-0000000000e1', '2026-10-16', 'Otra vez',
-       jsonb_build_array(pg_temp.line('Banco A', 'Ahorro', 100, 1))) $$,
-  '23514', 'Ese ingreso ya está cobrado',
-  'una línea esperada se cobra una sola vez'
+       '00000000-0000-4000-c000-0000000000c3', '00000000-0000-4000-e000-0000000000e1',
+       '2026-10-20', 'Bono, parte 2',
+       jsonb_build_array(pg_temp.line('Banco A', 'Ahorro', 400000, 1000))) $$,
+  'otra parte del mismo ingreso es otro cobro, aunque pase de lo esperado'
 );
 
 select lives_ok(
@@ -154,14 +155,17 @@ select throws_ok(
 create temporary table snapshots (value jsonb) on commit drop;
 insert into snapshots select public.delete_operation('00000000-0000-4000-c000-0000000000c1');
 
-select is_empty(
-  $$ select 1 from public.operations where income_id = '00000000-0000-4000-e000-0000000000e1' $$,
-  'borrar el cobro deja el ingreso por cobrar'
+select results_eq(
+  $$ select receipt_count, received_total_usd_cents, is_fully_received
+     from public.expected_income_summary
+     where expected_income_id = '00000000-0000-4000-e000-0000000000e1' $$,
+  $$ values (1, 1000::bigint, false) $$,
+  'borrar una parte deja el ingreso a medias, con la otra'
 );
 
 select lives_ok(
   $$ select public.restore_operation((select value from snapshots)) $$,
-  'deshacer el borrado lo devuelve'
+  'deshacer el borrado lo devuelve, aunque el ingreso tenga otra parte'
 );
 
 select results_eq(

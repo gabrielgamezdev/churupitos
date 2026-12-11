@@ -232,6 +232,13 @@ export type Database = {
             foreignKeyName: "debts_paid_operation_id_fkey";
             columns: ["paid_operation_id"];
             isOneToOne: false;
+            referencedRelation: "income_receipts";
+            referencedColumns: ["operation_id"];
+          },
+          {
+            foreignKeyName: "debts_paid_operation_id_fkey";
+            columns: ["paid_operation_id"];
+            isOneToOne: false;
             referencedRelation: "operations";
             referencedColumns: ["id"];
           },
@@ -292,6 +299,13 @@ export type Database = {
             columns: ["operation_id"];
             isOneToOne: false;
             referencedRelation: "expected_income_summary";
+            referencedColumns: ["operation_id"];
+          },
+          {
+            foreignKeyName: "entries_operation_id_fkey";
+            columns: ["operation_id"];
+            isOneToOne: false;
+            referencedRelation: "income_receipts";
             referencedColumns: ["operation_id"];
           },
           {
@@ -569,6 +583,13 @@ export type Database = {
             foreignKeyName: "entries_operation_id_fkey";
             columns: ["operation_id"];
             isOneToOne: false;
+            referencedRelation: "income_receipts";
+            referencedColumns: ["operation_id"];
+          },
+          {
+            foreignKeyName: "entries_operation_id_fkey";
+            columns: ["operation_id"];
+            isOneToOne: false;
             referencedRelation: "operations";
             referencedColumns: ["id"];
           },
@@ -696,6 +717,13 @@ export type Database = {
             foreignKeyName: "entries_operation_id_fkey";
             columns: ["operation_id"];
             isOneToOne: false;
+            referencedRelation: "income_receipts";
+            referencedColumns: ["operation_id"];
+          },
+          {
+            foreignKeyName: "entries_operation_id_fkey";
+            columns: ["operation_id"];
+            isOneToOne: false;
             referencedRelation: "operations";
             referencedColumns: ["id"];
           },
@@ -715,11 +743,37 @@ export type Database = {
           emoji: string | null;
           expected_income_id: string | null;
           expected_usd_cents: number | null;
+          is_fully_received: boolean | null;
           is_received: boolean | null;
           month_start: string | null;
           name: string | null;
           operation_id: string | null;
           position: number | null;
+          receipt_count: number | null;
+          received_cents: number | null;
+          received_on: string | null;
+          received_total_usd_cents: number | null;
+          received_usd_cents: number | null;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "entries_account_id_fkey";
+            columns: ["account_id"];
+            isOneToOne: false;
+            referencedRelation: "accounts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      income_receipts: {
+        Row: {
+          account_id: string | null;
+          created_at: string | null;
+          currency: string | null;
+          expected_income_id: string | null;
+          month_start: string | null;
+          operation_id: string | null;
           received_cents: number | null;
           received_on: string | null;
           received_usd_cents: number | null;
@@ -731,6 +785,20 @@ export type Database = {
             columns: ["account_id"];
             isOneToOne: false;
             referencedRelation: "accounts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "operations_income_id_fkey";
+            columns: ["expected_income_id"];
+            isOneToOne: false;
+            referencedRelation: "expected_income_summary";
+            referencedColumns: ["expected_income_id"];
+          },
+          {
+            foreignKeyName: "operations_income_id_fkey";
+            columns: ["expected_income_id"];
+            isOneToOne: false;
+            referencedRelation: "expected_incomes";
             referencedColumns: ["id"];
           },
         ];

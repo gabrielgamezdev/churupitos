@@ -1,6 +1,6 @@
--- El presupuesto y las deudas: cobros con su reparto en dólares (R8, R9), lo que
--- recibe cada sobre (R10), las comprobaciones del mes (R12) y la lista de deudas
--- (R17). Cuentas, sobres e importes inventados.
+-- El presupuesto y las deudas: cobros con su reparto en dólares (R8, R9), un ingreso
+-- cobrado en partes (R18), lo que recibe cada sobre (R10), las comprobaciones del mes (R12)
+-- y la lista de deudas (R17). Cuentas, sobres e importes inventados.
 begin;
 create extension if not exists pgtap with schema extensions;
 
@@ -8,7 +8,7 @@ create extension if not exists pgtap with schema extensions;
 -- (M12): se quita dentro de la prueba, y el rollback del final la devuelve.
 delete from public.cutover;
 
-select plan(25);
+select plan(30);
 
 -- Ver docs/TRAMPAS.md: sin esto, las comprobaciones diferidas no corren.
 set constraints all immediate;
@@ -116,11 +116,24 @@ select lives_ok(
   'un cobro en una cuenta en dólares no necesita el valor aparte'
 );
 
-select throws_ok(
-  $$ select pg_temp.post_operation('income', '2026-01-20', '[["Banco A", "Ahorro", 400, false, 1]]',
-       pg_temp.income('2026-01-01', 'Bono')) $$,
-  '23505', null,
-  'una línea esperada se cobra una sola vez: otro pago es otra línea'
+-- El Bono de febrero llega en dos partes (M16): $300 y, más tarde, $200.
+select lives_ok(
+  $$ select pg_temp.post_operation('income', '2026-02-05', '[["Billetera B", "Ahorro", 30000]]',
+       pg_temp.income('2026-02-01', 'Bono')) $$,
+  'un ingreso se cobra en una primera parte'
+);
+
+select results_eq(
+  $$ select is_received, receipt_count, received_total_usd_cents, is_fully_received
+     from public.expected_income_summary where month_start = '2026-02-01' and name = 'Bono' $$,
+  $$ values (true, 1, 30000::bigint, false) $$,
+  'R18: con una parte, aún no está cobrado del todo'
+);
+
+select lives_ok(
+  $$ select pg_temp.post_operation('income', '2026-02-20', '[["Billetera B", "Ahorro", 20000]]',
+       pg_temp.income('2026-02-01', 'Bono')) $$,
+  'y la segunda parte es otro cobro del mismo ingreso'
 );
 
 select throws_ok(
@@ -214,6 +227,25 @@ select results_eq(
 );
 
 select results_eq(
+  $$ select receipt_count, received_total_usd_cents, is_fully_received, received_on,
+            received_usd_cents
+     from public.expected_income_summary where month_start = '2026-02-01' and name = 'Bono' $$,
+  $$ values (2, 50000::bigint, true, '2026-02-20'::date, 20000::bigint) $$,
+  'R18: con las dos partes está cobrado; las columnas de antes son las del último cobro'
+);
+
+select results_eq(
+  $$ select received_on, currency, received_cents, received_usd_cents
+     from public.income_receipts
+     where expected_income_id = (select id from public.expected_incomes
+                                 where month_start = '2026-02-01' and name = 'Bono')
+     order by received_on $$,
+  $$ values ('2026-02-05'::date, 'USD'::text, 30000::bigint, 30000::bigint),
+            ('2026-02-20'::date, 'USD'::text, 20000::bigint, 20000::bigint) $$,
+  'cada parte es un cobro, con su fecha y lo que trajo'
+);
+
+select results_eq(
   $$ select v.name, s.planned_usd_cents, s.allocated_usd_cents, s.allocated_ves_cents, s.is_delivered
      from public.budget_summary s
      join public.envelopes v on v.id = s.envelope_id
@@ -243,7 +275,7 @@ select results_eq(
      order by v.position, a.currency desc $$,
   $$ values
        ('Ahorro', 'VES', 24000000::bigint),
-       ('Ahorro', 'USD', 5000::bigint),
+       ('Ahorro', 'USD', 55000::bigint),
        ('Comida', 'VES', 15990000::bigint) $$,
   'un cobro mueve los saldos como cualquier ingreso'
 );
@@ -280,6 +312,7 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-4000-8000-00000000000c", "role": "authenticated"}';
 
 select is_empty('select * from public.expected_income_summary', 'una cuenta ajena no ve los ingresos');
+select is_empty('select * from public.income_receipts', 'ni sus cobros');
 select is_empty('select * from public.budget_summary', 'una cuenta ajena no ve el plan');
 select is_empty('select * from public.debts', 'una cuenta ajena no ve las deudas');
 

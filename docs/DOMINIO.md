@@ -61,9 +61,8 @@ mantenimiento de una cuenta, es un gasto cuyos asientos son todos de comisión. 
 se registran a mano (`R16`).
 
 **Ingreso esperado.** Lo que se espera cobrar en el mes de una fuente (Quincena, Bono,
-Tarjeta de alimentación…), en dólares, con su estado ✅ cobrado / ⏳ pendiente. Una
-misma fuente puede llegar en varios pagos, cada uno con su línea, y cada línea se
-cobra una sola vez.
+Tarjeta de alimentación…), en dólares, con su estado ✅ cobrado / ⏳ pendiente. Puede
+llegar en varias partes: cada una es un cobro, con su cuenta, su fecha y su tasa (M16).
 
 **Cobro y reparto.** Cuando el dinero llega: una operación de ingreso en la cuenta
 donde cayó, enlazada a su ingreso esperado y repartida entre sobres **en dólares**
@@ -158,8 +157,9 @@ operación `envelope_transfer`: `(Banco A, Salidas, −50)` y `(Banco A, Transpo
   vez, enlazados, y la deuda conserva su monto, aunque se pague en otra moneda. El gasto
   manda: corregir su fecha cambia el día del pago, y borrarlo la devuelve a pendiente.
   También se puede marcar pagada sin gasto: lo pagado por otro medio o perdonado.
-- **R18 — Los ✅/⏳ se calculan.** Un ingreso esperado está cobrado cuando tiene su
-  cobro. El plan de un sobre está entregado cuando lo que recibió del reparto del
+- **R18 — Los ✅/⏳ se calculan.** Un ingreso esperado está cobrado cuando lo reconocido
+  en dólares de sus cobros llega a lo esperado; con menos, va a medias y admite otra parte.
+  Lo que pase de lo esperado se guarda y se avisa, no se rechaza. El plan de un sobre está entregado cuando lo que recibió del reparto del
   mes, en dólares, cubre lo planeado.
 - **R19 — Los meses del presupuesto van seguidos.** Uno nuevo es el siguiente al último
   que tiene presupuesto, y se prepara copiando ese. Lo cobrado no se quita: un ingreso
