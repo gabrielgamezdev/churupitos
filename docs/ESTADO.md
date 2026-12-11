@@ -1,6 +1,6 @@
 # Estado
 
-## Ahora: M16 · Cobros en partes
+## Ahora: ningún módulo en curso
 
 El **2026-11-01 fue el corte**: octubre se terminó en el Excel, la base se recargó una
 última vez (todo hasta octubre, y el presupuesto y las deudas de noviembre), con los 468
@@ -8,8 +8,8 @@ saldos iguales al Excel, y desde ese día la fuente es la app. El Excel se jubil
 libros quedan en `privado/excels/` como histórico. Lo registrado en la app hasta octubre
 ya estaba en el Excel; su copia está en `privado/respaldos/`.
 
-M16 sale del uso: en diciembre un ingreso llegó en dos partes, y la app solo admitía un
-cobro por ingreso. Su plan: `docs/modulos/M16-cobros-en-partes.md`.
+M16 se cerró el 2026-12-11: un ingreso se cobra en partes, y diciembre quedó arreglado con
+la app. El siguiente sale del uso y se conversa antes de construirlo.
 
 Desde el corte, la marca está puesta (la recarga se niega), lo importado se corrige como
 lo demás, los meses se cierran solos el día 5 del siguiente (`R21`) y hay copias de la base
@@ -28,9 +28,10 @@ M9 · Cobros y reparto, M10 · El mes y M11 · Sobres y cuentas el 2026-11-01
 (`docs/modulos/M8-entre-sobres-y-cuentas.md`, `M9-cobros-y-reparto.md`, `M10-el-mes.md` y
 `M11-sobres-y-cuentas.md`), M12 · Después del corte el 2026-11-07
 (`docs/modulos/M12-despues-del-corte.md`), M13 · Lo que pidió el uso el 2026-11-15
-(`docs/modulos/M13-lo-que-pidio-el-uso.md`), y M14 · Lo que pidió el uso, II y M15 ·
+(`docs/modulos/M13-lo-que-pidio-el-uso.md`), M14 · Lo que pidió el uso, II y M15 ·
 Registrar desde una captura el 2026-12-11 (`docs/modulos/M14-lo-que-pidio-el-uso-ii.md` y
-`M15-registrar-desde-una-captura.md`).
+`M15-registrar-desde-una-captura.md`), y M16 · Cobros en partes el 2026-12-11
+(`docs/modulos/M16-cobros-en-partes.md`).
 
 ## Cómo se publica
 

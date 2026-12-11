@@ -1,6 +1,7 @@
 # M16 · Cobros en partes
 
-- **Estado:** en curso (desde 2026-12-11). El plan está aprobado.
+- **Estado:** cerrado el 2026-12-11 (empezó ese mismo día). Congelado: lo que siga vigente
+  vive en `docs/DOMINIO.md` (`R18`), `docs/DESIGN_SYSTEM.md`, el código y las migraciones.
 - **Objetivo:** que un ingreso esperado se cobre en varias partes, cada una con su tasa, y
   que Presupuesto diga cuánto llegó y cuánto falta.
 
@@ -53,7 +54,8 @@ Ninguna nueva: cambian Presupuesto (los ingresos y sus totales), Cobrar e Inicio
 4. [x] **Diciembre** (2026-12-11, desde la app, por el autor): lo esperado y el plan subidos,
    y la segunda parte como cobro. El ingreso queda ✅ con sus dos cobros, cada uno con su
    tasa, y el mes cuadra.
-5. [ ] **En los teléfonos.**
+5. [x] **En los teléfonos** (2026-12-11): el autor arregló diciembre con la app, y preparó
+   enero con el aumento repartido entre sus dos ingresos.
 
 Cada paso termina con su commit y con un push, para probarlo en el teléfono.
 
