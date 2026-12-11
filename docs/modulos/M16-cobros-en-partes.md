@@ -45,8 +45,8 @@ Ninguna nueva: cambian Presupuesto (los ingresos y sus totales), Cobrar e Inicio
 ## Pasos
 
 1. [x] **Plan aprobado** por el autor (2026-12-11).
-2. [ ] **La base:** varios cobros por ingreso, la vista de los cobros, el resumen y sus
-   pruebas, en local y en la nube.
+2. [x] **La base** (2026-12-11, también en la nube): varios cobros por ingreso, la vista de
+   los cobros, el resumen y sus pruebas. Antes, una copia de la nube, restaurada en local.
 3. [ ] **La app:** Presupuesto, Cobrar, Inicio y los totales.
 4. [ ] **Diciembre:** subir lo esperado y el plan, y la segunda parte como cobro, desde la
    app.
