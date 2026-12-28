@@ -168,6 +168,13 @@ un motivo, con `transform` y `opacity`, y lo que se ve cien veces al día no se 
   que gira (`pending`); el aviso entra subiendo y sale bajando, más deprisa; estirar para
   actualizar cuesta cada vez más, sin tope en seco, y al soltar vuelve a su sitio. Al abrir
   la app, los bloques de Inicio suben uno tras otro, a 50 ms; al volver a Inicio, ya están.
+- **Entre pantallas** (View Transitions del navegador; el tipo lo decide
+  `src/lib/screen-transition.ts`): entrar en algo llega desde la derecha y volver, desde la
+  izquierda; cambiar de sección se funde; un formulario sube desde abajo, como el ＋, y baja
+  al salir. La de antes se va en `--dur-fast` y la nueva llega en `--dur-slow`, con 24 px
+  de recorrido como mucho. La barra de secciones se queda quieta, y la cifra de una tarjeta
+  de moneda viaja a la cabecera de su pantalla. Cambiar de mes o de filtro no se anima; con
+  menos movimiento, todo se funde.
 - **La vibración al guardar:** un toque de 15 ms cada vez que una escritura sale bien, si el
   teléfono vibra y no se apagó en Ajustes. Se guarda en cada aparato.
 - **Borrar no pide mantener pulsado:** todo lo que se borra tiene «Deshacer» (M7), que es

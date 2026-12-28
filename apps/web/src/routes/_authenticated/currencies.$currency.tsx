@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { List } from "@/components/list";
 import { Money } from "@/components/money";
+import { amountTransitionName } from "@/lib/screen-transition";
 import { Screen } from "@/components/screen";
 import { ScreenHeader } from "@/components/screen-header";
 import { EmptyState, MissingData, StaleDataBanner } from "@/components/states";
@@ -46,7 +47,13 @@ function CurrencyAccounts({ currency }: { currency: Currency }) {
       <ScreenHeader title={CURRENCY_NAMES[currency]} {...BACK}>
         {total && rows ? (
           <>
-            <Money cents={total.ownCents} currency={currency} className="text-display-amount" />
+            <Money
+              cents={total.ownCents}
+              currency={currency}
+              className="self-start text-display-amount"
+              // La misma cifra que la tarjeta de Inicio: viaja de una a otra (M17).
+              style={{ viewTransitionName: amountTransitionName(currency) }}
+            />
             <p className="text-caption text-ink-muted">
               {currencyDetails(currency, total.totalCents, total.thirdPartyCents, rows.length)}
             </p>

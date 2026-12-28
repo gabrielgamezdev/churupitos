@@ -5,6 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { CURRENCY_NAMES, type Currency } from "@/lib/money";
 import { useReveal } from "@/lib/reveal";
 import { cn } from "@/lib/utils";
+import { amountTransitionName } from "@/lib/screen-transition";
 
 import { currencyDetails } from "./currency-summary";
 
@@ -61,7 +62,14 @@ export function CurrencyCard({
         )}
       </div>
       <div className="flex flex-col gap-0.5">
-        <Money cents={ownCents} currency={currency} className="text-display-amount" />
+        <Money
+          cents={ownCents}
+          currency={currency}
+          className="self-start text-display-amount"
+          // Al tocar la tarjeta, la cifra viaja a la cabecera de su moneda (M17). Mide lo que
+          // su texto: así solo cambia de sitio, sin estirarse.
+          style={tappable ? { viewTransitionName: amountTransitionName(currency) } : undefined}
+        />
         <p className="text-caption text-ink-muted">
           {currencyDetails(currency, totalCents, thirdPartyCents, accountCount)}
         </p>

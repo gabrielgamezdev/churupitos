@@ -4,11 +4,26 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { CACHE_MAX_AGE_MS, queryClient, queryPersister } from "./lib/query-client";
+import { screenTransition } from "./lib/screen-transition";
 import { supabase } from "./lib/supabase";
 import { routeTree } from "./routeTree.gen";
 import "./styles.css";
 
-const router = createRouter({ routeTree, context: { queryClient } });
+// Cada cambio de pantalla, con su transición (M17): el tipo lo decide screenTransition y lo
+// dibuja styles.css. Un navegador sin View Transitions cambia de pantalla sin más.
+const router = createRouter({
+  routeTree,
+  context: { queryClient },
+  defaultViewTransition: {
+    types: ({ fromLocation, toLocation }) => {
+      const type = screenTransition(
+        fromLocation && { pathname: fromLocation.pathname, index: fromLocation.state.__TSR_index },
+        { pathname: toLocation.pathname, index: toLocation.state.__TSR_index },
+      );
+      return type ? [type] : false;
+    },
+  },
+});
 
 declare module "@tanstack/react-router" {
   interface Register {

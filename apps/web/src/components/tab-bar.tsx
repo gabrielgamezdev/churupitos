@@ -11,6 +11,7 @@ import {
   type Section,
   type SectionId,
 } from "@/components/sections";
+import { skipNextTransitionTo } from "@/lib/screen-transition";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<SectionId, LucideIcon> = {
@@ -57,7 +58,10 @@ export function TabBar() {
       return;
     }
     if (homeBelow && home + 1 < index) {
-      // Vuelve a la pantalla de justo encima de Inicio y la cambia por la sección.
+      // Vuelve a la pantalla de justo encima de Inicio y la cambia por la sección. Ese paso
+      // por en medio, la primera pantalla de la sección de antes, no se anima.
+      const before = SECTIONS.find((candidate) => candidate.id === current);
+      if (before) skipNextTransitionTo(before.path);
       const stop = router.history.subscribe(() => {
         stop();
         void router.navigate({ to: section.path, replace: true });
@@ -115,7 +119,8 @@ export function TabBar() {
   return (
     <nav
       aria-label="Secciones"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-surface-raised pr-[env(safe-area-inset-right,0px)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)]"
+      // En las transiciones entre pantallas, la barra se queda quieta encima (M17).
+      className="fixed inset-x-0 bottom-0 z-30 [view-transition-name:tab-bar] border-t border-hairline bg-surface-raised pr-[env(safe-area-inset-right,0px)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)]"
     >
       <ul className="mx-auto flex h-(--tab-bar-height) max-w-md">
         {SECTIONS.slice(0, SECTIONS_BEFORE_REGISTER).map(tab)}

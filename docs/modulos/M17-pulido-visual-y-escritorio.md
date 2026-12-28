@@ -65,7 +65,10 @@ Solo una nueva: la 404. Cambian todas las demás.
    curva de cajón que se cierran arrastrando, el esqueleto que se funde y el escalonado de
    Inicio al abrir. Mantener para confirmar no hizo falta: todo lo que se borra tiene
    «Deshacer».
-5. [ ] **Transiciones entre pantallas.**
+5. [x] **Transiciones entre pantallas** (2026-12-27): con las View Transitions del navegador,
+   entrar llega desde la derecha y volver desde la izquierda, las secciones se funden y los
+   formularios suben y bajan; la barra se queda quieta y la cifra de la tarjeta de moneda
+   viaja a su pantalla.
 6. [ ] **Escritorio y tablet.**
 7. [ ] **Detalles:** 404, títulos, sin indexar, contraste y revisión.
 8. [ ] **En los teléfonos y en el PC.**

@@ -234,6 +234,13 @@ un «Deshacer», la base local queda a medias.
 **Recargar la página entre bloques de escrituras, comparar la base antes y después, y
 si algo quedó a medias, `npm run import:load`.**
 
+### Una captura de Puppeteer con `clip` deforma una View Transition
+Con `clip`, Puppeteer captura más allá de la ventana (`captureBeyondViewport`) y para ello
+cambia su tamaño un instante. En plena transición entre pantallas, la pantalla nueva sale
+40 px más abajo y parece un fallo del CSS, pero el DOM y los pseudoelementos están bien.
+**Para ver un fotograma a medias: `captureBeyondViewport: false`, sin `clip`, y las
+animaciones más lentas con CDP (`Animation.setPlaybackRate`).**
+
 ### Una prueba que recarga la página justo después de guardar ve datos de antes
 La caché se guarda en el teléfono con hasta un segundo de retraso, y lo traído hace
 menos de un minuto no se vuelve a pedir. Si una prueba guarda y enseguida hace

@@ -297,6 +297,110 @@
   }
 }
 
+/* Transiciones entre pantallas (M17): las View Transitions del navegador, con el tipo que
+   decide src/lib/screen-transition.ts. Cortas: la pantalla de antes se va en --dur-fast y
+   la nueva llega en --dur-slow; lo que se desplaza, poco. Sin tipo, o con menos movimiento,
+   solo se funden. La barra de secciones (`tab-bar`) se queda quieta encima. Lo que tiene
+   nombre pero no pareja al otro lado (la cifra de la otra moneda) se va o llega con la
+   pantalla, en vez de quedarse flotando encima. */
+::view-transition-old(root),
+::view-transition-old(*):only-child {
+  animation: screen-fade-out var(--dur-fast) var(--ease-out) both;
+}
+::view-transition-new(root),
+::view-transition-new(*):only-child {
+  animation: screen-fade-in var(--dur-slow) var(--ease-out) both;
+}
+::view-transition-group(tab-bar) {
+  animation-duration: var(--dur-fast);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:active-view-transition-type(forward) {
+    &::view-transition-old(root),
+    &::view-transition-old(*):only-child {
+      animation-name: screen-to-left;
+    }
+    &::view-transition-new(root),
+    &::view-transition-new(*):only-child {
+      animation-name: screen-from-right;
+    }
+  }
+  html:active-view-transition-type(back) {
+    &::view-transition-old(root),
+    &::view-transition-old(*):only-child {
+      animation-name: screen-to-right;
+    }
+    &::view-transition-new(root),
+    &::view-transition-new(*):only-child {
+      animation-name: screen-from-left;
+    }
+  }
+  html:active-view-transition-type(form-open)::view-transition-new(root) {
+    animation-name: screen-from-below;
+  }
+  /* El formulario baja por encima de la pantalla a la que se vuelve. */
+  html:active-view-transition-type(form-close)::view-transition-old(root) {
+    z-index: 1;
+    animation: screen-to-below var(--dur-base) var(--ease-out) both;
+  }
+  /* La cifra que viaja de una tarjeta de moneda a su pantalla. */
+  ::view-transition-group(*) {
+    animation-duration: var(--dur-slow);
+    animation-timing-function: var(--ease-out);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation: none;
+  }
+}
+@keyframes screen-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes screen-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes screen-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes screen-to-left {
+  to {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+@keyframes screen-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes screen-to-right {
+  to {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+@keyframes screen-from-below {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@keyframes screen-to-below {
+  to {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
 @layer base {
   * {
     @apply border-hairline;
