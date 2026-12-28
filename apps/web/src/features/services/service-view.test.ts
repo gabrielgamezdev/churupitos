@@ -7,6 +7,7 @@ import {
   isActive,
   nextChargeMonth,
   paymentPlace,
+  serviceNeeds,
   serviceTotals,
 } from "./service-view";
 
@@ -116,5 +117,24 @@ describe("el primer cobro que se propone", () => {
     expect(defaultFirstMonth(22, "2026-12-20")).toBe("2026-12");
     expect(defaultFirstMonth(22, "2026-12-22")).toBe("2026-12");
     expect(defaultFirstMonth(3, "2026-12-28")).toBe("2027-01");
+  });
+});
+
+describe("lo que piden los servicios de cada sobre", () => {
+  it("suma los de precio en dólares que se cobran ese mes, por el sobre donde se pagan", () => {
+    const needs = serviceNeeds(
+      [
+        service({ id: "a", name: "A", priceCents: 899 }),
+        service({ id: "b", name: "B", priceCents: 500 }),
+        service({ id: "c", name: "C", priceCents: 2500, envelopeId: "internet" }),
+        service({ id: "d", name: "D", priceCents: 300000, currency: "VES" }),
+        service({ id: "e", name: "E", priceCents: 100, envelopeId: null, accountId: null }),
+      ],
+      ["a", "b", "c", "d", "e"].map((id) => charge({ serviceId: id })),
+    );
+    expect(needs).toEqual({
+      "b-partida": { usdCents: 1399, names: ["A", "B"] },
+      internet: { usdCents: 2500, names: ["C"] },
+    });
   });
 });

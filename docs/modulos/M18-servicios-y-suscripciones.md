@@ -52,7 +52,8 @@ Ninguna sección nueva: la vista Servicios dentro de Deudas, y su formulario.
    una deuda o un mes de un servicio con la misma pieza (`Paying`).
 4. [x] **Los avisos** en «Para revisar» (2026-12-28). En otra moneda que el precio, la celda
    cuenta con lo pagado la última vez; sin eso, no se avisa.
-5. [ ] **En Planear:** cuánto necesita cada sobre para sus servicios ese mes.
+5. [x] **En Planear:** cuánto necesita cada sobre para sus servicios ese mes (2026-12-28):
+   los de precio en dólares, porque el plan es en dólares.
 6. [ ] **La carga inicial:** los servicios del hogar, con sus pagos de diciembre enlazados;
    copia de la base antes, prueba en seco y la lista aprobada por el autor.
 7. [ ] **En los teléfonos.**

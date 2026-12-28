@@ -112,3 +112,20 @@ export function chargeStateText(
       return { text: `Se cobra el ${dayMonthLabel(dueOn)}`, urgent: false };
   }
 }
+
+// Lo que piden los servicios de cada sobre en un mes, en dólares, para Planear (M18): los
+// que se cobran ese mes, por el sobre donde se pagan, con su precio si es en dólares (el plan
+// es en dólares). Los de precio en bolívares no suman: el plan no los cambia de moneda.
+export function serviceNeeds(services: Service[], charges: ServiceCharge[]) {
+  const byId = new Map(services.map((service) => [service.id, service]));
+  const needs: Record<string, { usdCents: number; names: string[] }> = {};
+  for (const charge of charges) {
+    const service = byId.get(charge.serviceId);
+    const envelopeId = service && paymentPlace(service).envelopeId;
+    if (!service || !envelopeId || service.currency !== "USD") continue;
+    const need = (needs[envelopeId] ??= { usdCents: 0, names: [] });
+    need.usdCents += service.priceCents;
+    need.names.push(service.name);
+  }
+  return needs;
+}

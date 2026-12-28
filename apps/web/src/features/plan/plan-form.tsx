@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, TriangleAlert, X } from "lucide-react";
 import { Fragment, useRef, useState } from "react";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
@@ -14,6 +15,8 @@ import type { Envelope } from "@/features/envelopes/queries";
 import { budgetOrder } from "@/features/operations/envelope-order";
 import { usableEnvelopes } from "@/features/operations/usable";
 import { fundingShares } from "@/features/receipts/allocation";
+import { serviceMonthQuery, servicesQuery } from "@/features/services/queries";
+import { serviceNeeds } from "@/features/services/service-view";
 import { parseAmountInput } from "@/lib/amount-input";
 import { formatMoney } from "@/lib/money";
 import { monthName } from "@/lib/months";
@@ -70,6 +73,12 @@ export function PlanForm({ month, initial, previous, envelopes, onSaved }: PlanF
   const values = useWatch({ control }) as PlanFormValues;
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const [adding, setAdding] = useState("");
+
+  // Lo que piden los servicios de cada sobre este mes (M18): una guía al lado de cada uno.
+  const services = useQuery(servicesQuery);
+  const serviceMonth = useQuery(serviceMonthQuery(month));
+  const needs =
+    services.data && serviceMonth.data ? serviceNeeds(services.data, serviceMonth.data) : {};
 
   const envelopeById = new Map(envelopes.map((envelope) => [envelope.id, envelope]));
   const planned = new Set(values.lines.map((line) => line.envelopeId));
@@ -256,6 +265,7 @@ export function PlanForm({ month, initial, previous, envelopes, onSaved }: PlanF
             const chosen = fundingNames(line?.fundingNote ?? "", names);
             const unknown = unknownFunding(line?.fundingNote ?? "", names);
             const lineShares = shares?.filter((share) => share.envelopeId === envelopeId) ?? [];
+            const need = needs[envelopeId];
             return (
               <li key={field.key} className="flex flex-col gap-2 px-4 py-3">
                 <div className="flex items-center gap-3">
@@ -288,6 +298,12 @@ export function PlanForm({ month, initial, previous, envelopes, onSaved }: PlanF
                     </Button>
                   )}
                 </div>
+                {need && (
+                  <p className="-mt-1 text-caption text-ink-muted">
+                    Sus servicios: <Money cents={need.usdCents} currency="USD" /> (
+                    {need.names.join(", ")})
+                  </p>
+                )}
                 <button
                   type="button"
                   aria-expanded={expanded}
