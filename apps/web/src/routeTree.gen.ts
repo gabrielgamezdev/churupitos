@@ -29,6 +29,7 @@ import { Route as AuthenticatedDebtsDebtIdEditRouteImport } from './routes/_auth
 import { Route as AuthenticatedDebtsServicesServiceIdRouteImport } from './routes/_authenticated/debts.services.$serviceId'
 import { Route as AuthenticatedDebtsServicesNewRouteImport } from './routes/_authenticated/debts.services.new'
 import { Route as AuthenticatedOperationsOperationIdEditRouteImport } from './routes/_authenticated/operations.$operationId.edit'
+import { Route as AuthenticatedOperationsPayServiceServiceIdRouteImport } from './routes/_authenticated/operations.pay-service.$serviceId'
 import { Route as AuthenticatedOperationsPayDebtIdRouteImport } from './routes/_authenticated/operations.pay.$debtId'
 import { Route as AuthenticatedOperationsReceiveIncomeIdRouteImport } from './routes/_authenticated/operations.receive.$incomeId'
 import { Route as AuthenticatedSettingsAccountsAccountIdRouteImport } from './routes/_authenticated/settings.accounts.$accountId'
@@ -148,6 +149,12 @@ const AuthenticatedOperationsOperationIdEditRoute =
     path: '/operations/$operationId/edit',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedOperationsPayServiceServiceIdRoute =
+  AuthenticatedOperationsPayServiceServiceIdRouteImport.update({
+    id: '/operations/pay-service/$serviceId',
+    path: '/operations/pay-service/$serviceId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedOperationsPayDebtIdRoute =
   AuthenticatedOperationsPayDebtIdRouteImport.update({
     id: '/operations/pay/$debtId',
@@ -205,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/debts/services/$serviceId': typeof AuthenticatedDebtsServicesServiceIdRoute
   '/debts/services/new': typeof AuthenticatedDebtsServicesNewRoute
   '/operations/$operationId/edit': typeof AuthenticatedOperationsOperationIdEditRoute
+  '/operations/pay-service/$serviceId': typeof AuthenticatedOperationsPayServiceServiceIdRoute
   '/operations/pay/$debtId': typeof AuthenticatedOperationsPayDebtIdRoute
   '/operations/receive/$incomeId': typeof AuthenticatedOperationsReceiveIncomeIdRoute
   '/settings/accounts/$accountId': typeof AuthenticatedSettingsAccountsAccountIdRoute
@@ -232,6 +240,7 @@ export interface FileRoutesByTo {
   '/debts/services/$serviceId': typeof AuthenticatedDebtsServicesServiceIdRoute
   '/debts/services/new': typeof AuthenticatedDebtsServicesNewRoute
   '/operations/$operationId/edit': typeof AuthenticatedOperationsOperationIdEditRoute
+  '/operations/pay-service/$serviceId': typeof AuthenticatedOperationsPayServiceServiceIdRoute
   '/operations/pay/$debtId': typeof AuthenticatedOperationsPayDebtIdRoute
   '/operations/receive/$incomeId': typeof AuthenticatedOperationsReceiveIncomeIdRoute
   '/settings/accounts/$accountId': typeof AuthenticatedSettingsAccountsAccountIdRoute
@@ -261,6 +270,7 @@ export interface FileRoutesById {
   '/_authenticated/debts/services/$serviceId': typeof AuthenticatedDebtsServicesServiceIdRoute
   '/_authenticated/debts/services/new': typeof AuthenticatedDebtsServicesNewRoute
   '/_authenticated/operations/$operationId/edit': typeof AuthenticatedOperationsOperationIdEditRoute
+  '/_authenticated/operations/pay-service/$serviceId': typeof AuthenticatedOperationsPayServiceServiceIdRoute
   '/_authenticated/operations/pay/$debtId': typeof AuthenticatedOperationsPayDebtIdRoute
   '/_authenticated/operations/receive/$incomeId': typeof AuthenticatedOperationsReceiveIncomeIdRoute
   '/_authenticated/settings/accounts/$accountId': typeof AuthenticatedSettingsAccountsAccountIdRoute
@@ -290,6 +300,7 @@ export interface FileRouteTypes {
     | '/debts/services/$serviceId'
     | '/debts/services/new'
     | '/operations/$operationId/edit'
+    | '/operations/pay-service/$serviceId'
     | '/operations/pay/$debtId'
     | '/operations/receive/$incomeId'
     | '/settings/accounts/$accountId'
@@ -317,6 +328,7 @@ export interface FileRouteTypes {
     | '/debts/services/$serviceId'
     | '/debts/services/new'
     | '/operations/$operationId/edit'
+    | '/operations/pay-service/$serviceId'
     | '/operations/pay/$debtId'
     | '/operations/receive/$incomeId'
     | '/settings/accounts/$accountId'
@@ -345,6 +357,7 @@ export interface FileRouteTypes {
     | '/_authenticated/debts/services/$serviceId'
     | '/_authenticated/debts/services/new'
     | '/_authenticated/operations/$operationId/edit'
+    | '/_authenticated/operations/pay-service/$serviceId'
     | '/_authenticated/operations/pay/$debtId'
     | '/_authenticated/operations/receive/$incomeId'
     | '/_authenticated/settings/accounts/$accountId'
@@ -500,6 +513,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOperationsOperationIdEditRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/operations/pay-service/$serviceId': {
+      id: '/_authenticated/operations/pay-service/$serviceId'
+      path: '/operations/pay-service/$serviceId'
+      fullPath: '/operations/pay-service/$serviceId'
+      preLoaderRoute: typeof AuthenticatedOperationsPayServiceServiceIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/operations/pay/$debtId': {
       id: '/_authenticated/operations/pay/$debtId'
       path: '/operations/pay/$debtId'
@@ -564,6 +584,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedDebtsServicesServiceIdRoute: typeof AuthenticatedDebtsServicesServiceIdRoute
   AuthenticatedDebtsServicesNewRoute: typeof AuthenticatedDebtsServicesNewRoute
   AuthenticatedOperationsOperationIdEditRoute: typeof AuthenticatedOperationsOperationIdEditRoute
+  AuthenticatedOperationsPayServiceServiceIdRoute: typeof AuthenticatedOperationsPayServiceServiceIdRoute
   AuthenticatedOperationsPayDebtIdRoute: typeof AuthenticatedOperationsPayDebtIdRoute
   AuthenticatedOperationsReceiveIncomeIdRoute: typeof AuthenticatedOperationsReceiveIncomeIdRoute
   AuthenticatedSettingsAccountsAccountIdRoute: typeof AuthenticatedSettingsAccountsAccountIdRoute
@@ -593,6 +614,8 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedDebtsServicesNewRoute: AuthenticatedDebtsServicesNewRoute,
   AuthenticatedOperationsOperationIdEditRoute:
     AuthenticatedOperationsOperationIdEditRoute,
+  AuthenticatedOperationsPayServiceServiceIdRoute:
+    AuthenticatedOperationsPayServiceServiceIdRoute,
   AuthenticatedOperationsPayDebtIdRoute: AuthenticatedOperationsPayDebtIdRoute,
   AuthenticatedOperationsReceiveIncomeIdRoute:
     AuthenticatedOperationsReceiveIncomeIdRoute,

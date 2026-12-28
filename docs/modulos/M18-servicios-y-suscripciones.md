@@ -48,7 +48,8 @@ Ninguna sección nueva: la vista Servicios dentro de Deudas, y su formulario.
    y en las copias.
 2. [x] **La vista Servicios** (2026-12-28): lo del mes por fecha, lo pagado con ✅, cuánto se va al mes
    y al año; crear, corregir, dar de baja y reactivar.
-3. [ ] **Pagar** desde la lista, y «Ya está pagado» sin gasto.
+3. [x] **Pagar** desde la lista, y «Ya está pagado» sin gasto (2026-12-28). Registrar paga
+   una deuda o un mes de un servicio con la misma pieza (`Paying`).
 4. [ ] **Los avisos** en «Para revisar».
 5. [ ] **En Planear:** cuánto necesita cada sobre para sus servicios ese mes.
 6. [ ] **La carga inicial:** los servicios del hogar, con sus pagos de diciembre enlazados;

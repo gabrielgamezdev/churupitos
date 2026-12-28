@@ -36,6 +36,28 @@ async function setServiceEnded({ id, ended }: { id: string; ended: string | null
   if (error) throw error;
 }
 
+// Un mes pagado sin gasto (por otro medio), el día que se diga o, sin día, hoy en Caracas (lo
+// pone la base); o desmarcado. Uno pagado con un gasto se deshace borrando el gasto.
+async function setServicePaid({
+  serviceId,
+  month,
+  paid,
+  day,
+}: {
+  serviceId: string;
+  month: string;
+  paid: boolean;
+  day?: string;
+}) {
+  const { error } = await supabase.rpc("set_service_paid", {
+    target_service: serviceId,
+    target_month: firstDay(month),
+    paid,
+    paid_day: day,
+  });
+  if (error) throw error;
+}
+
 // Devuelve lo que borró, para deshacerlo.
 async function deleteService(id: string): Promise<Json> {
   const { data, error } = await supabase.rpc("delete_service", { service_id: id });
@@ -60,6 +82,14 @@ export function useSetServiceEnded() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: setServiceEnded,
+    onSuccess: () => queryClient.invalidateQueries(),
+  });
+}
+
+export function useSetServicePaid() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: setServicePaid,
     onSuccess: () => queryClient.invalidateQueries(),
   });
 }
@@ -94,6 +124,18 @@ export function undoServiceEnded(id: string, before: string | null) {
 export function undoDeletedService(snapshot: Json) {
   return async () => {
     await restoreService(snapshot);
+    await appQueryClient.invalidateQueries();
+  };
+}
+
+// El mes vuelve a como estaba antes de marcarlo o desmarcarlo: si estaba marcado, con su día.
+export function undoServicePaid(
+  serviceId: string,
+  month: string,
+  before: { paid: boolean; day: string | null },
+) {
+  return async () => {
+    await setServicePaid({ serviceId, month, paid: before.paid, day: before.day ?? undefined });
     await appQueryClient.invalidateQueries();
   };
 }

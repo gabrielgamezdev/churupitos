@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import type { Json } from "@/lib/database.types";
+import { firstDay } from "@/lib/months";
 import { queryClient as appQueryClient } from "@/lib/query-client";
 import { supabase } from "@/lib/supabase";
 
@@ -16,10 +17,32 @@ export type SaveOperationArgs = {
   entries: EntryInput[];
   // Si este gasto paga una deuda: la deja pagada en el mismo paso (M13, R17).
   debtId?: string;
+  // Si paga un mes de un servicio («2026-12»): lo deja pagado en el mismo paso (M18, R23).
+  service?: { id: string; month: string };
 };
 
 // Guarda una operación con la función de la base (ADR 0008), que la comprueba entera.
-async function saveOperation({ id, kind, day, description, entries, debtId }: SaveOperationArgs) {
+async function saveOperation({
+  id,
+  kind,
+  day,
+  description,
+  entries,
+  debtId,
+  service,
+}: SaveOperationArgs) {
+  if (service) {
+    const { error } = await supabase.rpc("pay_service", {
+      target_service: service.id,
+      target_month: firstDay(service.month),
+      op_id: id,
+      op_date: day,
+      op_description: description,
+      op_entries: entries,
+    });
+    if (error) throw error;
+    return;
+  }
   if (debtId) {
     const { error } = await supabase.rpc("pay_debt", {
       target_debt: debtId,

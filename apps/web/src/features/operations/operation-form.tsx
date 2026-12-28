@@ -24,7 +24,6 @@ import {
   type EnvelopeUsage,
 } from "@/features/envelopes/queries";
 import { amountInputText, parseAmountInput } from "@/lib/amount-input";
-import type { Debt } from "@/features/debts/queries";
 import { CURRENCY_NAMES, formatMoney, formatRate, type Currency } from "@/lib/money";
 import { addDays, monthOf, today } from "@/lib/months";
 import { ClosedMonthNotice } from "@/features/months/closed-month-notice";
@@ -50,6 +49,7 @@ import {
   splitPending,
   type OperationFormValues,
 } from "./operation-form-schema";
+import type { Paying } from "./paying";
 import { undoSavedOperation, useSaveOperation, type SaveOperationArgs } from "./save";
 import type { Carry } from "./move-form-schema";
 import { Remaining } from "./remaining";
@@ -84,8 +84,9 @@ interface OperationFormProps {
   rememberFor?: string;
   // Al registrar, pasar a Mover con lo ya escrito.
   onMove?: (carry: Carry) => void;
-  // La deuda que paga este gasto (M13): se enseña arriba y queda pagada al guardar.
-  debt?: Debt;
+  // Lo que paga este gasto, si paga algo (una deuda, M13; un mes de un servicio, M18): se
+  // enseña arriba y queda pagado al guardar.
+  paying?: Paying;
   // Al registrar, «Leer una captura» (M15): rellena lo que dice la captura del pago.
   readsCaptures?: boolean;
   // Llegó una con Compartir → Churupitos: se lee al abrir.
@@ -103,7 +104,7 @@ export function OperationForm({
   onlyCurrency,
   rememberFor,
   onMove,
-  debt,
+  paying,
   readsCaptures = false,
   readsSharedCapture = false,
   onSaved,
@@ -144,13 +145,13 @@ export function OperationForm({
   const lines = useFieldArray({ control, name: "lines" });
   const values = useWatch({ control }) as OperationFormValues;
   const account = accounts.data?.find((row) => row.accountId === values.accountId);
-  // Pagando en la moneda de la deuda, el monto es el suyo; en otra, lo dice quien paga.
+  // Pagando en la moneda de lo que se paga, el monto es el suyo; en otra, lo dice quien paga.
   const accountCurrency = account?.currency;
   useEffect(() => {
-    if (debt && accountCurrency === debt.currency && !getValues("total")) {
-      setValue("total", amountInputText(debt.amountCents));
+    if (paying && accountCurrency === paying.currency && !getValues("total")) {
+      setValue("total", amountInputText(paying.amountCents));
     }
-  }, [accountCurrency, debt, getValues, setValue]);
+  }, [accountCurrency, paying, getValues, setValue]);
   const cells = useQuery({
     ...accountCellsQuery(values.accountId),
     enabled: values.accountId !== "",
@@ -215,7 +216,8 @@ export function OperationForm({
         day: submitted.day,
         description: submitted.description.trim(),
         entries,
-        debtId: debt?.id,
+        debtId: paying?.kind === "debt" ? paying.id : undefined,
+        service: paying?.kind === "service" ? { id: paying.id, month: paying.month } : undefined,
       });
       if (rememberFor) rememberAccount(rememberFor, submitted.accountId);
       // Cómo quedó, con los saldos de antes de guardar: los de después aún no llegaron.
@@ -230,8 +232,10 @@ export function OperationForm({
             )
           : undefined;
       showToast({
-        message: debt
-          ? "Deuda pagada"
+        message: paying
+          ? paying.kind === "debt"
+            ? "Deuda pagada"
+            : "Servicio pagado"
           : previous
             ? "Corrección guardada"
             : submitted.kind === "income"
@@ -308,15 +312,26 @@ export function OperationForm({
       shouldValidate: Boolean(errors.lines),
     });
   };
-  // La tasa a la que se pagó, si es en otra moneda: sale de los dos montos (R8).
-  const debtRate =
-    debt && account && total > 0 && account.currency !== debt.currency
-      ? account.currency === "VES"
-        ? formatRate(total, debt.amountCents)
-        : formatRate(debt.amountCents, total)
+  // La tasa a la que se pagó, si es en otra moneda: sale de los dos montos (R8). Y de un
+  // servicio pagado en otra moneda que su precio, lo de la última vez, como guía.
+  const lastPaid =
+    paying?.kind === "service" &&
+    paying.lastPaid &&
+    account &&
+    account.currency === paying.lastPaid.currency &&
+    account.currency !== paying.currency
+      ? paying.lastPaid
       : null;
-  const saveLabel = debt
-    ? "Pagar deuda"
+  const paidRate =
+    paying && account && total > 0 && account.currency !== paying.currency
+      ? account.currency === "VES"
+        ? formatRate(total, paying.amountCents)
+        : formatRate(paying.amountCents, total)
+      : null;
+  const saveLabel = paying
+    ? paying.kind === "debt"
+      ? "Pagar deuda"
+      : "Pagar servicio"
     : previous
       ? "Guardar corrección"
       : values.kind === "income"
@@ -326,12 +341,12 @@ export function OperationForm({
           : "Guardar gasto";
   return (
     <form onSubmit={submit} noValidate className="flex flex-1 flex-col gap-5">
-      {debt ? (
+      {paying ? (
         <div className="flex items-center justify-between gap-3 rounded-lg bg-surface-raised p-4">
-          <span className="min-w-0 text-body">{debt.description}</span>
+          <span className="min-w-0 text-body">{paying.description}</span>
           <Money
-            cents={debt.amountCents}
-            currency={debt.currency}
+            cents={paying.amountCents}
+            currency={paying.currency}
             className="shrink-0 text-amount"
           />
         </div>
@@ -361,7 +376,7 @@ export function OperationForm({
       )}
 
       <Field
-        label={debt ? "Lo que se pagó" : "Monto"}
+        label={paying ? "Lo que se pagó" : "Monto"}
         htmlFor="amount"
         error={errors.total?.message}
       >
@@ -376,8 +391,13 @@ export function OperationForm({
           {...register("total")}
         />
       </Field>
-      {debtRate && (
-        <p className="-mt-3 text-caption text-ink-muted">Tasa: Bs {debtRate} por dólar</p>
+      {lastPaid && (
+        <p className="-mt-3 text-caption text-ink-muted">
+          La última vez: <Money cents={lastPaid.cents} currency={lastPaid.currency} />
+        </p>
+      )}
+      {paidRate && (
+        <p className="-mt-3 text-caption text-ink-muted">Tasa: Bs {paidRate} por dólar</p>
       )}
 
       <Field label="Cuenta" htmlFor="account" error={errors.accountId?.message}>
@@ -610,7 +630,7 @@ export function OperationForm({
           <Button type="button" variant="link" className="px-0" onClick={toggleFee}>
             Agregar comisión
           </Button>
-          {values.kind === "expense" && !debt && (
+          {values.kind === "expense" && !paying && (
             <Button type="button" variant="link" className="px-0" onClick={markFee}>
               Es una comisión
             </Button>

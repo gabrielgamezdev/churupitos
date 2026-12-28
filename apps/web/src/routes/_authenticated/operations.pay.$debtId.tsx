@@ -72,7 +72,13 @@ function PayDebt({ debt }: { debt: Debt }) {
       <OperationForm
         operationId={operationId}
         initial={initial}
-        debt={debt}
+        paying={{
+          kind: "debt",
+          id: debt.id,
+          description: debt.description,
+          amountCents: debt.amountCents,
+          currency: debt.currency,
+        }}
         rememberFor={session.user.id}
         onSaved={close}
       />

@@ -6,7 +6,6 @@ import { List, ListRow } from "@/components/list";
 import { Money } from "@/components/money";
 import { EmptyState, MissingData, StaleDataBanner } from "@/components/states";
 import { StatusBadge } from "@/components/status-badge";
-import { buttonVariants } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAccountBalances } from "@/features/balances/use-account-balances";
@@ -15,6 +14,7 @@ import type { Currency } from "@/lib/money";
 import { dayMonthLabel, monthLabel, monthName, monthOf } from "@/lib/months";
 import { cn } from "@/lib/utils";
 
+import { ServiceActions } from "./service-actions";
 import { serviceMonthQuery, servicesQuery, type Service, type ServiceCharge } from "./queries";
 import {
   chargeState,
@@ -248,15 +248,7 @@ function ServiceRow({ service, charge, state, place }: ServiceRowProps) {
           </span>
         </CollapsibleTrigger>
         <CollapsibleContent className="px-4 pb-3">
-          <div className="flex flex-col gap-2 rounded-md bg-surface-sunken p-3">
-            <Link
-              to="/debts/services/$serviceId"
-              params={{ serviceId: service.id }}
-              className={buttonVariants({ variant: "outline" })}
-            >
-              Corregir
-            </Link>
-          </div>
+          <ServiceActions service={service} charge={charge} />
         </CollapsibleContent>
       </li>
     </Collapsible>
