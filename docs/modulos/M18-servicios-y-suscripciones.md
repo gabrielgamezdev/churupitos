@@ -43,8 +43,9 @@ Ninguna sección nueva: la vista Servicios dentro de Deudas, y su formulario.
 
 ## Pasos
 
-1. [x] **La base** (2026-12-28, `R23`): los servicios, el enlace de cada gasto con su mes, lo marcado sin
-   gasto, el calendario de cada mes, permisos por fila y pruebas.
+1. [x] **La base** (2026-12-28, `R23`): los servicios, el enlace de cada gasto con su mes,
+   lo marcado sin gasto, el calendario de cada mes, permisos por fila y pruebas; en la nube,
+   y en las copias.
 2. [ ] **La vista Servicios:** lo del mes por fecha, lo pagado con ✅, cuánto se va al mes
    y al año; crear, corregir, dar de baja y reactivar.
 3. [ ] **Pagar** desde la lista, y «Ya está pagado» sin gasto.
