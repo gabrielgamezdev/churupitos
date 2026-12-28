@@ -198,6 +198,13 @@ desvanecido corto en vez de subir, y nada falló en el check.
 **Los `@keyframes` propios llevan nombres que tw-animate-css no usa (`rise`, `reveal`).**
 Lo que sale de verdad: `grep -o "@keyframes [a-z-]*" apps/web/dist/assets/*.css`.
 
+### `mx-auto` dentro de un `flex-col` encoge al hijo hasta su contenido
+En un contenedor flex en columna, los márgenes automáticos del eje cruzado anulan el
+`stretch`: el hijo ya no ocupa el ancho, solo lo que mide su contenido. En M17, la barra de
+secciones pasó a `flex-col` para la versión lateral, y su lista (`mx-auto max-w-md`) se
+encogió en el teléfono: las pestañas se juntaron en el centro y las etiquetas se pisaban.
+**Un hijo centrado con `mx-auto` en un `flex-col` lleva también `w-full`.**
+
 ### Un color o un tamaño de texto desaparece al pasar por `cn`
 `cn` junta clases y, si dos chocan, se queda con la última. Solo conoce los tamaños
 de Tailwind (`text-sm`…): `text-amount` o `text-label` los toma por colores, así que

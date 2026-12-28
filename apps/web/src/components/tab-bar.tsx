@@ -134,7 +134,7 @@ export function TabBar() {
         <img src="/favicon.svg" alt="" className="size-7" />
         Churupitos
       </p>
-      <ul className="mx-auto flex h-(--tab-bar-height) max-w-md md:mx-0 md:h-auto md:max-w-none md:flex-col md:gap-1">
+      <ul className="mx-auto flex h-(--tab-bar-height) w-full max-w-md md:mx-0 md:h-auto md:max-w-none md:flex-col md:gap-1">
         {SECTIONS.slice(0, SECTIONS_BEFORE_REGISTER).map(tab)}
         {/* A la izquierda, Registrar va primero y ancho: es lo que más se hace. */}
         <li className="flex min-w-0 flex-1 md:order-first md:mb-4 md:flex-none">
