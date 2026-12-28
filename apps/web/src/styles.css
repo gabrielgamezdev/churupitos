@@ -10,8 +10,10 @@
    Por eso los componentes no usan la variante `dark:`. */
 :root {
   color-scheme: light dark;
-  /* El alto de la barra de secciones, sin el hueco de la barra del sistema. */
+  /* El alto de la barra de secciones, sin el hueco de la barra del sistema; y el ancho de
+     la barra lateral, que la sustituye en una tablet o en el PC (M17). */
   --tab-bar-height: 4.5rem;
+  --sidebar-width: 0px;
 
   /* Las duraciones del movimiento (M17): pulsar, lo pequeño (un desplegable, un
      indicador), lo normal, y una hoja que sube. Las salidas usan la de un escalón más
@@ -297,6 +299,15 @@
   }
 }
 
+/* Desde 768 px (`md`), las secciones van en una barra a la izquierda: abajo no queda barra,
+   y lo fijo (el aviso, «estirar») se centra en lo que queda a su derecha. */
+@media (width >= 48rem) {
+  :root {
+    --tab-bar-height: 0px;
+    --sidebar-width: 15rem;
+  }
+}
+
 /* Transiciones entre pantallas (M17): las View Transitions del navegador, con el tipo que
    decide src/lib/screen-transition.ts. Cortas: la pantalla de antes se va en --dur-fast y
    la nueva llega en --dur-slow; lo que se desplaza, poco. Sin tipo, o con menos movimiento,
@@ -438,6 +449,13 @@
   [role="radio"] {
     -webkit-user-select: none;
     user-select: none;
+  }
+  /* Con ratón, la mano sobre lo que se pulsa: Tailwind 4 la quitó de los botones. */
+  button:not(:disabled),
+  [role="button"],
+  [role="radio"],
+  [role="switch"] {
+    cursor: pointer;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-focus-ring;

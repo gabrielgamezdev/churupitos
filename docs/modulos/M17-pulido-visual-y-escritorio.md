@@ -69,7 +69,10 @@ Solo una nueva: la 404. Cambian todas las demás.
    entrar llega desde la derecha y volver desde la izquierda, las secciones se funden y los
    formularios suben y bajan; la barra se queda quieta y la cifra de la tarjeta de moneda
    viaja a su pantalla.
-6. [ ] **Escritorio y tablet.**
+6. [x] **Escritorio y tablet** (2026-12-27): desde 768 px, la barra lateral con «Registrar»
+   arriba y Ajustes al pie, la columna más ancha (y un formulario, menos), las monedas de
+   Inicio lado a lado, Presupuesto en dos columnas desde 1024 px y las hojas como panel a la
+   derecha. Con ratón, la mano en lo que se pulsa.
 7. [ ] **Detalles:** 404, títulos, sin indexar, contraste y revisión.
 8. [ ] **En los teléfonos y en el PC.**
 

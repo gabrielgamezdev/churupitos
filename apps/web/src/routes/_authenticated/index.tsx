@@ -56,7 +56,8 @@ function Greeting() {
       <Link
         to="/settings"
         aria-label="Ajustes"
-        className={buttonVariants({ variant: "ghost", size: "icon" })}
+        // En la tablet o el PC, Ajustes está en la barra lateral.
+        className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "md:hidden")}
       >
         <Settings aria-hidden="true" />
       </Link>
@@ -77,7 +78,7 @@ function TodayByCurrency() {
         queries={queries}
         errorMessage="No se pudieron cargar los saldos."
         skeleton={
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 md:grid md:grid-cols-2">
             <CurrencyCardSkeleton />
             <CurrencyCardSkeleton />
           </div>
@@ -93,26 +94,29 @@ function TodayByCurrency() {
   return (
     <section aria-label="Lo que hay hoy" className="flex flex-col gap-3">
       <StaleDataBanner queries={queries} />
-      {totals.data.map((total) => (
-        <Link
-          key={total.currency}
-          to="/currencies/$currency"
-          params={{ currency: currencySlug(total.currency) }}
-          // Toda la tarjeta se pulsa: se hunde al tocarla.
-          className="group/card rounded-xl transition-transform duration-(--dur-press) ease-out active:scale-[0.98] motion-reduce:active:scale-100"
-        >
-          <CurrencyCard
-            currency={total.currency}
-            ownCents={total.ownCents}
-            totalCents={total.totalCents}
-            thirdPartyCents={total.thirdPartyCents}
-            accountCount={
-              accounts.data.filter((a) => a.currency === total.currency && !a.archived).length
-            }
-            tappable
-          />
-        </Link>
-      ))}
+      {/* En la tablet o el PC, las dos monedas lado a lado. */}
+      <div className="flex flex-col gap-3 md:grid md:grid-cols-2">
+        {totals.data.map((total) => (
+          <Link
+            key={total.currency}
+            to="/currencies/$currency"
+            params={{ currency: currencySlug(total.currency) }}
+            // Toda la tarjeta se pulsa: se hunde al tocarla.
+            className="group/card rounded-xl transition-transform duration-(--dur-press) ease-out active:scale-[0.98] motion-reduce:active:scale-100"
+          >
+            <CurrencyCard
+              currency={total.currency}
+              ownCents={total.ownCents}
+              totalCents={total.totalCents}
+              thirdPartyCents={total.thirdPartyCents}
+              accountCount={
+                accounts.data.filter((a) => a.currency === total.currency && !a.archived).length
+              }
+              tappable
+            />
+          </Link>
+        ))}
+      </div>
     </section>
   );
 }

@@ -38,7 +38,7 @@ export function Toaster() {
       role="status"
       aria-live="polite"
       className={cn(
-        "pointer-events-none fixed inset-x-0 z-40 mx-auto flex max-w-md px-4",
+        "pointer-events-none fixed inset-x-0 z-40 mx-auto flex max-w-md px-4 md:left-(--sidebar-width)",
         isFormScreen(pathname)
           ? "bottom-[calc(env(safe-area-inset-bottom,0px)_+_5.5rem)]"
           : "bottom-[calc(var(--tab-bar-height)_+_env(safe-area-inset-bottom,0px)_+_0.5rem)]",

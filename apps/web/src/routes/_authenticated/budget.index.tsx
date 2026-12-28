@@ -92,7 +92,7 @@ function BudgetPage() {
     });
 
   return (
-    <Screen>
+    <Screen className="lg:max-w-5xl">
       <ScreenHeader
         title="Presupuesto"
         action={monthChecks && !closed && <EditMonthLink month={month} />}
@@ -119,26 +119,37 @@ function BudgetPage() {
 
       {checks.data ? (
         monthChecks ? (
-          <>
-            <IncomesSection
-              month={month}
-              closed={closed}
-              incomes={incomes}
-              accounts={accounts}
-              accountById={accountById}
-              envelopeById={envelopeById}
-            />
-            <PlanSection month={month} lines={lines} incomes={incomes} envelopes={envelopes} />
-            <section aria-labelledby="checks-title" className="flex flex-col gap-3">
-              <h2 id="checks-title" className="text-heading">
-                El cuadre
-              </h2>
-              <BudgetCheckList checks={monthChecks} />
-            </section>
-            {month === lastBudgetMonth && nextToPrepare && (
-              <PrepareMonth month={nextToPrepare} from={month} />
-            )}
-          </>
+          // En el PC, dos columnas: los ingresos y el cuadre a la izquierda, los sobres a la
+          // derecha. En el teléfono, una sola, en el orden de siempre: `contents` deja que
+          // `order` coloque los bloques de las dos.
+          <div className="flex flex-col gap-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
+            <div className="contents lg:flex lg:flex-col lg:gap-6">
+              <div className="order-1">
+                <IncomesSection
+                  month={month}
+                  closed={closed}
+                  incomes={incomes}
+                  accounts={accounts}
+                  accountById={accountById}
+                  envelopeById={envelopeById}
+                />
+              </div>
+              <section aria-labelledby="checks-title" className="order-3 flex flex-col gap-3">
+                <h2 id="checks-title" className="text-heading">
+                  El cuadre
+                </h2>
+                <BudgetCheckList checks={monthChecks} />
+              </section>
+              {month === lastBudgetMonth && nextToPrepare && (
+                <div className="order-4">
+                  <PrepareMonth month={nextToPrepare} from={month} />
+                </div>
+              )}
+            </div>
+            <div className="order-2 lg:order-none">
+              <PlanSection month={month} lines={lines} incomes={incomes} envelopes={envelopes} />
+            </div>
+          </div>
         ) : (
           <div className="flex flex-col gap-3 rounded-lg bg-surface-raised pb-4">
             <EmptyState>Sin presupuesto en {monthName(month)}</EmptyState>

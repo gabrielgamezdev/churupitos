@@ -418,7 +418,7 @@ export function PlanForm({ month, initial, previous, envelopes, onSaved }: PlanF
       </section>
 
       {/* El cuadre y «Guardar», pegados abajo, como en Registrar. */}
-      <div className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2 border-t border-hairline bg-surface px-4 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)_+_0.75rem)]">
+      <div className="sticky bottom-0 -mx-4 mt-auto md:-mx-8 md:px-8 flex flex-col gap-2 border-t border-hairline bg-surface px-4 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)_+_0.75rem)]">
         <dl className="grid grid-cols-3 gap-2 text-caption text-ink-muted">
           <div className="flex flex-col">
             <dt>Se espera</dt>

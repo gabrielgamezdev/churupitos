@@ -55,6 +55,9 @@ interface SheetContentProps extends Omit<
 // el velo se aclara a la par. Se mueve con estilos en línea, sin pasar por React: a 60
 // cuadros por segundo no hay renders. Al cerrarse, la salida de Radix sigue desde donde
 // la soltó el dedo.
+// Desde `md`, la hoja es un panel a la derecha, a toda altura (M17).
+const PANEL_QUERY = "(width >= 48rem)";
+
 function useDragToDismiss() {
   const sheet = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
@@ -77,8 +80,9 @@ function useDragToDismiss() {
   };
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    // La X se toca, no se arrastra.
+    // La X se toca, no se arrastra; y el panel de la tablet o el PC no baja.
     if (event.button !== 0 || (event.target as Element).closest("button")) return;
+    if (window.matchMedia(PANEL_QUERY).matches) return;
     drag.current = { startY: event.clientY, startedAt: event.timeStamp, offset: 0 };
     event.currentTarget.setPointerCapture(event.pointerId);
     settle(false);
@@ -132,10 +136,13 @@ function SheetContent({ title, eyebrow, className, children, ...props }: SheetCo
         onOpenAutoFocus={(event) => event.preventDefault()}
         className={cn(
           "fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] w-full max-w-md flex-col rounded-t-lg bg-surface-raised pb-[env(safe-area-inset-bottom,0px)] outline-none",
+          "md:inset-x-auto md:top-0 md:right-0 md:max-h-none md:w-[26rem] md:max-w-none md:rounded-none md:rounded-l-xl md:pt-[env(safe-area-inset-top,0px)] md:shadow-overlay",
           // Sube con la curva de cajón (M17) y baja más deprisa; con menos movimiento, solo se
           // desvanece.
           "slide-in-from-bottom slide-out-to-bottom ease-drawer data-[state=closed]:animate-out data-[state=closed]:duration-(--dur-slow) data-[state=open]:animate-in data-[state=open]:duration-(--dur-sheet)",
           "motion-reduce:fade-in-0 motion-reduce:fade-out-0 motion-reduce:slide-in-from-bottom-0 motion-reduce:slide-out-to-bottom-0",
+          // El panel entra y sale por la derecha.
+          "md:slide-in-from-bottom-0 md:slide-out-to-bottom-0 md:slide-in-from-right md:slide-out-to-right md:motion-reduce:slide-in-from-right-0 md:motion-reduce:slide-out-to-right-0",
           className,
         )}
         {...props}
@@ -144,7 +151,7 @@ function SheetContent({ title, eyebrow, className, children, ...props }: SheetCo
         <div {...handlers} className="shrink-0 touch-none">
           <div
             aria-hidden="true"
-            className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-line-strong/50"
+            className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-line-strong/50 md:invisible"
           />
           <div className="flex items-start justify-between gap-2 px-4 pt-2">
             <div className="flex min-w-0 flex-col gap-0.5 pt-2">

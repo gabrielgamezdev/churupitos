@@ -30,11 +30,14 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 // Con sesión, cada pantalla lleva debajo la barra de secciones, y encima de ella el
-// aviso de lo que se acaba de guardar.
+// aviso de lo que se acaba de guardar. En una tablet o en el PC, la barra va a la
+// izquierda y las pantallas, en lo que queda a su derecha (M17).
 function AuthenticatedLayout() {
   return (
     <>
-      <Outlet />
+      <div className="md:pl-(--sidebar-width)">
+        <Outlet />
+      </div>
       <Toaster />
       <TabBar />
     </>

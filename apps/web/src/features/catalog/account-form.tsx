@@ -146,7 +146,7 @@ export function AccountForm({ account, captureHints = [], onDone }: AccountFormP
       {account && <AccountRetire account={account} captureHints={captureHints} onDone={onDone} />}
 
       {/* Pegado abajo, como en los demás formularios. */}
-      <div className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2 border-t border-hairline bg-surface px-4 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)_+_0.75rem)]">
+      <div className="sticky bottom-0 -mx-4 mt-auto md:-mx-8 md:px-8 flex flex-col gap-2 border-t border-hairline bg-surface px-4 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)_+_0.75rem)]">
         {save.error && (
           <p role="alert" className="text-body text-destructive">
             No se guardó. {writeErrorMessage(save.error)}

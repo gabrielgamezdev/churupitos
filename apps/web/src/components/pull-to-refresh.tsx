@@ -71,7 +71,7 @@ export function PullToRefresh({ onRefresh, children }: PullToRefreshProps) {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-[env(safe-area-inset-top,0px)] z-40 flex justify-center"
+        className="pointer-events-none fixed inset-x-0 top-[env(safe-area-inset-top,0px)] z-40 flex justify-center md:left-(--sidebar-width)"
         style={{
           transform: `translateY(${offset - 44}px)`,
           opacity: Math.min(offset / PULL_THRESHOLD_PX, 1),
