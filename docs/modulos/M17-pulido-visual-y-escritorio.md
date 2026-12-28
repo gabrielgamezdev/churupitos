@@ -1,6 +1,7 @@
 # M17 · Pulido visual y escritorio
 
-- **Estado:** en curso (desde 2026-12-27). El plan está aprobado.
+- **Estado:** cerrado el 2026-12-28 (empezó el 2026-12-27). Congelado: lo que siga vigente
+  vive en `docs/DESIGN_SYSTEM.md`, `docs/TRAMPAS.md`, `.claude/skills/` y el código.
 - **Objetivo:** que Churupitos se vea y se sienta mucho mejor: un sistema de movimiento,
   una paleta nueva que se elige, microinteracciones con motivo, transiciones entre
   pantallas y un escritorio de verdad. El autor acepta que el diseño cambie del todo.
@@ -92,7 +93,9 @@ Solo una nueva: la 404. Cambian todas las demás.
      cookies propias ni analítica.
    - De paso: la barra de abajo volvió a ocupar todo el ancho (se había encogido en el
      paso 6).
-8. [ ] **En los teléfonos y en el PC.**
+8. [x] **En los teléfonos y en el PC** (2026-12-28): lo usaron en los dos teléfonos sin
+   notar nada raro. La barra de abajo encogida, que se vio en el teléfono, se arregló en el
+   paso 7.
 
 Cada paso termina con su commit y con un push, para probarlo en el teléfono.
 

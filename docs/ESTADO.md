@@ -1,6 +1,6 @@
 # Estado
 
-## Ahora: M17 · Pulido visual y escritorio
+## Ahora: M18 · Servicios y suscripciones (el plan, en conversación)
 
 El **2026-11-01 fue el corte**: octubre se terminó en el Excel, la base se recargó una
 última vez (todo hasta octubre, y el presupuesto y las deudas de noviembre), con los 468
@@ -8,9 +8,9 @@ saldos iguales al Excel, y desde ese día la fuente es la app. El Excel se jubil
 libros quedan en `privado/excels/` como histórico. Lo registrado en la app hasta octubre
 ya estaba en el Excel; su copia está en `privado/respaldos/`.
 
-M17 lo pide el autor: un sistema de movimiento, una paleta nueva que se elige,
-microinteracciones, transiciones y un escritorio de verdad. Su plan:
-`docs/modulos/M17-pulido-visual-y-escritorio.md`.
+M18 lo pide el autor: los servicios y las suscripciones de cada mes, que hoy se anotan
+en Deudas o no se anotan, con su propio sitio dentro de Deudas, y avisos para que ninguno
+se quede sin cobrar por falta de dinero a mano. Su plan se está cerrando.
 
 Desde el corte, la marca está puesta (la recarga se niega), lo importado se corrige como
 lo demás, los meses se cierran solos el día 5 del siguiente (`R21`) y hay copias de la base
@@ -31,8 +31,9 @@ M9 · Cobros y reparto, M10 · El mes y M11 · Sobres y cuentas el 2026-11-01
 (`docs/modulos/M12-despues-del-corte.md`), M13 · Lo que pidió el uso el 2026-11-15
 (`docs/modulos/M13-lo-que-pidio-el-uso.md`), M14 · Lo que pidió el uso, II y M15 ·
 Registrar desde una captura el 2026-12-11 (`docs/modulos/M14-lo-que-pidio-el-uso-ii.md` y
-`M15-registrar-desde-una-captura.md`), y M16 · Cobros en partes el 2026-12-11
-(`docs/modulos/M16-cobros-en-partes.md`).
+`M15-registrar-desde-una-captura.md`), M16 · Cobros en partes el 2026-12-11
+(`docs/modulos/M16-cobros-en-partes.md`), y M17 · Pulido visual y escritorio el 2026-12-28
+(`docs/modulos/M17-pulido-visual-y-escritorio.md`).
 
 ## Cómo se publica
 
@@ -86,7 +87,8 @@ del producto:
   ajustes del arrastre, y los meses pasados se cierran solos (`R21`).
 - **El inicio** sigue el de la versión anterior: una tarjeta por moneda → cuentas
   de esa moneda → libro de la cuenta.
-- **Claro y oscuro, según el teléfono** (2026-10-15).
+- **Claro y oscuro, según el teléfono** (2026-10-15); desde M17 (2026-12-27) también se
+  eligen a mano en Ajustes, con cuatro paletas.
 - **Repositorio público** en GitHub, como portafolio, con licencia MIT.
 - **Costo cero**: planes gratis y sin método de pago en Cloudflare, Supabase y GitHub,
   y Cloudflare solo sirve estáticos (ADR 0007). La app lleva un freno: más de 60
