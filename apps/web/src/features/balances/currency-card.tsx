@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import { Money } from "@/components/money";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CURRENCY_NAMES, type Currency } from "@/lib/money";
+import { useReveal } from "@/lib/reveal";
 import { cn } from "@/lib/utils";
 
 import { currencyDetails } from "./currency-summary";
@@ -30,10 +31,16 @@ export function CurrencyCard({
   tappable = false,
   className,
 }: CurrencyCardProps) {
+  // Si llega en lugar de su esqueleto, se aclara (M17).
+  const reveal = useReveal();
   return (
     <article
       aria-label={CURRENCY_NAMES[currency]}
-      className={cn("flex flex-col gap-3 rounded-xl bg-surface-raised p-4 shadow-card", className)}
+      className={cn(
+        "flex flex-col gap-3 rounded-xl bg-surface-raised p-4 shadow-card",
+        reveal,
+        className,
+      )}
     >
       <div className="flex items-center gap-3">
         <span

@@ -1,5 +1,6 @@
 import { Slot } from "radix-ui";
 
+import { useReveal } from "@/lib/reveal";
 import { cn } from "@/lib/utils";
 
 // Las listas del design system: un bloque `surface-raised` con filas separadas por
@@ -26,6 +27,8 @@ interface ListRowProps extends React.ComponentProps<"div"> {
 // de alto para el pulgar.
 export function ListRow({ asChild = false, className, ...props }: ListRowProps) {
   const Comp = asChild ? Slot.Root : "div";
+  // Si llega en lugar de un esqueleto, se aclara (M17).
+  const reveal = useReveal();
   return (
     <li>
       <Comp
@@ -34,6 +37,7 @@ export function ListRow({ asChild = false, className, ...props }: ListRowProps) 
           // Al tocarla, el fondo; con ratón, un poco ya al pasar por encima.
           asChild &&
             "transition-colors duration-(--dur-fast) ease-out hover:bg-surface-sunken/60 active:bg-surface-sunken",
+          reveal,
           className,
         )}
         {...props}

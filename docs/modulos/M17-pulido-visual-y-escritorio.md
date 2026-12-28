@@ -59,12 +59,12 @@ Solo una nueva: la 404. Cambian todas las demás.
 3. [x] **Paletas y tema** (2026-12-27): Bosque, Lima, Cacao y Grafito, cada una con su claro
    y su oscuro, y el tema del teléfono, claro u oscuro, en Ajustes y en la galería. Una
    prueba mide el contraste de las cuatro leyendo el CSS.
-4. [ ] **Microinteracciones.** Hecho (2026-12-27): el relieve de las pestañas que se desliza,
-   el interruptor elástico y «Vibrar al guardar» en Ajustes, «Guardar» con su círculo que
-   gira, el aviso que sale más deprisa de lo que entra y estirar con resistencia. Mantener
-   para confirmar no hizo falta: todo lo que se borra tiene «Deshacer». Falta: las hojas
-   con la curva de cajón y que se cierran arrastrando, el esqueleto que se funde y el
-   escalonado al abrir.
+4. [x] **Microinteracciones** (2026-12-27): el relieve de las pestañas que se desliza, el
+   interruptor elástico y «Vibrar al guardar» en Ajustes, «Guardar» con su círculo que gira,
+   el aviso que sale más deprisa de lo que entra, estirar con resistencia, las hojas con la
+   curva de cajón que se cierran arrastrando, el esqueleto que se funde y el escalonado de
+   Inicio al abrir. Mantener para confirmar no hizo falta: todo lo que se borra tiene
+   «Deshacer».
 5. [ ] **Transiciones entre pantallas.**
 6. [ ] **Escritorio y tablet.**
 7. [ ] **Detalles:** 404, títulos, sin indexar, contraste y revisión.

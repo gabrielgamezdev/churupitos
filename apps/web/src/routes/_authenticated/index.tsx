@@ -4,6 +4,7 @@ import { Settings } from "lucide-react";
 import { Screen } from "@/components/screen";
 import { EmptyState, MissingData, StaleDataBanner } from "@/components/states";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CurrencyCard, CurrencyCardSkeleton } from "@/features/balances/currency-card";
 import { useAccountBalances } from "@/features/balances/use-account-balances";
@@ -11,6 +12,7 @@ import { useCurrencyTotals } from "@/features/balances/use-currency-totals";
 import { RecentOperations } from "@/features/ledger/recent-operations";
 import { AttentionBlock } from "@/features/home/attention-block";
 import { useCurrentMember } from "@/features/household/use-current-member";
+import { useFirstVisit } from "@/lib/first-visit";
 import { currencySlug } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/")({
@@ -21,8 +23,15 @@ export const Route = createFileRoute("/_authenticated/")({
 // lo último registrado.
 // Sin cabecera de pantalla: es la primera, y no hay adónde volver.
 function HomePage() {
+  // Al abrir la app, los bloques suben uno tras otro, a 50 ms (M17); al volver, ya están.
+  const stagger = useFirstVisit("inicio");
   return (
-    <Screen className="pt-[max(1.5rem,env(safe-area-inset-top))]">
+    <Screen
+      className={cn(
+        "pt-[max(1.5rem,env(safe-area-inset-top))]",
+        stagger && "*:animate-rise *:[animation-delay:calc((sibling-index()_-_1)_*_50ms)]",
+      )}
+    >
       <Greeting />
       <TodayByCurrency />
       <AttentionBlock />
