@@ -7,7 +7,11 @@ import { List, ListRow } from "@/components/list";
 import { Money } from "@/components/money";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { overdrawnCellsQuery, type OverdrawnCell } from "@/features/accounts/queries";
+import {
+  allCellsQuery,
+  overdrawnCellsQuery,
+  type OverdrawnCell,
+} from "@/features/accounts/queries";
 import { useAccountBalances, type AccountBalance } from "@/features/balances/use-account-balances";
 import { budgetChecksQuery, expectedIncomesQuery } from "@/features/budget/queries";
 import { dueLabel } from "@/features/debts/debt-view";
@@ -15,7 +19,10 @@ import { debtsQuery, type Debt } from "@/features/debts/queries";
 import { envelopesQuery, type Envelope } from "@/features/envelopes/queries";
 import { lastBackupQuery, useCloseMonth, useMonthLocks } from "@/features/months/queries";
 import { CoverLink } from "@/features/operations/cover-link";
-import { monthLabel, monthName, monthOf, today } from "@/lib/months";
+import { serviceMonthQuery, servicesQuery } from "@/features/services/queries";
+import { serviceAlerts, type DueCharge, type ShortCell } from "@/features/services/service-alerts";
+import { chargeStateText } from "@/features/services/service-view";
+import { dayMonthLabel, monthLabel, monthName, monthOf, today } from "@/lib/months";
 import { cn } from "@/lib/utils";
 
 import { attention, backupDue, incomesToReceive, monthToPrepare } from "./attention";
@@ -36,6 +43,10 @@ export function AttentionBlock() {
   const locks = useMonthLocks();
   const closeMonth = useCloseMonth();
   const lastBackup = useQuery(lastBackupQuery);
+  // Los servicios del mes (M18): si alguno no tiene con qué cobrarse, o se cobra ya.
+  const services = useQuery(servicesQuery);
+  const serviceMonth = useQuery(serviceMonthQuery(monthOf(today())));
+  const allCells = useQuery(allCellsQuery);
   const accountById = useMemo(
     () => Object.fromEntries((accounts.data ?? []).map((row) => [row.accountId, row])),
     [accounts.data],
@@ -48,10 +59,23 @@ export function AttentionBlock() {
   if (!cells.data || !debts.data || !accounts.data || !envelopes.data) return null;
   const todayDay = today();
   const { overdrafts, dueSoon } = attention(cells.data, debts.data, todayDay);
+  // Si tardan o fallan, solo faltan ellos.
+  const servicesAttention =
+    services.data && serviceMonth.data && allCells.data
+      ? serviceAlerts(
+          services.data,
+          serviceMonth.data,
+          allCells.data,
+          Object.fromEntries(accounts.data.map((row) => [row.accountId, row.currency])),
+          todayDay,
+        )
+      : { short: [], due: [] };
   return (
     <AttentionList
       overdrafts={overdrafts}
       dueSoon={dueSoon}
+      shortServiceCells={servicesAttention.short}
+      dueServices={servicesAttention.due}
       toReceive={incomes.data ? incomesToReceive(incomes.data) : null}
       toPrepare={checks.data ? monthToPrepare(checks.data.at(-1)?.month, todayDay) : null}
       openedMonths={locks.openedMonths}
@@ -69,6 +93,10 @@ export function AttentionBlock() {
 interface AttentionListProps {
   overdrafts: OverdrawnCell[];
   dueSoon: Debt[];
+  // Los servicios del mes (M18): las celdas que no alcanzan para lo suyo y los que se cobran
+  // ya. Sin ellos (la galería), nada.
+  shortServiceCells?: ShortCell[];
+  dueServices?: DueCharge[];
   // Los ingresos del mes sin cobrar: una línea que lleva a Presupuesto.
   toReceive: { count: number; usdCents: number } | null;
   // El mes siguiente, si ya toca prepararlo y no está: lleva a Planear.
@@ -90,6 +118,8 @@ interface AttentionListProps {
 export function AttentionList({
   overdrafts,
   dueSoon,
+  shortServiceCells = [],
+  dueServices = [],
   toReceive,
   toPrepare,
   openedMonths,
@@ -102,6 +132,8 @@ export function AttentionList({
   if (
     overdrafts.length === 0 &&
     dueSoon.length === 0 &&
+    shortServiceCells.length === 0 &&
+    dueServices.length === 0 &&
     !toReceive &&
     !toPrepare &&
     openedMonths.length === 0 &&
@@ -183,6 +215,36 @@ export function AttentionList({
         {dueSoon.length > MAX_ROWS && (
           <MoreRow to="/debts">Y {dueSoon.length - MAX_ROWS} cuotas más que vencen pronto</MoreRow>
         )}
+        {shortServiceCells.slice(0, MAX_ROWS).map((cell) => (
+          <ShortServiceRow
+            key={`${cell.accountId}-${cell.envelopeId}`}
+            cell={cell}
+            accountName={accountById[cell.accountId]?.name ?? "su cuenta"}
+            envelopeName={envelopeById[cell.envelopeId]?.name ?? "su sobre"}
+          />
+        ))}
+        {dueServices.slice(0, MAX_ROWS).map(({ service, charge, state }) => {
+          const status = chargeStateText(state, charge.dueOn);
+          return (
+            <ListRow key={service.id} asChild>
+              <Link to="/debts" search={{ view: "services" }}>
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="truncate text-body">{service.name}</span>
+                  <span
+                    className={cn("text-caption", status.urgent ? "text-danger" : "text-ink-muted")}
+                  >
+                    Servicio · {status.text}
+                  </span>
+                </span>
+                <Money
+                  cents={service.priceCents}
+                  currency={service.currency}
+                  className="text-amount"
+                />
+              </Link>
+            </ListRow>
+          );
+        })}
         {toReceive && (
           <ListRow asChild>
             <Link to="/budget">
@@ -242,6 +304,55 @@ function MoreRow({ to, children }: { to: "/envelopes" | "/debts"; children: Reac
       <Link to={to} className="text-body text-brand">
         {children}
       </Link>
+    </ListRow>
+  );
+}
+
+// Una celda que no alcanza para los servicios que se le cobran este mes: cuánto falta y
+// para qué, con «Cubrir», que lleva a Mover con lo que falta. Si todo lo pone otra persona,
+// es para pedírselo: el dinero llega de fuera, no se mueve.
+function ShortServiceRow({
+  cell,
+  accountName,
+  envelopeName,
+}: {
+  cell: ShortCell;
+  accountName: string;
+  envelopeName: string;
+}) {
+  const names = cell.services.map((service) => service.name).join(", ");
+  const firstDue = cell.services.map((service) => service.dueOn).sort()[0];
+  const when = firstDue ? ` · se cobra el ${dayMonthLabel(firstDue)}` : "";
+  return (
+    <ListRow className="gap-2 py-0 pr-3">
+      <Link
+        to="/debts"
+        search={{ view: "services" }}
+        className="flex min-h-tap min-w-0 flex-1 items-center justify-between gap-3 py-3"
+      >
+        <span className="flex min-w-0 flex-col gap-0.5">
+          <span className="text-body">
+            {cell.askFrom ? `Pídele a ${cell.askFrom} lo de ${names}` : `Falta para ${names}`}
+          </span>
+          <span className="text-caption text-ink-muted">
+            {envelopeName} en {accountName}
+            {when}
+          </span>
+        </span>
+        <Money
+          cents={cell.missingCents}
+          currency={cell.currency}
+          className="shrink-0 text-amount"
+        />
+      </Link>
+      {!cell.askFrom && (
+        <CoverLink
+          accountId={cell.accountId}
+          envelopeId={cell.envelopeId}
+          shortfallCents={cell.missingCents}
+          label={`Cubrir ${envelopeName} en ${accountName}`}
+        />
+      )}
     </ListRow>
   );
 }

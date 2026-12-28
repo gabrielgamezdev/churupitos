@@ -56,3 +56,19 @@ export const overdrawnCellsQuery = queryOptions({
     }));
   },
 });
+
+// Todas las celdas con su saldo: los avisos de los servicios (M18) miran si la de cada uno
+// alcanza para lo que se le cobra este mes.
+export const allCellsQuery = queryOptions({
+  queryKey: ["cell-balances", "all"],
+  queryFn: async (): Promise<OverdrawnCell[]> => {
+    const { data, error } = await supabase.rpc("cell_balances");
+    if (error) throw error;
+    return data.map((row) => ({
+      accountId: row.account_id,
+      envelopeId: row.envelope_id,
+      currency: row.currency as Currency,
+      balanceCents: row.balance_cents,
+    }));
+  },
+});

@@ -1,5 +1,5 @@
 import type { Currency } from "@/lib/money";
-import { addMonths, firstDay, monthOf } from "@/lib/months";
+import { addMonths, dayMonthLabel, firstDay, monthOf } from "@/lib/months";
 
 import type { Service, ServiceCharge } from "./queries";
 
@@ -86,4 +86,29 @@ function monthsBetween(from: string, to: string) {
 export function defaultFirstMonth(chargeDay: number, today: string) {
   const month = monthOf(today);
   return Number(today.slice(8, 10)) <= chargeDay ? month : addMonths(month, 1);
+}
+
+// Lo que dice el estado de un cobro, y si es para preocuparse.
+export function chargeStateText(
+  state: ChargeState,
+  dueOn: string,
+): { text: string; urgent: boolean } {
+  switch (state.kind) {
+    case "paid":
+      return { text: state.on ? `Pagado el ${dayMonthLabel(state.on)}` : "Pagado", urgent: false };
+    case "overdue":
+      return {
+        text: `Se cobraba el ${dayMonthLabel(dueOn)}: hace ${state.days} ${state.days === 1 ? "día" : "días"}`,
+        urgent: true,
+      };
+    case "today":
+      return { text: "Se cobra hoy", urgent: true };
+    case "soon":
+      return {
+        text: `Se cobra ${state.days === 1 ? "mañana" : `en ${state.days} días`}, el ${dayMonthLabel(dueOn)}`,
+        urgent: false,
+      };
+    case "later":
+      return { text: `Se cobra el ${dayMonthLabel(dueOn)}`, urgent: false };
+  }
 }

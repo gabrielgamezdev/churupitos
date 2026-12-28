@@ -18,6 +18,7 @@ import { ServiceActions } from "./service-actions";
 import { serviceMonthQuery, servicesQuery, type Service, type ServiceCharge } from "./queries";
 import {
   chargeState,
+  chargeStateText,
   isActive,
   nextChargeMonth,
   paymentPlace,
@@ -170,28 +171,6 @@ export function ServicesView({ today }: { today: string }) {
   );
 }
 
-// Lo que dice el estado de un cobro, y si es para preocuparse.
-function stateText(state: ChargeState, dueOn: string): { text: string; urgent: boolean } {
-  switch (state.kind) {
-    case "paid":
-      return { text: state.on ? `Pagado el ${dayMonthLabel(state.on)}` : "Pagado", urgent: false };
-    case "overdue":
-      return {
-        text: `Se cobraba el ${dayMonthLabel(dueOn)}: hace ${state.days} ${state.days === 1 ? "día" : "días"}`,
-        urgent: true,
-      };
-    case "today":
-      return { text: "Se cobra hoy", urgent: true };
-    case "soon":
-      return {
-        text: `Se cobra ${state.days === 1 ? "mañana" : `en ${state.days} días`}, el ${dayMonthLabel(dueOn)}`,
-        urgent: false,
-      };
-    case "later":
-      return { text: `Se cobra el ${dayMonthLabel(dueOn)}`, urgent: false };
-  }
-}
-
 interface ServiceRowProps {
   service: Service;
   charge: ServiceCharge;
@@ -204,7 +183,7 @@ interface ServiceRowProps {
 // despliega lo que se hace con él.
 function ServiceRow({ service, charge, state, place }: ServiceRowProps) {
   const paid = state.kind === "paid";
-  const status = stateText(state, charge.dueOn);
+  const status = chargeStateText(state, charge.dueOn);
   const paidOther = charge.paid && charge.paid.currency !== service.currency ? charge.paid : null;
   return (
     <Collapsible asChild>
