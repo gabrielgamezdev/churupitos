@@ -31,7 +31,8 @@ export function Segmented<T extends string>({
             aria-checked={checked}
             onClick={() => onChange(option.value)}
             className={cn(
-              "min-h-10 rounded-sm px-2 text-body",
+              // Radio concéntrico: el del grupo menos su relleno.
+              "min-h-10 rounded-[calc(var(--radius-md)-0.25rem)] px-2 text-body",
               checked ? "bg-surface-raised font-medium text-ink shadow-card" : "text-ink-muted",
             )}
           >

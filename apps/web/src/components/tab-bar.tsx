@@ -92,11 +92,20 @@ export function TabBar() {
             goTo(section);
           }}
           className={cn(
-            "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-label whitespace-nowrap",
+            "group/tab flex min-w-0 flex-1 flex-col items-center justify-center gap-1 text-label whitespace-nowrap transition-colors duration-(--dur-base) ease-out",
             active ? "text-brand" : "text-ink-muted",
           )}
         >
-          <Icon aria-hidden="true" className="size-6" />
+          {/* La sección activa, en una píldora detrás del icono, como en Android (M17).
+              Al tocar, el icono se hunde. */}
+          <span
+            className={cn(
+              "grid h-8 w-14 place-items-center rounded-full transition-[background-color,transform] duration-(--dur-base) ease-out group-active/tab:scale-90 motion-reduce:group-active/tab:scale-100",
+              active ? "bg-brand-soft" : "bg-transparent",
+            )}
+          >
+            <Icon aria-hidden="true" className="size-6" />
+          </span>
           {section.label}
         </Link>
       </li>
@@ -116,9 +125,9 @@ export function TabBar() {
           <Link
             to="/operations/new"
             search={registerContext(location.pathname)}
-            className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-label whitespace-nowrap text-brand"
+            className="group/plus flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-label whitespace-nowrap text-brand"
           >
-            <span className="grid size-12 place-items-center rounded-full bg-brand text-on-brand shadow-card">
+            <span className="grid size-12 place-items-center rounded-full bg-accent text-on-accent shadow-overlay transition-transform duration-(--dur-press) ease-out group-active/plus:scale-90 motion-reduce:group-active/plus:scale-100">
               <Plus aria-hidden="true" className="size-6" />
             </span>
             Registrar

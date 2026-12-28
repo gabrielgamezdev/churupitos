@@ -89,7 +89,8 @@ function TodayByCurrency() {
           key={total.currency}
           to="/currencies/$currency"
           params={{ currency: currencySlug(total.currency) }}
-          className="rounded-lg transition-transform active:scale-[0.99]"
+          // Toda la tarjeta se pulsa: se hunde al tocarla.
+          className="group/card rounded-xl transition-transform duration-(--dur-press) ease-out active:scale-[0.98] motion-reduce:active:scale-100"
         >
           <CurrencyCard
             currency={total.currency}

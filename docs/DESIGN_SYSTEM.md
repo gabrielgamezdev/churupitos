@@ -20,6 +20,8 @@ Los ejemplos son inventados: «Banco A», sobres genéricos y cifras redondas (r
   sola cifra (DOMINIO.md, `R1`).
 - **Un descubierto no es un error.** Un saldo por debajo de cero está pendiente de
   cubrir (`R6`): se marca con calma, sin alarmas.
+- **Se mueve lo que tiene un motivo** (M17): responder al dedo, decir de dónde viene algo o
+  que cambió de estado. Lo que se ve muchas veces al día se mueve poco y rápido, o nada.
 
 ## Cifras
 
@@ -45,12 +47,13 @@ tokens, así que nunca preguntan en qué tema están.
 | `surface` | `#f6f8f6` | `#0d1411` | Fondo de cada pantalla: un verde casi blanco, o casi negro |
 | `surface-raised` | `#ffffff` | `#151f1a` | Tarjetas, listas y hojas sobre `surface` |
 | `surface-sunken` | `#ecf1ed` | `#0a0f0c` | Campos, la fila tocada y el esqueleto de carga |
-| `hairline` | `#dde5df` | `#24302a` | Separadores. Decorativo: nunca lo único que distingue algo |
+| `hairline` | `ink` al 10 % | `ink` al 10 % | Separadores, semitransparentes para verse igual de finos sobre cualquier fondo. Decorativo: nunca lo único que distingue algo |
 | `line-strong` | `#7d8f85` | `#62756b` | Bordes de controles |
 | `ink` | `#13201a` | `#e7eee9` | Texto principal y saldos |
 | `ink-muted` | `#56675e` | `#9fb1a7` | Lo secundario: fechas, sobres, restantes, notas |
 | `brand` | `#065f46` | `#3ed69c` | El verde del sobre del icono: acciones, enlaces, foco y la moneda Bs |
 | `on-brand` | `#ffffff` | `#05261a` | Texto sobre un relleno `brand` |
+| `accent` / `on-accent` | = `brand` / `on-brand` | = `brand` / `on-brand` | El relleno de lo que se pulsa para avanzar (el ＋, «Guardar») y su texto. Una paleta puede darle su propio color (M17) |
 | `brand-soft` | `#d7f0e3` | `#0f3628` | Fondo tintado detrás de texto `brand` |
 | `coin` | `#fbbf24` | `#fbbf24` | El dorado de la moneda del icono. Solo el icono y la portada |
 | `money-in` | `#11743a` | `#4ade80` | Importe de lo que entra, con su `+` |
@@ -68,8 +71,8 @@ tokens, así que nunca preguntan en qué tema están.
 
 - Entre los importes, `money-in` es **solo para lo que entra**: un saldo positivo y lo
   que sale nunca llevan color.
-- **Bs en azul y $ en violeta** (M7), solo en su etiqueta, el símbolo del monto y el
-  borde de su tarjeta: nunca en la cifra. Así la moneda se reconoce de un vistazo y ni
+- **Bs en azul y $ en violeta** (M7), solo en su etiqueta, el símbolo del monto y la
+  marca redonda de su tarjeta: nunca en la cifra. Así la moneda se reconoce de un vistazo y ni
   se confunde con la marca (antes Bs era `brand`) ni el $ con el ámbar del descubierto
   (antes era dorado). Medidos: dan al menos 5,5:1 sobre sus fondos en los dos temas.
 - Sobre un relleno `brand`, el texto es `on-brand`, nunca un blanco escrito a mano.
@@ -115,14 +118,37 @@ tabulares.
 - Cada pantalla deja `space-4` a los lados y `space-6` entre secciones.
 - **`tap` = 48 px:** el alto mínimo de todo lo que se toca. Es una app para el pulgar.
   En el código, `h-tap`, `min-h-tap` y `size-tap`.
-- **Radios:** `radius-sm` 6 px en etiquetas; `radius-md` 10 px en botones, campos y el
-  selector de mes; `radius-lg` 16 px en tarjetas y bloques de lista; `radius-pill` en
-  el aviso de sin conexión. En el código, `rounded-sm`, `-md`, `-lg` y `-full`.
-- **Sombra:** solo llevan `shadow-card` las tarjetas de moneda del inicio, el círculo
-  del ＋ de la barra, el aviso de abajo y la opción elegida entre Gasto e Ingreso. Nada flota sobre la
-  pantalla: un botón flotante tapa la columna de los importes. En
-  oscuro es un filo claro, no una sombra. Lo demás son listas: filas separadas por `hairline`
-  dentro de un bloque `surface-raised`.
+- **Radios:** `radius-sm` 6 px en etiquetas; `radius-md` 12 px en botones, campos y el
+  selector de mes; `radius-lg` 16 px en bloques pequeños; `radius-xl` 20 px en tarjetas y
+  listas; `radius-pill` en el aviso de sin conexión, la píldora de la barra y los círculos.
+  En el código, `rounded-sm`, `-md`, `-lg`, `-xl` y `-full`.
+- **Radio concéntrico** (M17): lo que va dentro de algo redondeado lleva el radio de fuera
+  menos el relleno que los separa. La opción elegida de `Segmented` (12 − 4 = 8 px).
+- **Sombra** (M17), en capas suaves: un filo y tres sombras que se abren, como la luz de
+  verdad. `shadow-card` en tarjetas y listas, apenas levantadas del fondo; `shadow-overlay`
+  en lo que flota encima (el ＋, una hoja, un aviso). Nada más flota: un botón flotante
+  taparía la columna de los importes. En oscuro no se ve una sombra: queda el filo claro.
+
+## Movimiento
+
+Las reglas son las de las guías de Emil Kowalski (`.claude/skills/`): se anima lo que tiene
+un motivo, con `transform` y `opacity`, y lo que se ve cien veces al día no se anima.
+
+| Token | Valor | Para qué |
+|---|---|---|
+| `ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Entrar y salir. La de CSS es demasiado blanda |
+| `ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Lo que se mueve dentro de la pantalla |
+| `ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | Las hojas que suben, como en iOS |
+| `--dur-press` | 160 ms | Pulsar: lo pulsado se hunde (`scale(0.97)`) en cuanto baja el dedo |
+| `--dur-fast` | 150 ms | Lo pequeño: un indicador, el fondo de una fila |
+| `--dur-base` | 200 ms | Lo normal: un desplegable, un cambio de estado |
+| `--dur-slow` | 300 ms | Una lista que aparece la primera vez (`animate-enter`) |
+| `--dur-sheet` | 450 ms | Una hoja que sube |
+
+- **Nunca `ease-in`**, nunca `transition: all` y nada aparece desde `scale(0)`: desde 0,95.
+- **Cerrar es más rápido que abrir:** la salida usa la duración de un escalón más corto.
+- **Movimiento reducido:** se quita lo que se desplaza y queda lo que se aclara.
+- Los efectos al pasar el ratón solo existen con ratón (`hover:` de Tailwind ya lo cuida).
 
 ## Componentes
 
@@ -154,7 +180,7 @@ se entró directo por la dirección, va a la pantalla de arriba.
 |---|---|
 | **Money** | Pinta un importe: movimiento con signo (lo que entra, en `money-in`), saldo o descubierto |
 | **StatusBadge** | Los ✅ y ⏳ del Excel en una pastilla que además lo dice con palabras: «✅ Cobrado», «⏳ Pendiente». Lo hecho, en `brand` sobre `brand-soft`; lo pendiente, en `ink-muted` sobre `surface-sunken` |
-| **CurrencyCard** | Una moneda en el inicio, con el borde izquierdo en su color (`ves` o `usd`): lo del hogar (sin «Otro») en grande; debajo, el total con «Otro» si lo hay y cuántas cuentas |
+| **CurrencyCard** | Una moneda en el inicio: su marca redonda con el símbolo en su color (`ves` o `usd`) y su nombre; lo del hogar (sin «Otro») en grande; debajo, el total con «Otro» si lo hay y cuántas cuentas. Toda la tarjeta se pulsa y se hunde un poco |
 | **AccountRow** | Una cuenta en la lista de su moneda, con su parte de «Otro» si la tiene. Las cuentas en cero siguen, en `ink-muted`. Puede llevar una acción a su derecha, fuera del enlace, como «Cubrir» |
 | **EnvelopeChip** | El sobre de un movimiento: su emoji y su nombre. «Otro», sin emoji, en `third-party` y dentro de un borde punteado |
 | **EnvelopeSplit** | Los sobres de una cuenta, con los descubiertos marcados; suman el saldo de la cuenta |
@@ -166,7 +192,7 @@ se entró directo por la dirección, va a la pantalla de arriba.
 | **AttentionList** | «Para revisar» en Inicio, sin tono de alarma: los sobres en descubierto (cada uno con su cuenta, su saldo en `overdrawn` y «Descubierto»; lleva al sobre, y al lado, «Cubrir») y lo que deben que venció o vence en 7 días o menos («Por pagar · en 3 días»; vencida, en `danger`; lleva a Deudas). Hasta cinco de cada, y «Y N más». Al final, una sola línea con los ingresos del mes por cobrar y lo que suman en $, que lleva a Presupuesto; desde el día 25, «Diciembre 2026 sin preparar» con «Preparar» en `brand`, que abre Planear; y cada mes cerrado que se abrió a propósito («Septiembre 2026 está abierto · Se cierra solo al terminar el día»), con «Cerrar» (`outline`); y, desde el corte, «Toca copiar la base» cuando la última copia tiene un mes o no hay ninguna. Sin nada que revisar, no se ve |
 | **CoverLink** | «Cubrir», un botón `outline` junto a un sobre en descubierto (en «Para revisar» y en la pantalla del sobre): abre Mover con el destino puesto y lo que le falta para llegar a cero, en la misma cuenta. Solo queda elegir de qué sobre sale |
 | **RecentOperations** | «Últimos registrados» en Inicio: las cinco últimas operaciones registradas en la app, por cuándo se registraron, en `OperationRow`, con «Ver todos» que abre Movimientos. Al tocar una se abre su `OperationSheet` |
-| **OperationRow** | Una operación en una lista (Inicio, Movimientos): su concepto, su sobre (o cuántos) y su cuenta; a la derecha, el importe y debajo el día (si la lista no va ya por días) y «por Ana». Un traspaso, que no cambia el total, dice cuánto pasó, sin signo |
+| **OperationRow** | Una operación en una lista (Inicio, Movimientos): delante, un círculo con el emoji de su sobre (flechas si se mueve sin gastarse, capas si son varios sobres, «Otro» con su borde punteado); su concepto, su sobre (o cuántos) y su cuenta; a la derecha, el importe y debajo el día (si la lista no va ya por días) y «por Ana». Un traspaso, que no cambia el total, dice cuánto pasó, sin signo |
 | **MonthPicker** | El mes del libro, con el saldo al empezar (`R7`) y al cerrar: una línea por moneda. En el presupuesto va sin saldos, y sus flechas se apagan donde no hay más meses |
 | **BudgetTotals** | Las filas «Total» de un bloque del presupuesto, en $ y una al lado de la otra: se espera, cobrado y falta (en los ingresos, lo que llegó y lo que le falta a cada uno, también a los que van a medias). En los ingresos, debajo, una `ProgressBar` de lo cobrado frente a lo esperado |
 | **ProgressBar** | Cuánto va de algo que tiene referencia: una barra fina en `brand` sobre `surface-sunken`, que no pasa de llena. Solo donde hay con qué comparar (lo entregado del plan, lo cobrado de lo esperado), y siempre con la cifra al lado; para el lector de pantalla dice «$ X de $ Y». Nada de tartas |
@@ -192,7 +218,7 @@ se entró directo por la dirección, va a la pantalla de arriba.
 | **AmountInput** | Un monto con el símbolo de su moneda delante y el teclado numérico; se lee en céntimos con enteros |
 | **BudgetCheckList** | El cuadre del mes (`R12`): ✅ si cuadra o, en `overdrawn` con su icono, por cuánto no. Avisa; nunca impide |
 | **ScreenHeader** | Atrás, el título y el saldo de lo que se mira, y a la derecha la acción de la pantalla si la tiene («Agregar» en Deudas, en `outline`). La primera pantalla de una sección va sin flecha; Ajustes, que no tiene pestaña, la lleva |
-| **TabBar** | La barra de secciones, abajo y en `surface-raised`: Inicio · Sobres · ＋ Registrar · Presupuesto · Deudas, las cinco del mismo ancho. El ＋ del centro, en un círculo `brand` con `shadow-card`, no es una sección: abre Registrar con la cuenta o el sobre de la pantalla en la que se está. La sección activa va en `brand`; las demás, en `ink-muted`. Ajustes no tiene pestaña: se abre con el engranaje junto al saludo de Inicio. Cada pantalla deja abajo su hueco (`--tab-bar-height`) |
+| **TabBar** | La barra de secciones, abajo y en `surface-raised`: Inicio · Sobres · ＋ Registrar · Presupuesto · Deudas, las cinco del mismo ancho. El ＋ del centro, en un círculo `accent` con `shadow-overlay` que se hunde al tocarlo, no es una sección: abre Registrar con la cuenta o el sobre de la pantalla en la que se está. La sección activa va en `brand`, con una píldora `brand-soft` detrás del icono, como en Android; las demás, en `ink-muted`. Ajustes no tiene pestaña: se abre con el engranaje junto al saludo de Inicio. Cada pantalla deja abajo su hueco (`--tab-bar-height`) |
 | **States** | Cargando, vacío, error y sin conexión (abajo) |
 
 ## Estados

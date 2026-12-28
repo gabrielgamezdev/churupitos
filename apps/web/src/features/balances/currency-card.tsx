@@ -1,7 +1,6 @@
 import { ChevronRight } from "lucide-react";
 
 import { Money } from "@/components/money";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CURRENCY_NAMES, type Currency } from "@/lib/money";
 import { cn } from "@/lib/utils";
@@ -20,7 +19,8 @@ interface CurrencyCardProps {
   className?: string;
 }
 
-// Una moneda en el inicio. Cada moneda va por su lado (R1): nunca se suman.
+// Una moneda en el inicio. Cada moneda va por su lado (R1): nunca se suman. Se reconoce
+// por su marca redonda (Bs en azul, $ en violeta), nunca por el color de la cifra.
 export function CurrencyCard({
   currency,
   ownCents,
@@ -33,26 +33,32 @@ export function CurrencyCard({
   return (
     <article
       aria-label={CURRENCY_NAMES[currency]}
-      className={cn(
-        "flex flex-col gap-2 rounded-lg border-l-4 bg-surface-raised p-4 shadow-card",
-        // La moneda se reconoce por su color en el borde y la etiqueta, nunca en la cifra.
-        currency === "VES" ? "border-ves" : "border-usd",
-        className,
-      )}
+      className={cn("flex flex-col gap-3 rounded-xl bg-surface-raised p-4 shadow-card", className)}
     >
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-heading">{CURRENCY_NAMES[currency]}</h2>
-        <span className="flex items-center gap-1">
-          <Badge variant={currency === "VES" ? "ves" : "usd"}>
-            {currency === "VES" ? "Bs" : "$"}
-          </Badge>
-          {tappable && <ChevronRight aria-hidden="true" className="size-5 text-ink-muted" />}
+      <div className="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className={cn(
+            "grid size-9 shrink-0 place-items-center rounded-full text-label",
+            currency === "VES" ? "bg-ves-soft text-ves" : "bg-usd-soft text-usd",
+          )}
+        >
+          {currency === "VES" ? "Bs" : "$"}
         </span>
+        <h2 className="min-w-0 flex-1 text-heading">{CURRENCY_NAMES[currency]}</h2>
+        {tappable && (
+          <ChevronRight
+            aria-hidden="true"
+            className="size-5 text-ink-muted transition-transform duration-(--dur-base) ease-out group-hover/card:translate-x-0.5"
+          />
+        )}
       </div>
-      <Money cents={ownCents} currency={currency} className="text-display-amount" />
-      <p className="text-caption text-ink-muted">
-        {currencyDetails(currency, totalCents, thirdPartyCents, accountCount)}
-      </p>
+      <div className="flex flex-col gap-0.5">
+        <Money cents={ownCents} currency={currency} className="text-display-amount" />
+        <p className="text-caption text-ink-muted">
+          {currencyDetails(currency, totalCents, thirdPartyCents, accountCount)}
+        </p>
+      </div>
     </article>
   );
 }
@@ -62,9 +68,12 @@ export function CurrencyCardSkeleton() {
   return (
     <div
       aria-hidden="true"
-      className="flex flex-col gap-3 rounded-lg bg-surface-raised p-4 shadow-card"
+      className="flex flex-col gap-3 rounded-xl bg-surface-raised p-4 shadow-card"
     >
-      <Skeleton className="h-5 w-24" />
+      <div className="flex items-center gap-3">
+        <Skeleton className="size-9 rounded-full" />
+        <Skeleton className="h-5 w-24" />
+      </div>
       <Skeleton className="h-9 w-48" />
       <Skeleton className="h-4 w-40" />
     </div>

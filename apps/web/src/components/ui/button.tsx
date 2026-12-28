@@ -4,13 +4,14 @@ import { cn } from "@/lib/utils";
 import { Slot } from "radix-ui";
 
 // Adaptado de shadcn al design system: todo lo que se toca mide al menos `tap`, y el
-// foco es el anillo común de styles.css.
+// foco es el anillo común de styles.css. Al pulsarlo se hunde un poco (M17): responde al
+// dedo en cuanto baja, no cuando sube.
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent bg-clip-padding text-body font-medium whitespace-nowrap transition-colors select-none active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+  "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent bg-clip-padding text-body font-medium whitespace-nowrap transition-[transform,background-color,color,border-color] duration-(--dur-press) ease-out select-none active:not-aria-[haspopup]:scale-[0.97] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
   {
     variants: {
       variant: {
-        default: "bg-brand text-on-brand hover:bg-brand/90",
+        default: "bg-accent text-on-accent hover:bg-accent/90",
         outline:
           "border-line-strong bg-surface-raised text-ink hover:bg-surface-sunken aria-expanded:bg-surface-sunken",
         ghost: "text-ink hover:bg-surface-sunken aria-expanded:bg-surface-sunken",

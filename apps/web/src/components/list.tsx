@@ -3,12 +3,13 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 // Las listas del design system: un bloque `surface-raised` con filas separadas por
-// una línea fina. Casi todo en M2 es una lista; solo las tarjetas de moneda no.
+// una línea fina, apenas levantado del fondo (M17). Casi todo es una lista; solo las
+// tarjetas de moneda no.
 export function List({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
       className={cn(
-        "flex flex-col divide-y divide-hairline overflow-hidden rounded-lg bg-surface-raised",
+        "flex flex-col divide-y divide-hairline overflow-hidden rounded-xl bg-surface-raised shadow-card",
         className,
       )}
       {...props}
@@ -30,7 +31,9 @@ export function ListRow({ asChild = false, className, ...props }: ListRowProps) 
       <Comp
         className={cn(
           "flex min-h-tap items-center justify-between gap-3 px-4 py-3",
-          asChild && "active:bg-surface-sunken",
+          // Al tocarla, el fondo; con ratón, un poco ya al pasar por encima.
+          asChild &&
+            "transition-colors duration-(--dur-fast) ease-out hover:bg-surface-sunken/60 active:bg-surface-sunken",
           className,
         )}
         {...props}

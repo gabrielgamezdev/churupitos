@@ -53,7 +53,9 @@ Solo una nueva: la 404. Cambian todas las demás.
 ## Pasos
 
 1. [x] **Plan aprobado** por el autor (2026-12-27).
-2. [ ] **Las guías en el proyecto** y los tokens de movimiento, sombra, borde y radio.
+2. [x] **Las guías en el proyecto** y los tokens de movimiento, sombra, borde y radio
+   (2026-12-27): con ellos, los botones que se hunden al pulsar, las tarjetas de moneda
+   con su marca redonda, las filas con el emoji de su sobre y la píldora de la barra.
 3. [ ] **Paletas y tema**, en la galería y en Ajustes.
 4. [ ] **Microinteracciones.**
 5. [ ] **Transiciones entre pantallas.**

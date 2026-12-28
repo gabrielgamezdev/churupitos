@@ -12,6 +12,15 @@
   color-scheme: light dark;
   /* El alto de la barra de secciones, sin el hueco de la barra del sistema. */
   --tab-bar-height: 4.5rem;
+
+  /* Las duraciones del movimiento (M17): pulsar, lo pequeño (un desplegable, un
+     indicador), lo normal, y una hoja que sube. Las salidas usan la de un escalón más
+     corto: cerrar es más rápido que abrir. */
+  --dur-press: 160ms;
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+  --dur-sheet: 450ms;
 }
 [data-theme="light"] {
   color-scheme: light;
@@ -28,7 +37,8 @@
   --surface: light-dark(#f6f8f6, #0d1411);
   --surface-raised: light-dark(#ffffff, #151f1a);
   --surface-sunken: light-dark(#ecf1ed, #0a0f0c);
-  --hairline: light-dark(#dde5df, #24302a);
+  /* Semitransparente: sobre cualquier superficie se ve igual de fino. */
+  --hairline: light-dark(rgb(19 32 26 / 0.1), rgb(231 238 233 / 0.1));
   --line-strong: light-dark(#7d8f85, #62756b);
   --ink: light-dark(#13201a, #e7eee9);
   --ink-muted: light-dark(#56675e, #9fb1a7);
@@ -46,6 +56,10 @@
   --ves-soft: light-dark(#e7edf8, #1e2a45);
   --usd: light-dark(#6e46b0, #c3a6f2);
   --usd-soft: light-dark(#efe9f8, #2c2342);
+  /* Lo que se pulsa para avanzar: el «+», «Guardar». Es el verde de la marca salvo en las
+     paletas que tienen un relleno propio (M17). */
+  --accent: var(--brand);
+  --on-accent: var(--on-brand);
   --focus-ring: var(--brand);
   --scrim: light-dark(rgb(19 32 26 / 0.45), rgb(0 0 0 / 0.6));
 }
@@ -75,6 +89,8 @@
   --color-ves-soft: var(--ves-soft);
   --color-usd: var(--usd);
   --color-usd-soft: var(--usd-soft);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-focus-ring: var(--focus-ring);
   --color-scrim: var(--scrim);
 
@@ -92,8 +108,7 @@
   --color-secondary-foreground: var(--ink);
   --color-muted: var(--surface-sunken);
   --color-muted-foreground: var(--ink-muted);
-  --color-accent: var(--surface-sunken);
-  --color-accent-foreground: var(--ink);
+  --color-accent-foreground: var(--on-accent);
   --color-destructive: var(--danger);
   --color-border: var(--hairline);
   --color-input: var(--line-strong);
@@ -137,15 +152,42 @@
      de todo lo que se toca. */
   --spacing-tap: 3rem;
 
+  /* Radios concéntricos (M17): lo que va dentro de algo redondeado lleva el radio de
+     fuera menos el relleno que los separa (`xl` 20 − `p-1` 4 = 16, `md` 12 − 4 = 8). */
   --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
+  --radius-md: 0.75rem;
   --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
 
-  /* En oscuro no hay sombra que se vea: es un filo claro. */
+  /* Sombras en capas suaves (M17): un filo y tres sombras que se abren, como la luz de
+     verdad. En oscuro no se ve una sombra: queda el filo claro. */
   --shadow-card:
-    0 1px 2px light-dark(rgb(19 32 26 / 6%), transparent),
-    0 2px 8px light-dark(rgb(19 32 26 / 5%), transparent),
-    0 0 0 1px light-dark(transparent, rgb(231 238 233 / 6%));
+    0 0 0 1px light-dark(rgb(19 32 26 / 4%), rgb(231 238 233 / 6%)),
+    0 1px 1px -0.5px light-dark(rgb(19 32 26 / 4%), transparent),
+    0 3px 3px -1.5px light-dark(rgb(19 32 26 / 4%), transparent),
+    0 8px 12px -6px light-dark(rgb(19 32 26 / 6%), transparent);
+  /* Lo que flota encima de la pantalla: una hoja, un aviso, el «+». */
+  --shadow-overlay:
+    0 0 0 1px light-dark(rgb(19 32 26 / 6%), rgb(231 238 233 / 8%)),
+    0 2px 4px light-dark(rgb(19 32 26 / 5%), rgb(0 0 0 / 30%)),
+    0 8px 16px -4px light-dark(rgb(19 32 26 / 8%), rgb(0 0 0 / 35%)),
+    0 24px 48px -12px light-dark(rgb(19 32 26 / 16%), rgb(0 0 0 / 50%));
+
+  /* Las curvas del movimiento (M17, emil-design-eng): las de CSS son demasiado blandas.
+     `ease-out` para entrar y salir, `ease-in-out` para lo que se mueve en pantalla y
+     `ease-drawer` para las hojas, la del iOS. Nunca `ease-in` en la interfaz. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Una lista que aparece por primera vez: sube un poco mientras se aclara. */
+  --animate-enter: enter var(--dur-slow) var(--ease-out) both;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
 }
 
 @layer base {
@@ -162,6 +204,29 @@
   }
   body {
     @apply bg-surface text-body text-ink;
+  }
+  /* Títulos sin una palabra sola en la última línea, y párrafos sin viudas. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Lo que se toca responde al instante, sin esperar un doble toque, y su texto no se
+     selecciona al mantenerlo pulsado (mobile-native). El texto de contenido sí. */
+  button,
+  a,
+  [role="button"],
+  [role="radio"] {
+    touch-action: manipulation;
+  }
+  button,
+  [role="button"],
+  [role="radio"] {
+    -webkit-user-select: none;
+    user-select: none;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-focus-ring;
