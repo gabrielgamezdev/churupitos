@@ -1,6 +1,6 @@
 # Estado
 
-## Ahora: M18 · Servicios y suscripciones (el plan, en conversación)
+## Ahora: M18 · Servicios y suscripciones
 
 El **2026-11-01 fue el corte**: octubre se terminó en el Excel, la base se recargó una
 última vez (todo hasta octubre, y el presupuesto y las deudas de noviembre), con los 468
@@ -10,7 +10,8 @@ ya estaba en el Excel; su copia está en `privado/respaldos/`.
 
 M18 lo pide el autor: los servicios y las suscripciones de cada mes, que hoy se anotan
 en Deudas o no se anotan, con su propio sitio dentro de Deudas, y avisos para que ninguno
-se quede sin cobrar por falta de dinero a mano. Su plan se está cerrando.
+se quede sin cobrar por falta de dinero a mano. Su plan:
+`docs/modulos/M18-servicios-y-suscripciones.md`.
 
 Desde el corte, la marca está puesta (la recarga se niega), lo importado se corrige como
 lo demás, los meses se cierran solos el día 5 del siguiente (`R21`) y hay copias de la base
@@ -65,6 +66,7 @@ dispara una sola CI y un solo despliegue. Las migraciones van a la nube a mano
 | M15 | Registrar desde una captura | Rellenar monto, fecha, cuenta y concepto leyendo una captura o la foto de una factura en el propio teléfono | Ídem, si en los teléfonos va rápido |
 | M16 | Cobros en partes | Un ingreso esperado se cobra en varias partes, cada una con su tasa, y dice cuánto falta | Lo usan a diario |
 | M17 | Pulido visual y escritorio | Movimiento, paletas que se eligen, microinteracciones, transiciones y escritorio | En los teléfonos se siente cuidada y en el PC aprovecha la pantalla |
+| M18 | Servicios y suscripciones | Los cobros de cada mes con su sitio en Deudas: pagarlos en un paso y avisos antes de que falte el dinero | Lo usan cada mes |
 
 ## Decisiones ya tomadas — no volver a preguntarlas
 
