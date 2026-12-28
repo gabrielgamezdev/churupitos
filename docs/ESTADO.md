@@ -1,6 +1,6 @@
 # Estado
 
-## Ahora: ningún módulo en curso
+## Ahora: M17 · Pulido visual y escritorio
 
 El **2026-11-01 fue el corte**: octubre se terminó en el Excel, la base se recargó una
 última vez (todo hasta octubre, y el presupuesto y las deudas de noviembre), con los 468
@@ -8,8 +8,9 @@ saldos iguales al Excel, y desde ese día la fuente es la app. El Excel se jubil
 libros quedan en `privado/excels/` como histórico. Lo registrado en la app hasta octubre
 ya estaba en el Excel; su copia está en `privado/respaldos/`.
 
-M16 se cerró el 2026-12-11: un ingreso se cobra en partes, y diciembre quedó arreglado con
-la app. El siguiente sale del uso y se conversa antes de construirlo.
+M17 lo pide el autor: un sistema de movimiento, una paleta nueva que se elige,
+microinteracciones, transiciones y un escritorio de verdad. Su plan:
+`docs/modulos/M17-pulido-visual-y-escritorio.md`.
 
 Desde el corte, la marca está puesta (la recarga se niega), lo importado se corrige como
 lo demás, los meses se cierran solos el día 5 del siguiente (`R21`) y hay copias de la base
@@ -62,6 +63,7 @@ dispara una sola CI y un solo despliegue. Las migraciones van a la nube a mano
 | M14 | Lo que pidió el uso, II | «Todo» en Mover, el teclado al volver, las fuentes y las acciones del plan, y la parte de cada fuente | Lo usan a diario |
 | M15 | Registrar desde una captura | Rellenar monto, fecha, cuenta y concepto leyendo una captura o la foto de una factura en el propio teléfono | Ídem, si en los teléfonos va rápido |
 | M16 | Cobros en partes | Un ingreso esperado se cobra en varias partes, cada una con su tasa, y dice cuánto falta | Lo usan a diario |
+| M17 | Pulido visual y escritorio | Movimiento, paletas que se eligen, microinteracciones, transiciones y escritorio | En los teléfonos se siente cuidada y en el PC aprovecha la pantalla |
 
 ## Decisiones ya tomadas — no volver a preguntarlas
 
@@ -101,8 +103,6 @@ del producto:
 Ideas del autor que no son de ningún módulo todavía. No son indispensables, pero no se
 pierden:
 
-- **Ajustes**: elegir el tema (claro, oscuro o el del teléfono).
-- **Temas propios** después: un oscuro con otros colores, por ejemplo.
 - **El selector de cuenta de Registrar** (2026-10-21): a una de las dos personas le
   abrumó la lista del sistema, con las cuentas agrupadas por moneda. Opciones: botones
   como los de los sobres, con las más usadas primero, o solo las de la moneda de siempre.
@@ -111,7 +111,6 @@ pierden:
   una en la lista, antes de guardar. Junto con «3 de 6» (fuera de M7).
 - **Proponer la comisión del 0,3 %** (2026-11-15): 23 de las 31 comisiones de la primera
   quincena de noviembre fueron justo el 0,3 % del gasto. Registrar podría proponerla.
-- **Vibración al guardar**, con un interruptor en Ajustes (fuera de M7).
 - **La parte de cada fuente, a mano** (2026-11-15, del autor): escribir en el plan cuánto
   pone cada ingreso en un sobre con varias fuentes, guardarlo y copiarlo a los meses
   siguientes hasta que se cambie. Por ahora se deduce del plan (M14); esto, si no basta.
