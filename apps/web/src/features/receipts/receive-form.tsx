@@ -450,7 +450,11 @@ export function ReceiveForm({
         {locks.isDayClosed(values.day) && (
           <ClosedMonthNotice month={monthOf(values.day)} purpose="para cobrar en él" />
         )}
-        <Button type="submit" disabled={!online || isSubmitting || locks.isDayClosed(values.day)}>
+        <Button
+          type="submit"
+          pending={isSubmitting}
+          disabled={!online || isSubmitting || locks.isDayClosed(values.day)}
+        >
           {isSubmitting
             ? "Guardando…"
             : `${previous ? "Guardar corrección" : "Guardar cobro"}${

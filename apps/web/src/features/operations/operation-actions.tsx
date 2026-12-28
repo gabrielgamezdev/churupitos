@@ -73,7 +73,12 @@ export function OperationActions({
         >
           Corregir
         </Link>
-        <Button variant="outline" disabled={!online || remove.isPending} onClick={deleteIt}>
+        <Button
+          variant="outline"
+          disabled={!online || remove.isPending}
+          pending={remove.isPending}
+          onClick={deleteIt}
+        >
           {remove.isPending ? "Borrando…" : "Borrar"}
         </Button>
       </div>

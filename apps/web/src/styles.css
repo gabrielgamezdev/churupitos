@@ -272,13 +272,28 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* Una lista que aparece por primera vez: sube un poco mientras se aclara. */
-  --animate-enter: enter var(--dur-slow) var(--ease-out) both;
-  @keyframes enter {
+  /* Lo primero que se ve al abrir la app, escalonado: sube un poco mientras se aclara; con
+     menos movimiento, solo se aclara (--rise-y). Ojo con los nombres: tw-animate-css ya usa
+     `enter` y `exit`, y uno igual aquí sustituye el suyo sin avisar (docs/TRAMPAS.md). */
+  --animate-rise: rise var(--dur-slow) var(--ease-out) both;
+  @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(var(--rise-y, 6px));
     }
+  }
+  /* Lo que llega en lugar de su esqueleto: se aclara, sin moverse. */
+  --animate-reveal: reveal var(--dur-base) var(--ease-out) both;
+  @keyframes reveal {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rise-y: 0px;
   }
 }
 

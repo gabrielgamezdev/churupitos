@@ -1,12 +1,12 @@
 import { RefreshCw } from "lucide-react";
 import { useEffect, useEffectEvent, useState } from "react";
 
+import { pullDistance } from "@/lib/pull-distance";
 import { cn } from "@/lib/utils";
 
 // Cuánto hay que estirar (en píxeles de pantalla) para recargar, y hasta dónde baja
-// el indicador. El dedo recorre el doble: el tirón se frena a la mitad.
+// el indicador como mucho (src/lib/pull-distance.ts).
 export const PULL_THRESHOLD_PX = 64;
-const PULL_MAX_PX = 96;
 
 interface PullToRefreshProps {
   onRefresh: () => Promise<unknown>;
@@ -35,7 +35,7 @@ export function PullToRefresh({ onRefresh, children }: PullToRefreshProps) {
     const onMove = (event: TouchEvent) => {
       const touch = event.touches[0];
       if (startY === null || !touch) return;
-      distance = Math.min(Math.max((touch.clientY - startY) / 2, 0), PULL_MAX_PX);
+      distance = pullDistance(touch.clientY - startY);
       setPull(distance);
     };
     const onEnd = () => {
@@ -75,6 +75,11 @@ export function PullToRefresh({ onRefresh, children }: PullToRefreshProps) {
         style={{
           transform: `translateY(${offset - 44}px)`,
           opacity: Math.min(offset / PULL_THRESHOLD_PX, 1),
+          // Con el dedo encima, va pegado a él; al soltar, vuelve a su sitio sin saltar.
+          transition:
+            pull > 0
+              ? "none"
+              : "transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out)",
         }}
       >
         <span className="grid size-10 place-items-center rounded-full bg-surface-raised text-brand shadow-card">

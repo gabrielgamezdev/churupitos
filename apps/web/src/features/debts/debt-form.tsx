@@ -205,7 +205,7 @@ export function DebtForm({ ids, initial, allowInstallments, previous, onSaved }:
             No se guardó. {writeErrorMessage(save.error)}
           </p>
         )}
-        <Button type="submit" disabled={!online || isSubmitting}>
+        <Button type="submit" pending={isSubmitting} disabled={!online || isSubmitting}>
           {isSubmitting ? "Guardando…" : "Guardar"}
         </Button>
         {!online && (

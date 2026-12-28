@@ -1,13 +1,18 @@
 import { Check, Plus } from "lucide-react";
+import { useState } from "react";
 
+import { List, ListRow } from "@/components/list";
 import { Segmented } from "@/components/ui/segmented";
+import { Switch } from "@/components/ui/switch";
+import { canVibrate, readHaptics, saveHaptics } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 
 import { PALETTES, THEMES, type PaletteId } from "./appearance";
 import { useAppearance } from "./use-appearance";
 
 // «Apariencia» en Ajustes (M17): el tema, claro, oscuro o el del teléfono, y la paleta, cada
-// una con su vista previa en el tema que se está viendo. Cambia al momento.
+// una con su vista previa en el tema que se está viendo; y la vibración al guardar, si el
+// teléfono vibra. Cambia al momento y se guarda en este aparato.
 export function AppearanceSettings() {
   const [appearance, change] = useAppearance();
   return (
@@ -46,7 +51,35 @@ export function AppearanceSettings() {
           );
         })}
       </div>
+      {canVibrate() && <HapticsRow />}
     </section>
+  );
+}
+
+// Toda la fila enciende y apaga: el <label> lleva al interruptor.
+function HapticsRow() {
+  const [on, setOn] = useState(readHaptics);
+  return (
+    <List>
+      <ListRow asChild>
+        <label htmlFor="haptics" className="cursor-pointer">
+          <span className="flex min-w-0 flex-col">
+            <span className="text-body font-medium">Vibrar al guardar</span>
+            <span className="text-caption text-ink-muted">
+              Un toque corto cuando algo se guarda
+            </span>
+          </span>
+          <Switch
+            id="haptics"
+            checked={on}
+            onCheckedChange={(next) => {
+              setOn(next);
+              saveHaptics(next);
+            }}
+          />
+        </label>
+      </ListRow>
+    </List>
   );
 }
 

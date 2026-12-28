@@ -123,7 +123,12 @@ export function EnvelopeForm({ envelope, onDone }: EnvelopeFormProps) {
             Sin conexión no se puede guardar: hazlo cuando haya red.
           </p>
         )}
-        <Button type="submit" form="envelope-form" disabled={!online || isSubmitting}>
+        <Button
+          type="submit"
+          pending={isSubmitting}
+          form="envelope-form"
+          disabled={!online || isSubmitting}
+        >
           {isSubmitting ? "Guardando…" : envelope ? "Guardar" : "Crear el sobre"}
         </Button>
       </div>

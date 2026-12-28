@@ -157,7 +157,12 @@ export function AccountForm({ account, captureHints = [], onDone }: AccountFormP
             Sin conexión no se puede guardar: hazlo cuando haya red.
           </p>
         )}
-        <Button type="submit" form="account-form" disabled={!online || isSubmitting}>
+        <Button
+          type="submit"
+          pending={isSubmitting}
+          form="account-form"
+          disabled={!online || isSubmitting}
+        >
           {isSubmitting ? "Guardando…" : account ? "Guardar" : "Crear la cuenta"}
         </Button>
       </div>

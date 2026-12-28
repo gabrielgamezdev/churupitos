@@ -460,7 +460,7 @@ export function PlanForm({ month, initial, previous, envelopes, onSaved }: PlanF
             Sin conexión no se puede guardar: hazlo cuando haya red.
           </p>
         )}
-        <Button type="submit" disabled={!online || isSubmitting}>
+        <Button type="submit" pending={isSubmitting} disabled={!online || isSubmitting}>
           {isSubmitting
             ? "Guardando…"
             : previous

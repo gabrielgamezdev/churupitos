@@ -1,5 +1,7 @@
 import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
-import { onlineManager, QueryClient } from "@tanstack/react-query";
+import { MutationCache, onlineManager, QueryClient } from "@tanstack/react-query";
+
+import { buzz } from "./haptics";
 
 // Lo último que se vio se guarda en el teléfono, para enseñarlo sin conexión con la
 // hora de cuando se trajo. TRAMPAS: `gcTime` y `maxAge` valen lo mismo, y menos de
@@ -11,7 +13,9 @@ export const CACHE_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
 // hacia abajo recarga igual.
 const STALE_TIME_MS = 60_000;
 
+// Cada escritura que sale bien vibra un toque, si no se apagó en Ajustes (M17).
 export const queryClient = new QueryClient({
+  mutationCache: new MutationCache({ onSuccess: () => buzz() }),
   defaultOptions: { queries: { gcTime: CACHE_MAX_AGE_MS, staleTime: STALE_TIME_MS } },
 });
 

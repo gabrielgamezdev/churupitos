@@ -482,7 +482,11 @@ export function MoveForm({
         {locks.isDayClosed(values.day) && (
           <ClosedMonthNotice month={monthOf(values.day)} purpose="para registrar en él" />
         )}
-        <Button type="submit" disabled={!online || isSubmitting || locks.isDayClosed(values.day)}>
+        <Button
+          type="submit"
+          pending={isSubmitting}
+          disabled={!online || isSubmitting || locks.isDayClosed(values.day)}
+        >
           {isSubmitting
             ? "Guardando…"
             : `${previous ? "Guardar corrección" : KIND_NAMES[kind ?? "envelope_transfer"].save}${

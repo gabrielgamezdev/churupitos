@@ -155,13 +155,21 @@ un motivo, con `transform` y `opacity`, y lo que se ve cien veces al día no se 
 | `--dur-press` | 160 ms | Pulsar: lo pulsado se hunde (`scale(0.97)`) en cuanto baja el dedo |
 | `--dur-fast` | 150 ms | Lo pequeño: un indicador, el fondo de una fila |
 | `--dur-base` | 200 ms | Lo normal: un desplegable, un cambio de estado |
-| `--dur-slow` | 300 ms | Una lista que aparece la primera vez (`animate-enter`) |
+| `--dur-slow` | 300 ms | Lo primero que se ve al abrir la app (`animate-rise`), y lo estirado que vuelve a su sitio |
 | `--dur-sheet` | 450 ms | Una hoja que sube |
 
 - **Nunca `ease-in`**, nunca `transition: all` y nada aparece desde `scale(0)`: desde 0,95.
 - **Cerrar es más rápido que abrir:** la salida usa la duración de un escalón más corto.
 - **Movimiento reducido:** se quita lo que se desplaza y queda lo que se aclara.
 - Los efectos al pasar el ratón solo existen con ratón (`hover:` de Tailwind ya lo cuida).
+- **Lo que se mueve con un motivo** (M17): el relieve de `Segmented` se desliza a la opción
+  elegida; la bola de `Switch` se estira mientras se pulsa; «Guardar» enseña un círculo
+  que gira (`pending`); el aviso entra subiendo y sale bajando, más deprisa; estirar para
+  actualizar cuesta cada vez más, sin tope en seco, y al soltar vuelve a su sitio.
+- **La vibración al guardar:** un toque de 15 ms cada vez que una escritura sale bien, si el
+  teléfono vibra y no se apagó en Ajustes. Se guarda en cada aparato.
+- **Borrar no pide mantener pulsado:** todo lo que se borra tiene «Deshacer» (M7), que es
+  mejor que hacer esperar antes.
 
 ## Componentes
 
@@ -172,10 +180,11 @@ Las piezas de base ya están en `apps/web/src/components/`: `Money`, `EnvelopeCh
 estirar y recargar), `ScreenHeader`, `Toaster` (el aviso de abajo), `ProgressBar`, `StatusBadge`, `Field` y `AmountInput` (los campos de los
 formularios; el monto, escrito como en un cajero) y los estados (`MissingData`, `StaleDataBanner` y,
 debajo, `EmptyState`, `ErrorState` y `OfflineBanner`). Las genéricas son de shadcn,
-adaptadas a este documento, en `components/ui/`: `Button` (con `destructive`, en
+adaptadas a este documento, en `components/ui/`: `Button` (con `pending` mientras guarda, y con `destructive`, en
 `danger`, solo para lo que no se deshace; hoy nada lo usa: borrar se deshace), `Badge` (las etiquetas), `Skeleton`,
 `Collapsible`, `Input`, `Label`, `NativeSelect` (una lista del sistema con el aspecto de
-`Input`), `Segmented` (una de pocas opciones a la vista, como Gasto o Ingreso) y `Sheet`
+`Input`), `Segmented` (una de pocas opciones a la vista, como Gasto o Ingreso), `Switch`
+(un sí o no que se aplica al momento, como «Vibrar al guardar») y `Sheet`
 (una hoja que sube desde abajo). Los de cada pantalla viven con ella en `features/` (`CurrencyCard` y
 `AccountRow` en `balances/`, `EnvelopeSplit` en `accounts/`, `EnvelopeRow` en
 `envelopes/`, `BudgetTotals`, `IncomeRow`, `PlanRow` y `BudgetCheckList` en `budget/`,
@@ -201,7 +210,7 @@ se entró directo por la dirección, va a la pantalla de arriba.
 | **LedgerList** | El libro del mes, por días y con lo más nuevo arriba: concepto, el sobre (en una cuenta) o la cuenta (en un sobre), importe y restante, cada uno en su moneda. Marca las comisiones (`R16`) y las fechas aproximadas (`R15`). Al tocar una fila, su operación se abre en un `OperationSheet`. Lo registrado en la app dice quién: «por Ana», con el «por» porque hay sobres con nombre de persona |
 | **Sheet** | Una hoja que sube desde abajo sobre un velo `scrim`, en `surface-raised` y con las esquinas de arriba en `radius-lg`, hasta el 90 % del alto. Siempre con título, y encima, si hace falta, qué es en `label`. Se cierra con la X, tocando fuera o con el atrás de Android (`CloseWatcher`). Ningún campo se enfoca solo, y con la hoja abierta estirar no recarga. Es para mirar algo y actuar sobre ello; un formulario va a pantalla completa |
 | **OperationSheet** | Un movimiento entero, desde cualquier lista: qué es y el día, el concepto como título, la cifra en `display-amount` (en un gasto o un ingreso, el total con su signo; en algo que se mueve sin cambiar el total, cuánto pasó, sin signo), sus asientos con cuenta y sobre (en un cobro, también su valor en $, `R9`) y quién lo registró y cuándo. Uno de la app lleva «Corregir» y «Borrar»: borrar no pregunta, cierra la hoja y deja «Deshacer» en el aviso. Uno importado dice que, hasta el corte, se corrige en el Excel |
-| **Toaster** | El aviso de abajo, después de guardar: qué pasó, debajo lo que cambió por ello («🍔 Comida queda en Bs X») y, si se puede, «Deshacer» en `brand`. En `surface-raised` con `shadow-card`, justo encima de la barra (en un formulario, pegado al borde). Uno a la vez: el nuevo reemplaza al anterior. Con «Deshacer» dura 10 s, y si no, 5; tocarlo detiene la cuenta, y la X lo cierra. Deshacer deja el aviso «Deshecho», o dice por qué no se pudo |
+| **Toaster** | El aviso de abajo, después de guardar: qué pasó, debajo lo que cambió por ello («🍔 Comida queda en Bs X») y, si se puede, «Deshacer» en `brand`. En `surface-raised` con `shadow-overlay`, justo encima de la barra (en un formulario, pegado al borde). Uno a la vez: el nuevo reemplaza al anterior. Con «Deshacer» dura 10 s, y si no, 5; tocarlo detiene la cuenta, y la X lo cierra. Deshacer deja el aviso «Deshecho», o dice por qué no se pudo. Entra subiendo en 200 ms y sale bajando en 150 |
 | **AttentionList** | «Para revisar» en Inicio, sin tono de alarma: los sobres en descubierto (cada uno con su cuenta, su saldo en `overdrawn` y «Descubierto»; lleva al sobre, y al lado, «Cubrir») y lo que deben que venció o vence en 7 días o menos («Por pagar · en 3 días»; vencida, en `danger`; lleva a Deudas). Hasta cinco de cada, y «Y N más». Al final, una sola línea con los ingresos del mes por cobrar y lo que suman en $, que lleva a Presupuesto; desde el día 25, «Diciembre 2026 sin preparar» con «Preparar» en `brand`, que abre Planear; y cada mes cerrado que se abrió a propósito («Septiembre 2026 está abierto · Se cierra solo al terminar el día»), con «Cerrar» (`outline`); y, desde el corte, «Toca copiar la base» cuando la última copia tiene un mes o no hay ninguna. Sin nada que revisar, no se ve |
 | **CoverLink** | «Cubrir», un botón `outline` junto a un sobre en descubierto (en «Para revisar» y en la pantalla del sobre): abre Mover con el destino puesto y lo que le falta para llegar a cero, en la misma cuenta. Solo queda elegir de qué sobre sale |
 | **RecentOperations** | «Últimos registrados» en Inicio: las cinco últimas operaciones registradas en la app, por cuándo se registraron, en `OperationRow`, con «Ver todos» que abre Movimientos. Al tocar una se abre su `OperationSheet` |

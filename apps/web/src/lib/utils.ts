@@ -18,7 +18,9 @@ export const cn = createCn({
         "label",
       ],
       spacing: ["tap"],
-      shadow: ["card"],
+      shadow: ["card", "overlay"],
+      ease: ["drawer"],
+      animate: ["rise", "reveal"],
     },
   },
 });

@@ -190,6 +190,14 @@ puesto en `style` ni siquiera se traduce.
 **Los tokens se declaran en `:root, [data-theme]`, y el tema se fija con `data-theme`.**
 Lo que sale de verdad se ve en `apps/web/dist/assets/*.css`.
 
+### Una animación nueva en `@theme` deja las hojas sin deslizarse
+tw-animate-css (las clases `animate-in`/`animate-out` de shadcn) define `@keyframes enter`
+y `exit`. Uno con el mismo nombre en el `@theme` de styles.css lo sustituye sin error: en
+M17, un `enter` propio dejó las hojas, los avisos y los desplegables entrando con un
+desvanecido corto en vez de subir, y nada falló en el check.
+**Los `@keyframes` propios llevan nombres que tw-animate-css no usa (`rise`, `reveal`).**
+Lo que sale de verdad: `grep -o "@keyframes [a-z-]*" apps/web/dist/assets/*.css`.
+
 ### Un color o un tamaño de texto desaparece al pasar por `cn`
 `cn` junta clases y, si dos chocan, se queda con la última. Solo conoce los tamaños
 de Tailwind (`text-sm`…): `text-amount` o `text-label` los toma por colores, así que
