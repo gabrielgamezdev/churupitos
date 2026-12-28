@@ -31,6 +31,8 @@ import {
   SAMPLE_TODAY,
 } from "@/features/gallery/samples";
 import { AccountRow } from "@/features/balances/account-row";
+import { PALETTES } from "@/features/appearance/appearance";
+import { PalettePreview } from "@/features/appearance/appearance-settings";
 import { CurrencyCard } from "@/features/balances/currency-card";
 import { BudgetCheckList } from "@/features/budget/budget-check-list";
 import { BudgetTotals } from "@/features/budget/budget-totals";
@@ -92,6 +94,8 @@ const COLOR_GROUPS: { title: string; tokens: [token: string, use: string][] }[] 
       ["brand", "Acciones, enlaces, foco y lo hecho (✅)"],
       ["on-brand", "Texto sobre un relleno verde"],
       ["brand-soft", "Fondo de lo elegido y de la pastilla ✅"],
+      ["accent", "Lo que se pulsa para avanzar: el ＋, «Guardar»"],
+      ["on-accent", "Texto sobre ese relleno"],
       ["ves", "Los bolívares: su etiqueta, su símbolo y su borde"],
       ["ves-soft", "Fondo de la etiqueta «Bs»"],
       ["usd", "Los dólares: su etiqueta, su símbolo y su borde"],
@@ -187,6 +191,25 @@ function GalleryPage() {
               </List>
             </div>
           ))}
+        </Section>
+
+        <Section
+          title="Paletas"
+          description="Se eligen en Ajustes. Cada una, en claro y en oscuro; su contraste lo mide una prueba."
+        >
+          <div className="grid grid-cols-2 gap-3">
+            {PALETTES.map((palette) => (
+              <div key={palette.id} className="flex flex-col gap-2">
+                <span className="text-body font-medium">{palette.name}</span>
+                <span data-theme="light">
+                  <PalettePreview palette={palette.id} />
+                </span>
+                <span data-theme="dark">
+                  <PalettePreview palette={palette.id} />
+                </span>
+              </div>
+            ))}
+          </div>
         </Section>
 
         <Section title="Tipografía">

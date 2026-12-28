@@ -40,21 +40,22 @@ Los ejemplos son inventados: «Banco A», sobres genéricos y cifras redondas (r
 ## Color
 
 Cada color es un token con su valor en claro y en oscuro. Los componentes solo usan
-tokens, así que nunca preguntan en qué tema están.
+tokens, así que nunca preguntan en qué tema ni en qué paleta están. Esta tabla es la paleta
+**Bosque**, la de siempre; las otras, abajo en «Temas y paletas».
 
 | Token | Claro | Oscuro | Para qué |
 |---|---|---|---|
-| `surface` | `#f6f8f6` | `#0d1411` | Fondo de cada pantalla: un verde casi blanco, o casi negro |
-| `surface-raised` | `#ffffff` | `#151f1a` | Tarjetas, listas y hojas sobre `surface` |
-| `surface-sunken` | `#ecf1ed` | `#0a0f0c` | Campos, la fila tocada y el esqueleto de carga |
+| `surface` | `#f3f6f3` | `#0b100d` | Fondo de cada pantalla: un verde casi blanco, o casi negro |
+| `surface-raised` | `#ffffff` | `#141b17` | Tarjetas, listas y hojas sobre `surface` |
+| `surface-sunken` | `#e8eee9` | `#070b09` | Campos, la fila tocada y el esqueleto de carga |
 | `hairline` | `ink` al 10 % | `ink` al 10 % | Separadores, semitransparentes para verse igual de finos sobre cualquier fondo. Decorativo: nunca lo único que distingue algo |
-| `line-strong` | `#7d8f85` | `#62756b` | Bordes de controles |
+| `line-strong` | `#7a8c82` | `#62756b` | Bordes de controles |
 | `ink` | `#13201a` | `#e7eee9` | Texto principal y saldos |
-| `ink-muted` | `#56675e` | `#9fb1a7` | Lo secundario: fechas, sobres, restantes, notas |
+| `ink-muted` | `#52645a` | `#9fb1a7` | Lo secundario: fechas, sobres, restantes, notas |
 | `brand` | `#065f46` | `#3ed69c` | El verde del sobre del icono: acciones, enlaces, foco y la moneda Bs |
 | `on-brand` | `#ffffff` | `#05261a` | Texto sobre un relleno `brand` |
 | `accent` / `on-accent` | = `brand` / `on-brand` | = `brand` / `on-brand` | El relleno de lo que se pulsa para avanzar (el ＋, «Guardar») y su texto. Una paleta puede darle su propio color (M17) |
-| `brand-soft` | `#d7f0e3` | `#0f3628` | Fondo tintado detrás de texto `brand` |
+| `brand-soft` | `#d5efe1` | `#0f3628` | Fondo tintado detrás de texto `brand` |
 | `coin` | `#fbbf24` | `#fbbf24` | El dorado de la moneda del icono. Solo el icono y la portada |
 | `money-in` | `#11743a` | `#4ade80` | Importe de lo que entra, con su `+` |
 | `danger` | `#b42318` | `#f87171` | Errores y deudas vencidas. Nunca un importe que sale |
@@ -82,16 +83,28 @@ tokens, así que nunca preguntan en qué tema están.
   `muted-foreground`…), que apuntan a estos; el código propio usa los de esta tabla.
   `destructive` es `danger`: el rojo de los errores.
 
-## Temas
+## Temas y paletas
 
-La app sigue al teléfono: claro u oscuro según su configuración. El oscuro es un verde
-casi negro, no un gris; su `brand` se aclara y el texto sobre él pasa a ser oscuro.
-Elegir el tema a mano y los temas propios están apuntados para más adelante
-(`docs/ESTADO.md`).
+**El tema** (M17) se elige en Ajustes: el del teléfono, que es el de siempre, claro u
+oscuro. **La paleta**, también, entre cuatro; cada una con su claro y su oscuro:
 
-En el CSS, cada color se escribe una vez con sus dos valores (`light-dark()`), y un
-contenedor con `data-theme="light"` o `"dark"` fija su tema: lo usa la galería, y
-servirá para elegirlo a mano. Por eso los componentes no usan la variante `dark:`.
+| Paleta | Cómo es |
+|---|---|
+| **Bosque** | La de siempre: el verde del sobre del icono sobre un blanco verdoso; en oscuro, un verde casi negro |
+| **Lima** | Lo que se pulsa, en verde lima con texto verde bosque, al estilo de las apps de dinero; el resto, verde bosque sobre gris verdoso |
+| **Cacao** | Crema y chocolate, con el verde de la marca. Los botones, de chocolate; en oscuro, de crema |
+| **Grafito** | Grises neutros, sin tinte. Los botones, negros; en oscuro, blancos. El verde, solo donde dice algo |
+
+- Las cuatro cambian solo los tokens: los componentes son los mismos. Las monedas siguen en
+  azul (Bs) y violeta ($), y el descubierto en ámbar, con el tono ajustado a cada fondo.
+- Se guardan en cada aparato, no en la base: son de quien mira. `index.html` las aplica
+  antes de pintar, sin un destello del tema de antes, y la barra del sistema toma el color
+  del fondo que se ve.
+- En el CSS, cada color se escribe una vez con sus dos valores (`light-dark()`); `data-theme`
+  fija el tema y `data-palette` la paleta, en <html> o en un contenedor (las vistas
+  previas de Ajustes y de la galería). Por eso los componentes no usan la variante `dark:`.
+- **El contraste de cada paleta lo mide una prueba** (`src/styles-contrast.test.ts`), que
+  lee el propio CSS: una paleta que no cumpla no pasa el check.
 
 ## Tipografía
 
@@ -208,6 +221,7 @@ se entró directo por la dirección, va a la pantalla de arriba.
 | **ReceiveForm** | Cobrar (M9): arriba, el ingreso (emoji, nombre, mes y lo esperado con su «⏳ Esperado»; si ya tiene otra parte, «Llegaron $X · faltan $Y»); la cuenta donde llegó; «Llegó», protagonista; en bolívares, «Dólares que se reconocen», con lo que falta puesto, y la tasa que resulta. Si con este cobro pasa de lo esperado, debajo, en `overdrawn` con `triangle-alert`: «$X más de lo esperado: se guarda igual. Si es un aumento, súbelo también en el plan». El «Reparto en dólares», propuesto desde el plan: cada línea con su sobre, sus dólares, lo que le faltaba según el plan y sus Bs a la tasa (la última se queda con el redondeo, `R9`); «Resto aquí», «Agregar otro sobre» y «Falta por repartir». Debajo, cómo quedan los sobres; fecha, concepto (el nombre del ingreso, o «Bono, parte 2» en una parte que no es la primera) y comisión plegada. «Guardar cobro · Bs X» pegado abajo |
 | **PlanForm** | Planear un mes (M10), como la hoja PRESUPUESTO: los ingresos esperados, cada uno con su nombre, su $ y «✅ Cobrado» o la X para quitarlo, y «Agregar ingreso»; el plan en el orden del presupuesto, cada sobre con su $ a la vista y, plegadas debajo, su fuente y su acción («Bono · Cambiar a USDT»). Al desplegarlas, los ingresos del mes como botones que se eligen y se sueltan, que añaden o quitan su nombre sin tocar el resto del texto, y las acciones ya usadas, en el orden en que estaban al abrir: no saltan al elegir una. Lo que la fuente dice y no es ningún ingreso del mes sale bajo el sobre, plegado o no, en `overdrawn` y con su triángulo (««Tarjeta» no es ningún ingreso de noviembre»), sin impedir guardar; y al cambiarle el nombre a un ingreso, el nuevo pasa a las fuentes que lo nombraban. Con dos fuentes o más, bajo sus botones, cuánto pondría cada una con el plan como va (`R22`). «Agregar un sobre al plan». Pegado abajo, el cuadre («Se espera», «Planeado», «Falta por planear» en `danger`, o «Cuadra») y «Guardar» |
 | **PrepareMonth** | Al final del último mes con presupuesto, el siguiente: su nombre, que todavía no tiene presupuesto y que se prepara copiando ese, y «Preparar diciembre», que abre Planear. En un mes sin presupuesto que es el que toca, el mismo botón. Arriba, en cualquier mes con presupuesto, «Editar» (un botón `outline` con su lápiz, como «Agregar» en Deudas) |
+| **AppearanceSettings** | «Apariencia» en Ajustes (M17): el tema con `Segmented` (Del teléfono · Claro · Oscuro) y las cuatro paletas en tarjetas de dos en dos, cada una con su vista previa (su fondo, una tarjeta con texto y el ＋ de su color de acción) en el tema que se ve; la elegida, con un anillo `brand` y ✓. Cambia al momento |
 | **Sobres y cuentas** | En Ajustes (M11): los sobres en el orden del presupuesto y las cuentas por moneda, cada uno lleva a su formulario; «Agregar sobre» y «Agregar cuenta» (`outline`, con su ＋) junto a cada título. Los archivados, plegados al final de cada lista («Archivados · 4»), en `ink-muted` |
 | **EnvelopeForm** y **AccountForm** | Un sobre: nombre y emoji (un campo corto, centrado); «Otro», sin emoji. Una cuenta: nombre y, al crearla, la moneda con `Segmented`; después, una línea que dice que no cambia. «En sus capturas» (M15): lo que trae la captura de un pago desde esa cuenta, separado por comas, con lo que es debajo. «Guardar» pegado abajo, como en los demás formularios |
 | **RetireActions** | Debajo del formulario, qué hacer si ya no se usa (`R20`): «Borrar» si no tiene nada; si no, «Archivar», con lo que eso significa, y desactivado con el porqué cuando todavía no se puede («Tiene $ 20,00 en Billetera B: muévelo a otro sobre antes de archivarlo»). Archivado, «En el archivo» y «Reactivar». Todo con «Deshacer» en el aviso |
@@ -258,8 +272,8 @@ icono de la app (`apps/web/public/favicon.svg`): un sobre sobre `brand` con la m
 
 ## Accesibilidad
 
-- Cada texto da al menos **4,5:1** sobre los fondos en los que se usa, en los dos temas;
-  los bordes de control y el foco, **3:1**.
+- Cada texto da al menos **4,5:1** sobre los fondos en los que se usa, en los dos temas y
+  en las cuatro paletas; los bordes de control y el foco, **3:1**. Lo comprueba una prueba.
 - Lo que entra y lo que sale no se distinguen solo por el color: el signo lo dice. Las
   monedas, tampoco: su símbolo. Ni «Otro»: va sin emoji y con borde punteado.
 - Todo lo que se toca mide al menos `tap`, y el foco de teclado siempre se ve.

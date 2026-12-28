@@ -6,6 +6,7 @@ import { Screen } from "@/components/screen";
 import { ScreenHeader } from "@/components/screen-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { AppearanceSettings } from "@/features/appearance/appearance-settings";
 import { useCurrentMember } from "@/features/household/use-current-member";
 import { supabase } from "@/lib/supabase";
 import { useOnline } from "@/lib/use-online";
@@ -14,8 +15,7 @@ export const Route = createFileRoute("/_authenticated/settings/")({
   component: SettingsPage,
 });
 
-// Ajustes: lo que no es dinero, y los sobres y las cuentas (M11). Elegir el tema llegará
-// aquí (docs/ESTADO.md).
+// Ajustes: lo que no es dinero, la apariencia (M17), y los sobres y las cuentas (M11).
 function SettingsPage() {
   const { session } = Route.useRouteContext();
   const member = useCurrentMember(session.user.id);
@@ -49,6 +49,8 @@ function SettingsPage() {
           </p>
         )}
       </section>
+
+      <AppearanceSettings />
 
       <section aria-labelledby="app-title" className="flex flex-col gap-3">
         <h2 id="app-title" className="text-heading">

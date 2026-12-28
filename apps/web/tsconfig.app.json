@@ -24,5 +24,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  // Lee styles.css con node:fs: se compila con los tipos de Node (tsconfig.node.json).
+  "exclude": ["src/styles-contrast.test.ts"]
 }

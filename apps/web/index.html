@@ -8,10 +8,23 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <!-- La barra del sistema, del color del fondo de la app en cada tema (surface). -->
-    <meta name="theme-color" content="#f6f8f6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d1411" media="(prefers-color-scheme: dark)" />
+    <!-- La barra del sistema, del color del fondo de la app en cada tema (surface). Con un tema
+         o una paleta elegidos en Ajustes, la app la cambia al color que se ve (M17). -->
+    <meta name="theme-color" content="#f3f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b100d" media="(prefers-color-scheme: dark)" />
     <title>Churupitos</title>
+    <!-- La apariencia elegida en Ajustes, antes de pintar: sin un destello del tema de antes.
+         La misma clave y los mismos valores que src/features/appearance/appearance.ts. -->
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem("churupitos.apariencia") || "{}");
+        var root = document.documentElement;
+        if (saved.theme === "light" || saved.theme === "dark") root.dataset.theme = saved.theme;
+        if (["lima", "cacao", "grafito"].indexOf(saved.palette) >= 0) {
+          root.dataset.palette = saved.palette;
+        }
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -31,21 +31,30 @@
 
 /* Los tokens se declaran también en cada `data-theme`, no solo en :root: el build
    traduce light-dark() a variables para navegadores viejos, y una variable heredada
-   ya llega resuelta con el tema de :root. */
+   ya llega resuelta con el tema de :root.
+
+   Hay cuatro paletas (M17), que se eligen en Ajustes y se guardan en cada aparato
+   (`data-palette` en <html>; sin él, Bosque). Una vista previa lleva `data-palette` y
+   `data-theme` en el mismo elemento: el `:not([data-palette])` evita que la paleta de la
+   página le gane. El contraste de cada una lo comprueba `src/styles-contrast.test.ts`.
+   `accent` es lo que se pulsa para avanzar; `hairline` y `scrim`, su tinta transparente. */
+/* Bosque, la de siempre: el verde del sobre del icono sobre un blanco verdoso. */
 :root,
-[data-theme] {
-  --surface: light-dark(#f6f8f6, #0d1411);
-  --surface-raised: light-dark(#ffffff, #151f1a);
-  --surface-sunken: light-dark(#ecf1ed, #0a0f0c);
-  /* Semitransparente: sobre cualquier superficie se ve igual de fino. */
+[data-theme],
+[data-palette="bosque"],
+[data-palette="bosque"] [data-theme]:not([data-palette]) {
+  --surface: light-dark(#f3f6f3, #0b100d);
+  --surface-raised: light-dark(#ffffff, #141b17);
+  --surface-sunken: light-dark(#e8eee9, #070b09);
   --hairline: light-dark(rgb(19 32 26 / 0.1), rgb(231 238 233 / 0.1));
-  --line-strong: light-dark(#7d8f85, #62756b);
+  --line-strong: light-dark(#7a8c82, #62756b);
   --ink: light-dark(#13201a, #e7eee9);
-  --ink-muted: light-dark(#56675e, #9fb1a7);
+  --ink-muted: light-dark(#52645a, #9fb1a7);
   --brand: light-dark(#065f46, #3ed69c);
   --on-brand: light-dark(#ffffff, #05261a);
-  --brand-soft: light-dark(#d7f0e3, #0f3628);
-  --coin: #fbbf24;
+  --brand-soft: light-dark(#d5efe1, #0f3628);
+  --accent: light-dark(#065f46, #3ed69c);
+  --on-accent: light-dark(#ffffff, #05261a);
   --money-in: light-dark(#11743a, #4ade80);
   --danger: light-dark(#b42318, #f87171);
   --overdrawn: light-dark(#a14a07, #fbbf24);
@@ -56,12 +65,95 @@
   --ves-soft: light-dark(#e7edf8, #1e2a45);
   --usd: light-dark(#6e46b0, #c3a6f2);
   --usd-soft: light-dark(#efe9f8, #2c2342);
-  /* Lo que se pulsa para avanzar: el «+», «Guardar». Es el verde de la marca salvo en las
-     paletas que tienen un relleno propio (M17). */
-  --accent: var(--brand);
-  --on-accent: var(--on-brand);
-  --focus-ring: var(--brand);
   --scrim: light-dark(rgb(19 32 26 / 0.45), rgb(0 0 0 / 0.6));
+  --coin: #fbbf24;
+  --focus-ring: var(--brand);
+}
+
+/* Lima: un verde lima atrevido para lo que se pulsa, con texto verde bosque. */
+[data-palette="lima"],
+[data-palette="lima"] [data-theme]:not([data-palette]) {
+  --surface: light-dark(#f2f4ec, #0e1309);
+  --surface-raised: light-dark(#ffffff, #171f10);
+  --surface-sunken: light-dark(#e6eadc, #090d05);
+  --hairline: light-dark(rgb(22 51 0 / 0.1), rgb(238 246 230 / 0.1));
+  --line-strong: light-dark(#77866b, #67775a);
+  --ink: light-dark(#163300, #eef6e6);
+  --ink-muted: light-dark(#4c5c3f, #a6b699);
+  --brand: light-dark(#2b6510, #9fe870);
+  --on-brand: light-dark(#ffffff, #163300);
+  --brand-soft: light-dark(#e1f5d2, #22380f);
+  --accent: light-dark(#9fe870, #9fe870);
+  --on-accent: light-dark(#163300, #163300);
+  --money-in: light-dark(#2b6510, #9fe870);
+  --danger: light-dark(#b42318, #f87171);
+  --overdrawn: light-dark(#a14a07, #fbbf24);
+  --overdrawn-soft: light-dark(#fdebd5, #3a2a07);
+  --third-party: light-dark(#5c6470, #a7adb8);
+  --third-party-soft: light-dark(#eceef1, #22262d);
+  --ves: light-dark(#2e5aac, #8fa8f5);
+  --ves-soft: light-dark(#e7edf8, #1e2a45);
+  --usd: light-dark(#6e46b0, #c3a6f2);
+  --usd-soft: light-dark(#efe9f8, #2c2342);
+  --scrim: light-dark(rgb(22 51 0 / 0.45), rgb(0 0 0 / 0.6));
+}
+
+/* Cacao: crema y chocolate, con el verde de la marca; los botones, de chocolate (en
+   oscuro, de crema). */
+[data-palette="cacao"],
+[data-palette="cacao"] [data-theme]:not([data-palette]) {
+  --surface: light-dark(#f6f1e9, #14100c);
+  --surface-raised: light-dark(#fffcf7, #1e1812);
+  --surface-sunken: light-dark(#ede5d8, #0e0b08);
+  --hairline: light-dark(rgb(43 31 23 / 0.1), rgb(243 235 225 / 0.1));
+  --line-strong: light-dark(#958170, #7b6a5b);
+  --ink: light-dark(#2b1f17, #f3ebe1);
+  --ink-muted: light-dark(#66564a, #b8a796);
+  --brand: light-dark(#1d6646, #6fd3a1);
+  --on-brand: light-dark(#fffcf7, #10241a);
+  --brand-soft: light-dark(#dcefe2, #1c3127);
+  --accent: light-dark(#3b2a1f, #f3ebe1);
+  --on-accent: light-dark(#fffcf7, #2b1f17);
+  --money-in: light-dark(#1d6e3a, #7ee0a5);
+  --danger: light-dark(#b42318, #f8877a);
+  --overdrawn: light-dark(#9a4706, #f5b93d);
+  --overdrawn-soft: light-dark(#fbe6cc, #382810);
+  --third-party: light-dark(#625a54, #b3aaa2);
+  --third-party-soft: light-dark(#ece6e0, #28221d);
+  --ves: light-dark(#2c55a3, #97adf2);
+  --ves-soft: light-dark(#e4eaf5, #202a40);
+  --usd: light-dark(#6a43a8, #c7abef);
+  --usd-soft: light-dark(#ece5f5, #2d2438);
+  --scrim: light-dark(rgb(43 31 23 / 0.45), rgb(0 0 0 / 0.6));
+}
+
+/* Grafito: grises neutros y el verde solo en lo que lo necesita; los botones, negros
+   (en oscuro, blancos). */
+[data-palette="grafito"],
+[data-palette="grafito"] [data-theme]:not([data-palette]) {
+  --surface: light-dark(#f4f4f5, #09090b);
+  --surface-raised: light-dark(#ffffff, #141417);
+  --surface-sunken: light-dark(#e9e9ec, #040405);
+  --hairline: light-dark(rgb(24 24 27 / 0.1), rgb(244 244 245 / 0.1));
+  --line-strong: light-dark(#7f7f8a, #6a6a74);
+  --ink: light-dark(#18181b, #f4f4f5);
+  --ink-muted: light-dark(#5b5b65, #a1a1aa);
+  --brand: light-dark(#047857, #34d399);
+  --on-brand: light-dark(#ffffff, #052e1f);
+  --brand-soft: light-dark(#d6f5e8, #0c3326);
+  --accent: light-dark(#18181b, #f4f4f5);
+  --on-accent: light-dark(#fafafa, #09090b);
+  --money-in: light-dark(#11703a, #4ade80);
+  --danger: light-dark(#b42318, #f87171);
+  --overdrawn: light-dark(#a14a07, #fbbf24);
+  --overdrawn-soft: light-dark(#fdebd5, #3a2a07);
+  --third-party: light-dark(#5c6470, #a7adb8);
+  --third-party-soft: light-dark(#eceef1, #22262d);
+  --ves: light-dark(#2e5aac, #8fa8f5);
+  --ves-soft: light-dark(#e7edf8, #1e2a45);
+  --usd: light-dark(#6e46b0, #c3a6f2);
+  --usd-soft: light-dark(#efe9f8, #2c2342);
+  --scrim: light-dark(rgb(24 24 27 / 0.45), rgb(0 0 0 / 0.6));
 }
 
 /* Lo que traiga un componente nuevo de shadcn con `dark:` sigue también al teléfono. */
