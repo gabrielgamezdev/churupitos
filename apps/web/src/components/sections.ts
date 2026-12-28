@@ -34,6 +34,7 @@ export function isFormScreen(pathname: string): boolean {
   return (
     pathname.startsWith("/operations/") ||
     pathname === "/debts/new" ||
+    pathname.startsWith("/debts/services/") ||
     (pathname.startsWith("/debts/") && pathname.endsWith("/edit")) ||
     (pathname.startsWith("/budget/") && pathname.endsWith("/plan")) ||
     pathname.startsWith("/settings/envelopes/") ||

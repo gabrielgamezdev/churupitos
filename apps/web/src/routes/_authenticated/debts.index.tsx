@@ -8,20 +8,69 @@ import { ScreenHeader } from "@/components/screen-header";
 import { EmptyState, MissingData, StaleDataBanner } from "@/components/states";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { buttonVariants } from "@/components/ui/button";
+import { Segmented } from "@/components/ui/segmented";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DebtActions } from "@/features/debts/debt-actions";
 import { DebtGroupList, DebtRow, DebtTotals } from "@/features/debts/debt-row";
 import { summarizeDebts } from "@/features/debts/debt-view";
 import { debtsQuery, debtTotalsQuery, type Debt } from "@/features/debts/queries";
+import { ServicesView } from "@/features/services/services-view";
 import { monthOf, today } from "@/lib/months";
 
+type DebtsView = "debts" | "services";
+
+const VIEWS: { value: DebtsView; label: string }[] = [
+  { value: "debts", label: "Deudas" },
+  { value: "services", label: "Servicios" },
+];
+
 export const Route = createFileRoute("/_authenticated/debts/")({
-  component: DebtsPage,
+  // Una función y no un esquema de zod: lo que no es el componente va en el bundle
+  // principal (docs/TRAMPAS.md).
+  validateSearch: (search: Record<string, unknown>): { view?: "services" } => ({
+    view: search.view === "services" ? "services" : undefined,
+  }),
+  component: DebtsSection,
 });
+
+// La sección Deudas, con dos vistas (M18): las deudas y los servicios de cada mes, que son
+// también «lo que hay que pagar». Se cambia arriba, sin moverse de sección.
+function DebtsSection() {
+  const view: DebtsView = Route.useSearch().view ?? "debts";
+  const navigate = Route.useNavigate();
+  const header = (
+    <>
+      <ScreenHeader
+        title="Deudas"
+        action={view === "services" ? <AddServiceLink /> : <AddDebtLink />}
+      />
+      <Segmented
+        label="Qué ver"
+        options={VIEWS}
+        value={view}
+        onChange={(next) =>
+          void navigate({
+            search: { view: next === "services" ? "services" : undefined },
+            replace: true,
+          })
+        }
+      />
+    </>
+  );
+  if (view === "services") {
+    return (
+      <Screen>
+        {header}
+        <ServicesView today={today()} />
+      </Screen>
+    );
+  }
+  return <DebtsPage header={header} />;
+}
 
 // Deudas: lo que deben, por mes de vencimiento, y lo que les deben, como los bloques
 // 📉 Deudas y 🔫 Deudores del Excel. Las pagadas del mes se ven aparte, plegadas.
-function DebtsPage() {
+function DebtsPage({ header }: { header: React.ReactNode }) {
   const debts = useQuery(debtsQuery);
   const totals = useQuery(debtTotalsQuery);
   const todayDay = today();
@@ -29,7 +78,7 @@ function DebtsPage() {
   if (!debts.data) {
     return (
       <Screen>
-        <ScreenHeader title="Deudas" action={<AddDebtLink />} />
+        {header}
         <MissingData
           queries={[debts]}
           errorMessage="No se pudieron cargar las deudas."
@@ -50,7 +99,7 @@ function DebtsPage() {
   const receivable = summarizeDebts(debts.data, "receivable", currentMonth);
   return (
     <Screen>
-      <ScreenHeader title="Deudas" action={<AddDebtLink />} />
+      {header}
       <StaleDataBanner queries={[debts, totals]} />
 
       {totals.data ? (
@@ -141,6 +190,16 @@ function PaidDebts({ debts, today }: { debts: Debt[]; today: string }) {
         </List>
       </CollapsibleContent>
     </Collapsible>
+  );
+}
+
+// Agregar un servicio, en la cabecera de su vista.
+function AddServiceLink() {
+  return (
+    <Link to="/debts/services/new" className={buttonVariants({ variant: "outline" })}>
+      <Plus aria-hidden="true" />
+      Agregar
+    </Link>
   );
 }
 

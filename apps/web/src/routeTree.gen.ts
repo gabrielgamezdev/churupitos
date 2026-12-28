@@ -26,6 +26,8 @@ import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authen
 import { Route as AuthenticatedSettingsCatalogRouteImport } from './routes/_authenticated/settings.catalog'
 import { Route as AuthenticatedBudgetMonthPlanRouteImport } from './routes/_authenticated/budget.$month.plan'
 import { Route as AuthenticatedDebtsDebtIdEditRouteImport } from './routes/_authenticated/debts.$debtId.edit'
+import { Route as AuthenticatedDebtsServicesServiceIdRouteImport } from './routes/_authenticated/debts.services.$serviceId'
+import { Route as AuthenticatedDebtsServicesNewRouteImport } from './routes/_authenticated/debts.services.new'
 import { Route as AuthenticatedOperationsOperationIdEditRouteImport } from './routes/_authenticated/operations.$operationId.edit'
 import { Route as AuthenticatedOperationsPayDebtIdRouteImport } from './routes/_authenticated/operations.pay.$debtId'
 import { Route as AuthenticatedOperationsReceiveIncomeIdRouteImport } from './routes/_authenticated/operations.receive.$incomeId'
@@ -128,6 +130,18 @@ const AuthenticatedDebtsDebtIdEditRoute =
     path: '/debts/$debtId/edit',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedDebtsServicesServiceIdRoute =
+  AuthenticatedDebtsServicesServiceIdRouteImport.update({
+    id: '/debts/services/$serviceId',
+    path: '/debts/services/$serviceId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedDebtsServicesNewRoute =
+  AuthenticatedDebtsServicesNewRouteImport.update({
+    id: '/debts/services/new',
+    path: '/debts/services/new',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedOperationsOperationIdEditRoute =
   AuthenticatedOperationsOperationIdEditRouteImport.update({
     id: '/operations/$operationId/edit',
@@ -188,6 +202,8 @@ export interface FileRoutesByFullPath {
   '/settings/': typeof AuthenticatedSettingsIndexRoute
   '/budget/$month/plan': typeof AuthenticatedBudgetMonthPlanRoute
   '/debts/$debtId/edit': typeof AuthenticatedDebtsDebtIdEditRoute
+  '/debts/services/$serviceId': typeof AuthenticatedDebtsServicesServiceIdRoute
+  '/debts/services/new': typeof AuthenticatedDebtsServicesNewRoute
   '/operations/$operationId/edit': typeof AuthenticatedOperationsOperationIdEditRoute
   '/operations/pay/$debtId': typeof AuthenticatedOperationsPayDebtIdRoute
   '/operations/receive/$incomeId': typeof AuthenticatedOperationsReceiveIncomeIdRoute
@@ -213,6 +229,8 @@ export interface FileRoutesByTo {
   '/settings': typeof AuthenticatedSettingsIndexRoute
   '/budget/$month/plan': typeof AuthenticatedBudgetMonthPlanRoute
   '/debts/$debtId/edit': typeof AuthenticatedDebtsDebtIdEditRoute
+  '/debts/services/$serviceId': typeof AuthenticatedDebtsServicesServiceIdRoute
+  '/debts/services/new': typeof AuthenticatedDebtsServicesNewRoute
   '/operations/$operationId/edit': typeof AuthenticatedOperationsOperationIdEditRoute
   '/operations/pay/$debtId': typeof AuthenticatedOperationsPayDebtIdRoute
   '/operations/receive/$incomeId': typeof AuthenticatedOperationsReceiveIncomeIdRoute
@@ -240,6 +258,8 @@ export interface FileRoutesById {
   '/_authenticated/settings/': typeof AuthenticatedSettingsIndexRoute
   '/_authenticated/budget/$month/plan': typeof AuthenticatedBudgetMonthPlanRoute
   '/_authenticated/debts/$debtId/edit': typeof AuthenticatedDebtsDebtIdEditRoute
+  '/_authenticated/debts/services/$serviceId': typeof AuthenticatedDebtsServicesServiceIdRoute
+  '/_authenticated/debts/services/new': typeof AuthenticatedDebtsServicesNewRoute
   '/_authenticated/operations/$operationId/edit': typeof AuthenticatedOperationsOperationIdEditRoute
   '/_authenticated/operations/pay/$debtId': typeof AuthenticatedOperationsPayDebtIdRoute
   '/_authenticated/operations/receive/$incomeId': typeof AuthenticatedOperationsReceiveIncomeIdRoute
@@ -267,6 +287,8 @@ export interface FileRouteTypes {
     | '/settings/'
     | '/budget/$month/plan'
     | '/debts/$debtId/edit'
+    | '/debts/services/$serviceId'
+    | '/debts/services/new'
     | '/operations/$operationId/edit'
     | '/operations/pay/$debtId'
     | '/operations/receive/$incomeId'
@@ -292,6 +314,8 @@ export interface FileRouteTypes {
     | '/settings'
     | '/budget/$month/plan'
     | '/debts/$debtId/edit'
+    | '/debts/services/$serviceId'
+    | '/debts/services/new'
     | '/operations/$operationId/edit'
     | '/operations/pay/$debtId'
     | '/operations/receive/$incomeId'
@@ -318,6 +342,8 @@ export interface FileRouteTypes {
     | '/_authenticated/settings/'
     | '/_authenticated/budget/$month/plan'
     | '/_authenticated/debts/$debtId/edit'
+    | '/_authenticated/debts/services/$serviceId'
+    | '/_authenticated/debts/services/new'
     | '/_authenticated/operations/$operationId/edit'
     | '/_authenticated/operations/pay/$debtId'
     | '/_authenticated/operations/receive/$incomeId'
@@ -453,6 +479,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDebtsDebtIdEditRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/debts/services/$serviceId': {
+      id: '/_authenticated/debts/services/$serviceId'
+      path: '/debts/services/$serviceId'
+      fullPath: '/debts/services/$serviceId'
+      preLoaderRoute: typeof AuthenticatedDebtsServicesServiceIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/debts/services/new': {
+      id: '/_authenticated/debts/services/new'
+      path: '/debts/services/new'
+      fullPath: '/debts/services/new'
+      preLoaderRoute: typeof AuthenticatedDebtsServicesNewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/operations/$operationId/edit': {
       id: '/_authenticated/operations/$operationId/edit'
       path: '/operations/$operationId/edit'
@@ -521,6 +561,8 @@ interface AuthenticatedRouteChildren {
   AuthenticatedSettingsIndexRoute: typeof AuthenticatedSettingsIndexRoute
   AuthenticatedBudgetMonthPlanRoute: typeof AuthenticatedBudgetMonthPlanRoute
   AuthenticatedDebtsDebtIdEditRoute: typeof AuthenticatedDebtsDebtIdEditRoute
+  AuthenticatedDebtsServicesServiceIdRoute: typeof AuthenticatedDebtsServicesServiceIdRoute
+  AuthenticatedDebtsServicesNewRoute: typeof AuthenticatedDebtsServicesNewRoute
   AuthenticatedOperationsOperationIdEditRoute: typeof AuthenticatedOperationsOperationIdEditRoute
   AuthenticatedOperationsPayDebtIdRoute: typeof AuthenticatedOperationsPayDebtIdRoute
   AuthenticatedOperationsReceiveIncomeIdRoute: typeof AuthenticatedOperationsReceiveIncomeIdRoute
@@ -546,6 +588,9 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedSettingsIndexRoute: AuthenticatedSettingsIndexRoute,
   AuthenticatedBudgetMonthPlanRoute: AuthenticatedBudgetMonthPlanRoute,
   AuthenticatedDebtsDebtIdEditRoute: AuthenticatedDebtsDebtIdEditRoute,
+  AuthenticatedDebtsServicesServiceIdRoute:
+    AuthenticatedDebtsServicesServiceIdRoute,
+  AuthenticatedDebtsServicesNewRoute: AuthenticatedDebtsServicesNewRoute,
   AuthenticatedOperationsOperationIdEditRoute:
     AuthenticatedOperationsOperationIdEditRoute,
   AuthenticatedOperationsPayDebtIdRoute: AuthenticatedOperationsPayDebtIdRoute,
