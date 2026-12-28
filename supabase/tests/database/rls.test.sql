@@ -80,10 +80,11 @@ select results_eq(
     order by 1
   $$,
   $$ values ('close_month'), ('delete_account'), ('delete_debt'), ('delete_envelope'),
-            ('delete_month'), ('delete_operation'), ('is_household_member'), ('open_month'), ('pay_debt'),
-            ('restore_debt'), ('restore_operation'), ('save_account'), ('save_debts'),
-            ('save_envelope'), ('save_month'), ('save_operation'), ('save_receipt'),
-            ('set_debt_paid') $$,
+            ('delete_month'), ('delete_operation'), ('delete_service'), ('is_household_member'),
+            ('open_month'), ('pay_debt'), ('pay_service'), ('restore_debt'), ('restore_operation'),
+            ('restore_service'), ('save_account'), ('save_debts'), ('save_envelope'), ('save_month'),
+            ('save_operation'), ('save_receipt'), ('save_service'), ('set_debt_paid'),
+            ('set_service_ended'), ('set_service_paid') $$,
   'solo saltan el RLS la función que dice si eres del hogar y las que escribe la app'
 );
 

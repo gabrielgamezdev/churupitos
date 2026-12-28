@@ -242,6 +242,13 @@ export type Database = {
             referencedRelation: "operations";
             referencedColumns: ["id"];
           },
+          {
+            foreignKeyName: "debts_paid_operation_id_fkey";
+            columns: ["paid_operation_id"];
+            isOneToOne: false;
+            referencedRelation: "service_summary";
+            referencedColumns: ["last_operation_id"];
+          },
         ];
       };
       entries: {
@@ -314,6 +321,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "operations";
             referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "entries_operation_id_fkey";
+            columns: ["operation_id"];
+            isOneToOne: false;
+            referencedRelation: "service_summary";
+            referencedColumns: ["last_operation_id"];
           },
         ];
       };
@@ -478,6 +492,8 @@ export type Database = {
           income_id: string | null;
           kind: string;
           occurred_on: string;
+          service_id: string | null;
+          service_month: string | null;
           updated_by: string | null;
         };
         ComputedFields: never;
@@ -491,6 +507,8 @@ export type Database = {
           income_id?: string | null;
           kind: string;
           occurred_on: string;
+          service_id?: string | null;
+          service_month?: string | null;
           updated_by?: string | null;
         };
         Update: {
@@ -503,6 +521,8 @@ export type Database = {
           income_id?: string | null;
           kind?: string;
           occurred_on?: string;
+          service_id?: string | null;
+          service_month?: string | null;
           updated_by?: string | null;
         };
         Relationships: [
@@ -528,11 +548,143 @@ export type Database = {
             referencedColumns: ["id"];
           },
           {
+            foreignKeyName: "operations_service_id_fkey";
+            columns: ["service_id"];
+            isOneToOne: false;
+            referencedRelation: "service_summary";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "operations_service_id_fkey";
+            columns: ["service_id"];
+            isOneToOne: false;
+            referencedRelation: "services";
+            referencedColumns: ["id"];
+          },
+          {
             foreignKeyName: "operations_updated_by_fkey";
             columns: ["updated_by"];
             isOneToOne: false;
             referencedRelation: "household_members";
             referencedColumns: ["user_id"];
+          },
+        ];
+      };
+      service_marks: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          month: string;
+          paid_on: string;
+          service_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          month: string;
+          paid_on: string;
+          service_id: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          month?: string;
+          paid_on?: string;
+          service_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "service_marks_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "household_members";
+            referencedColumns: ["user_id"];
+          },
+          {
+            foreignKeyName: "service_marks_service_id_fkey";
+            columns: ["service_id"];
+            isOneToOne: false;
+            referencedRelation: "service_summary";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "service_marks_service_id_fkey";
+            columns: ["service_id"];
+            isOneToOne: false;
+            referencedRelation: "services";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      services: {
+        Row: {
+          account_id: string | null;
+          charge_day: number;
+          created_at: string;
+          created_by: string | null;
+          currency: string;
+          ended_on: string | null;
+          envelope_id: string | null;
+          every_months: number;
+          first_month: string;
+          funded_by: string | null;
+          id: string;
+          name: string;
+          price_cents: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          account_id?: string | null;
+          charge_day: number;
+          created_at?: string;
+          created_by?: string | null;
+          currency: string;
+          ended_on?: string | null;
+          envelope_id?: string | null;
+          every_months?: number;
+          first_month: string;
+          funded_by?: string | null;
+          id?: string;
+          name: string;
+          price_cents: number;
+        };
+        Update: {
+          account_id?: string | null;
+          charge_day?: number;
+          created_at?: string;
+          created_by?: string | null;
+          currency?: string;
+          ended_on?: string | null;
+          envelope_id?: string | null;
+          every_months?: number;
+          first_month?: string;
+          funded_by?: string | null;
+          id?: string;
+          name?: string;
+          price_cents?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "services_account_id_fkey";
+            columns: ["account_id"];
+            isOneToOne: false;
+            referencedRelation: "accounts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "services_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "household_members";
+            referencedColumns: ["user_id"];
+          },
+          {
+            foreignKeyName: "services_envelope_id_fkey";
+            columns: ["envelope_id"];
+            isOneToOne: false;
+            referencedRelation: "envelopes";
+            referencedColumns: ["id"];
           },
         ];
       };
@@ -592,6 +744,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "operations";
             referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "entries_operation_id_fkey";
+            columns: ["operation_id"];
+            isOneToOne: false;
+            referencedRelation: "service_summary";
+            referencedColumns: ["last_operation_id"];
           },
           {
             foreignKeyName: "operations_created_by_fkey";
@@ -728,6 +887,13 @@ export type Database = {
             referencedColumns: ["id"];
           },
           {
+            foreignKeyName: "entries_operation_id_fkey";
+            columns: ["operation_id"];
+            isOneToOne: false;
+            referencedRelation: "service_summary";
+            referencedColumns: ["last_operation_id"];
+          },
+          {
             foreignKeyName: "operations_created_by_fkey";
             columns: ["created_by"];
             isOneToOne: false;
@@ -803,6 +969,59 @@ export type Database = {
           },
         ];
       };
+      service_summary: {
+        Row: {
+          account_id: string | null;
+          charge_day: number | null;
+          created_at: string | null;
+          currency: string | null;
+          ended_on: string | null;
+          envelope_id: string | null;
+          every_months: number | null;
+          first_month: string | null;
+          funded_by: string | null;
+          id: string | null;
+          last_account_id: string | null;
+          last_envelope_id: string | null;
+          last_operation_id: string | null;
+          last_paid_cents: number | null;
+          last_paid_currency: string | null;
+          last_paid_on: string | null;
+          name: string | null;
+          price_cents: number | null;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "entries_account_id_fkey";
+            columns: ["last_account_id"];
+            isOneToOne: false;
+            referencedRelation: "accounts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "entries_envelope_id_fkey";
+            columns: ["last_envelope_id"];
+            isOneToOne: false;
+            referencedRelation: "envelopes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "services_account_id_fkey";
+            columns: ["account_id"];
+            isOneToOne: false;
+            referencedRelation: "accounts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "services_envelope_id_fkey";
+            columns: ["envelope_id"];
+            isOneToOne: false;
+            referencedRelation: "envelopes";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Functions: {
       account_balances: {
@@ -863,6 +1082,7 @@ export type Database = {
       delete_envelope: { Args: { target_id: string }; Returns: undefined };
       delete_month: { Args: { target_month: string }; Returns: undefined };
       delete_operation: { Args: { op_id: string }; Returns: Json };
+      delete_service: { Args: { service_id: string }; Returns: Json };
       envelope_balances: {
         Args: { as_of?: string };
         Returns: {
@@ -892,9 +1112,21 @@ export type Database = {
         };
         Returns: string;
       };
+      pay_service: {
+        Args: {
+          op_date: string;
+          op_description: string;
+          op_entries: Json;
+          op_id: string;
+          target_month: string;
+          target_service: string;
+        };
+        Returns: string;
+      };
       reset_imported_data: { Args: { include_app_data?: boolean }; Returns: undefined };
       restore_debt: { Args: { snapshot: Json }; Returns: undefined };
       restore_operation: { Args: { snapshot: Json }; Returns: undefined };
+      restore_service: { Args: { snapshot: Json }; Returns: undefined };
       save_account: {
         Args: {
           is_archived: boolean;
@@ -934,8 +1166,41 @@ export type Database = {
         };
         Returns: string;
       };
+      save_service: {
+        Args: {
+          service_account_id?: string;
+          service_charge_day: number;
+          service_currency: string;
+          service_envelope_id?: string;
+          service_every_months: number;
+          service_first_month: string;
+          service_funded_by?: string;
+          service_id: string;
+          service_name: string;
+          service_price_cents: number;
+        };
+        Returns: string;
+      };
+      service_month: {
+        Args: { target_month: string };
+        Returns: {
+          due_on: string;
+          marked: boolean;
+          month: string;
+          operation_id: string;
+          paid_cents: number;
+          paid_currency: string;
+          paid_on: string;
+          service_id: string;
+        }[];
+      };
       set_debt_paid: {
         Args: { debt_id: string; paid: boolean; paid_day?: string };
+        Returns: undefined;
+      };
+      set_service_ended: { Args: { ended: string; service_id: string }; Returns: undefined };
+      set_service_paid: {
+        Args: { paid: boolean; paid_day?: string; target_month: string; target_service: string };
         Returns: undefined;
       };
     };

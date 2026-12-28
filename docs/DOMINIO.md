@@ -83,6 +83,12 @@ una cuota es un gasto normal (`R17`). Cada mes lleva la lista de las cuotas de e
 desde octubre de 2026, cada una con ✅ si ya se pagó o ⏳ si no, en vez de borrar las
 pagadas.
 
+**Servicio.** Lo que se cobra solo, cada mes o cada año, un día fijo: una suscripción, el
+internet, el plan del teléfono (M18). Tiene un precio en una moneda, aunque se pague en
+otra, y puede llevar quién pone el dinero si no es del hogar. No es una deuda: no se
+termina de pagar, se da de baja. Cada mes que le toca es un cobro, pagado o pendiente
+(`R23`).
+
 **Mes y arrastre.** El mes de una operación lo da su fecha. Cada celda abre el mes con
 lo que cerró el anterior, sin teclear nada (`R7`).
 
@@ -183,6 +189,13 @@ operación `envelope_transfer`: `(Banco A, Salidas, −50)` y `(Banco A, Transpo
   sobre suma lo planeado y cada ingreso, lo esperado. Si no (dos ingresos llenan los mismos
   dos sobres, o el plan no suma lo esperado), no hay parte. Al cobrar, cada sobre recibe la
   suya, sin pasar de lo que le falta; sin parte, lo que le falta (`R9`).
+- **R23 — Los servicios se pagan como las deudas, cada mes que les toca.** Un servicio
+  espera un cobro el primer mes y cada uno o cada doce después, el día del cobro (el último
+  del mes si es más corto), hasta que se da de baja. Un cobro está pagado si tiene un gasto
+  enlazado o se marcó pagado sin gasto; se calcula, no se guarda. Se paga en un solo paso,
+  el gasto y su enlace a la vez, y el gasto manda: corregirlo cambia el día del pago,
+  borrarlo deja el mes pendiente, y lo pagado es su monto, aunque sea en otra moneda que el
+  precio. Uno con pagos se da de baja, no se borra (`R20`).
 
 ---
 
