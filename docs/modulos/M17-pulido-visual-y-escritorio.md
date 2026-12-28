@@ -83,7 +83,7 @@ Solo una nueva: la 404. Cambian todas las demás.
    - El login no dice qué correos existen: un correo que no existe y una contraseña mala
      dan el mismo «Correo o contraseña incorrectos», el registro está cerrado y «recuperar»
      responde igual a los dos (probado en local; en la nube, «Allow new users to sign up»
-     debe seguir apagado en el panel).
+     está apagado en el panel, confirmado el 2026-12-27).
    - Contra los rasgos de «hecho con IA»: sin franjas de color (se quitaron en el paso 2),
      sin efecto cristal, sin numeración decorativa ni flechas de adorno (los chevrons solo
      en filas que llevan a otra pantalla), nada que parpadee sin actividad (el esqueleto
