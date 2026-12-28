@@ -2,6 +2,7 @@ import { Link, useCanGoBack, useRouter, type LinkProps } from "@tanstack/react-r
 import { ArrowLeft } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
+import { useDocumentTitle } from "@/lib/document-title";
 
 interface ScreenHeaderProps {
   title: string;
@@ -20,6 +21,8 @@ interface ScreenHeaderProps {
 // app, la flecha vuelve a ella, igual que el atrás de Android; si no, va a `back` sin
 // dejar rastro en el historial.
 export function ScreenHeader({ title, back, backLabel, action, children }: ScreenHeaderProps) {
+  // El título de la pantalla es también el de la pestaña y el de las apps recientes (M17).
+  useDocumentTitle(title);
   const router = useRouter();
   const canGoBack = useCanGoBack();
 

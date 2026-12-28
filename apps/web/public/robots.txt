@@ -1,0 +1,3 @@
+# Churupitos es la app de un hogar, con sesión: no hay nada que buscar aquí.
+User-agent: *
+Disallow: /

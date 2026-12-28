@@ -255,7 +255,7 @@ se entró directo por la dirección, va a la pantalla de arriba.
 | **DayField** | La fecha en tres botones, «Hoy · Ayer · Otro día»; «Otro día» abre el calendario del teléfono. El botón marcado sigue al día que hay, también si lo pone una captura |
 | **AmountInput** | Un monto con el símbolo de su moneda delante y el teclado numérico; se lee en céntimos con enteros |
 | **BudgetCheckList** | El cuadre del mes (`R12`): ✅ si cuadra o, en `overdrawn` con su icono, por cuánto no. Avisa; nunca impide |
-| **ScreenHeader** | Atrás, el título y el saldo de lo que se mira, y a la derecha la acción de la pantalla si la tiene («Agregar» en Deudas, en `outline`). La primera pantalla de una sección va sin flecha; Ajustes, que no tiene pestaña, la lleva |
+| **ScreenHeader** | Su título es también el de la pestaña y el de las apps recientes («Sobres · Churupitos»; sin cabecera, «Churupitos»). Atrás, el título y el saldo de lo que se mira, y a la derecha la acción de la pantalla si la tiene («Agregar» en Deudas, en `outline`). La primera pantalla de una sección va sin flecha; Ajustes, que no tiene pestaña, la lleva |
 | **TabBar** | La barra de secciones, abajo y en `surface-raised`: Inicio · Sobres · ＋ Registrar · Presupuesto · Deudas, las cinco del mismo ancho. El ＋ del centro, en un círculo `accent` con `shadow-overlay` que se hunde al tocarlo, no es una sección: abre Registrar con la cuenta o el sobre de la pantalla en la que se está. La sección activa va en `brand`, con una píldora `brand-soft` detrás del icono, como en Android; las demás, en `ink-muted`. Ajustes no tiene pestaña: se abre con el engranaje junto al saludo de Inicio. Cada pantalla deja abajo su hueco (`--tab-bar-height`). En la tablet o el PC es una barra lateral: el nombre de la app arriba, «Registrar» ancho en `accent`, las secciones en filas con la píldora en la fila entera, y Ajustes al pie (el engranaje de Inicio se esconde); en un formulario se queda |
 | **States** | Cargando, vacío, error y sin conexión (abajo) |
 
@@ -265,6 +265,9 @@ se entró directo por la dirección, va a la pantalla de arriba.
   en lugar del contenido (la única que gira es la de «Guardar»). Lo que llega en su lugar se
   aclara (`animate-reveal`); lo que ya estaba guardado aparece sin más.
 - **Vacío:** qué falta: «Sin movimientos en septiembre».
+- **No existe** (una dirección que no lleva a ninguna pantalla, M17): el sobre con
+  interrogación en un círculo `brand-soft`, «Error 404», «Esta pantalla no existe» con su
+  porqué en una frase, «Ir al inicio» y, si hay de dónde venir, «Volver atrás». Sin barra.
 - **Error:** qué pasó y qué hacer: «No se pudieron cargar los saldos.» y «Reintentar».
 - **Sin conexión:** lo último guardado, con el aviso «Sin conexión · datos de las 8:15»
   (si no es de hoy, con el día). Al volver la red se recarga sola, y también al estirar

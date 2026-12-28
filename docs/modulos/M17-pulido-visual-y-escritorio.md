@@ -73,7 +73,25 @@ Solo una nueva: la 404. Cambian todas las demás.
    arriba y Ajustes al pie, la columna más ancha (y un formulario, menos), las monedas de
    Inicio lado a lado, Presupuesto en dos columnas desde 1024 px y las hojas como panel a la
    derecha. Con ratón, la mano en lo que se pulsa.
-7. [ ] **Detalles:** 404, títulos, sin indexar, contraste y revisión.
+7. [x] **Detalles** (2026-12-27):
+   - Una 404 propia, y cada pantalla con su título en la pestaña y en las apps recientes.
+   - Fuera de los buscadores: robots.txt, la meta `robots` y la cabecera `X-Robots-Tag`.
+     Con ella, en `_headers`: sin incrustarse (`X-Frame-Options`), `nosniff`, sin referer
+     y HSTS. Una CSP queda fuera: la lectura de capturas y el script del tema la harían
+     delicada, y probarla pide el despliegue real.
+   - El contraste lo mide una prueba (paso 3).
+   - El login no dice qué correos existen: un correo que no existe y una contraseña mala
+     dan el mismo «Correo o contraseña incorrectos», el registro está cerrado y «recuperar»
+     responde igual a los dos (probado en local; en la nube, «Allow new users to sign up»
+     debe seguir apagado en el panel).
+   - Contra los rasgos de «hecho con IA»: sin franjas de color (se quitaron en el paso 2),
+     sin efecto cristal, sin numeración decorativa ni flechas de adorno (los chevrons solo
+     en filas que llevan a otra pantalla), nada que parpadee sin actividad (el esqueleto
+     solo mientras carga) y sin fundidos repetidos (solo al llegar en lugar de un esqueleto
+     o al abrir la app). Privacidad, términos y cookies no aplican: es de dos personas, sin
+     cookies propias ni analítica.
+   - De paso: la barra de abajo volvió a ocupar todo el ancho (se había encogido en el
+     paso 6).
 8. [ ] **En los teléfonos y en el PC.**
 
 Cada paso termina con su commit y con un push, para probarlo en el teléfono.

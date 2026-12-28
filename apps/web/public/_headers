@@ -4,6 +4,16 @@
 # siempre: de ellos depende que el teléfono se entere de que hay versión nueva. Los
 # archivos de assets/ llevan su huella en el nombre, así que pueden quedarse en caché
 # todo lo que quieran.
+#
+# A todo (M17): fuera de los buscadores, sin poder incrustarse en otra página, sin que el
+# navegador adivine el tipo de un archivo, sin mandar la dirección de la app a terceros y
+# siempre por HTTPS.
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Strict-Transport-Security: max-age=31536000
 /sw.js
   Cache-Control: no-cache
 /share-target.js

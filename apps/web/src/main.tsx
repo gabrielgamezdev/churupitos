@@ -3,6 +3,7 @@ import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
+import { NotFound } from "./components/not-found";
 import { CACHE_MAX_AGE_MS, queryClient, queryPersister } from "./lib/query-client";
 import { screenTransition } from "./lib/screen-transition";
 import { supabase } from "./lib/supabase";
@@ -14,6 +15,8 @@ import "./styles.css";
 const router = createRouter({
   routeTree,
   context: { queryClient },
+  // Una dirección que no lleva a ninguna pantalla (M17).
+  defaultNotFoundComponent: NotFound,
   defaultViewTransition: {
     types: ({ fromLocation, toLocation }) => {
       const type = screenTransition(
