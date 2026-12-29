@@ -18,6 +18,9 @@ interface CurrencyCardProps {
   accountCount: number;
   // Si lleva a otra pantalla: la flecha lo dice.
   tappable?: boolean;
+  // Lo que ya tiene destino este mes en esta moneda (M20): servicios y cuotas por pagar. Se
+  // dice debajo, sin restarlo del total.
+  committedCents?: number;
   className?: string;
 }
 
@@ -30,6 +33,7 @@ export function CurrencyCard({
   thirdPartyCents,
   accountCount,
   tappable = false,
+  committedCents,
   className,
 }: CurrencyCardProps) {
   // Si llega en lugar de su esqueleto, se aclara (M17).
@@ -73,6 +77,11 @@ export function CurrencyCard({
         <p className="text-caption text-ink-muted">
           {currencyDetails(currency, totalCents, thirdPartyCents, accountCount)}
         </p>
+        {committedCents !== undefined && committedCents > 0 && (
+          <p className="text-caption text-ink-muted">
+            Por pagar este mes: <Money cents={committedCents} currency={currency} />
+          </p>
+        )}
       </div>
     </article>
   );

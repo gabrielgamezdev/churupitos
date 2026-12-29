@@ -39,7 +39,8 @@
 2. [x] **La pantalla** con las preguntas del mes (2026-12-29). «Otro» no cuenta como gasto del
    hogar: se dice aparte.
 3. [x] **Cómo va cada sobre en el año** (2026-12-29).
-4. [ ] **Lo que ya tiene destino este mes**, en Inicio.
+4. [x] **Lo que ya tiene destino este mes**, en Inicio (2026-12-29): «Por pagar este mes»
+   debajo del total, sin restarlo.
 5. [ ] **Las metas de ahorro.**
 6. [ ] **En los teléfonos.**
 

@@ -217,7 +217,7 @@ se entró directo por la dirección, va a la pantalla de arriba.
 |---|---|
 | **Money** | Pinta un importe: movimiento con signo (lo que entra, en `money-in`), saldo o descubierto |
 | **StatusBadge** | Los ✅ y ⏳ del Excel en una pastilla que además lo dice con palabras: «✅ Cobrado», «⏳ Pendiente». Lo hecho, en `brand` sobre `brand-soft`; lo pendiente, en `ink-muted` sobre `surface-sunken` |
-| **CurrencyCard** | Una moneda en el inicio: su marca redonda con el símbolo en su color (`ves` o `usd`) y su nombre; lo del hogar (sin «Otro») en grande; debajo, el total con «Otro» si lo hay y cuántas cuentas. Toda la tarjeta se pulsa y se hunde un poco |
+| **CurrencyCard** | Una moneda en el inicio: su marca redonda con el símbolo en su color (`ves` o `usd`) y su nombre; lo del hogar (sin «Otro») en grande; debajo, el total con «Otro» si lo hay y cuántas cuentas. Toda la tarjeta se pulsa y se hunde un poco. En Inicio, si este mes quedan servicios o cuotas por pagar en esa moneda, una línea más en `caption`: «Por pagar este mes: $X» (M20). Se dice aparte y no se resta: el total sigue siendo lo que hay |
 | **AccountRow** | Una cuenta en la lista de su moneda, con su parte de «Otro» si la tiene. Las cuentas en cero siguen, en `ink-muted`. Puede llevar una acción a su derecha, fuera del enlace, como «Cubrir» |
 | **EnvelopeChip** | El sobre de un movimiento: su emoji y su nombre. «Otro», sin emoji, en `third-party` y dentro de un borde punteado |
 | **EnvelopeSplit** | Los sobres de una cuenta, con los descubiertos marcados; suman el saldo de la cuenta |

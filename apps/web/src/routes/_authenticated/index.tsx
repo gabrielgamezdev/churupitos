@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChartColumn, ChevronRight, Settings } from "lucide-react";
 
@@ -10,6 +11,9 @@ import { CurrencyCard, CurrencyCardSkeleton } from "@/features/balances/currency
 import { useAccountBalances } from "@/features/balances/use-account-balances";
 import { useCurrencyTotals } from "@/features/balances/use-currency-totals";
 import { RecentOperations } from "@/features/ledger/recent-operations";
+import { debtsQuery } from "@/features/debts/queries";
+import { committedThisMonth } from "@/features/home/committed";
+import { serviceMonthQuery, servicesQuery } from "@/features/services/queries";
 import { AttentionBlock } from "@/features/home/attention-block";
 import { useCurrentMember } from "@/features/household/use-current-member";
 import { useFirstVisit } from "@/lib/first-visit";
@@ -94,6 +98,14 @@ function Greeting() {
 function TodayByCurrency() {
   const totals = useCurrencyTotals();
   const accounts = useAccountBalances();
+  // Lo que ya tiene destino este mes (M20); si tarda, las tarjetas salen sin ello.
+  const debts = useQuery(debtsQuery);
+  const services = useQuery(servicesQuery);
+  const charges = useQuery(serviceMonthQuery(monthOf(today())));
+  const committed =
+    debts.data && services.data && charges.data
+      ? committedThisMonth(debts.data, services.data, charges.data, today())
+      : {};
   const queries = [totals, accounts];
 
   if (!totals.data || !accounts.data) {
@@ -137,6 +149,7 @@ function TodayByCurrency() {
                 accounts.data.filter((a) => a.currency === total.currency && !a.archived).length
               }
               tappable
+              committedCents={committed[total.currency]}
             />
           </Link>
         ))}
