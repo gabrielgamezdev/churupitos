@@ -49,7 +49,7 @@
    se reconocen por concepto, monto y moneda creados en el mismo instante.
 5. [x] **Pagar una cuota en partes** (2026-12-28), en su moneda o en otra, con lo que cubre
    cada parte.
-6. [ ] **Exportar a CSV.**
+6. [x] **Exportar a CSV** (2026-12-28): un mes, desde Ajustes.
 7. [ ] **En los teléfonos.**
 
 Cada paso termina con su commit y con un push, para probarlo en el teléfono.
