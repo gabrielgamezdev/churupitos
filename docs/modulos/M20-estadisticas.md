@@ -34,7 +34,7 @@
 
 ## Pasos
 
-1. [ ] **La base:** las sumas por mes y sobre (gasto y comisiones), los préstamos entre
+1. [x] **La base** (2026-12-29): las sumas por mes y sobre (gasto y comisiones), los préstamos entre
    sobres, las tasas de cobros y de cambios, y las metas; con permisos y pruebas.
 2. [ ] **La pantalla** con las preguntas del mes.
 3. [ ] **Cómo va cada sobre en el año.**

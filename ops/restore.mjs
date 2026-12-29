@@ -64,6 +64,8 @@ if (cloud) {
 const ORDER = [
   "accounts",
   "envelopes",
+  // Después de los sobres: la meta de ahorro es de uno (M20).
+  "envelope_goals",
   "expected_incomes",
   "budget_lines",
   // Antes de los movimientos: el gasto que paga un mes de un servicio apunta a él (M18).

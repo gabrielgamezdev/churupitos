@@ -399,6 +399,49 @@ export type Database = {
           },
         ];
       };
+      envelope_goals: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          currency: string;
+          envelope_id: string;
+          target_cents: number;
+          target_month: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          currency: string;
+          envelope_id: string;
+          target_cents: number;
+          target_month?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          currency?: string;
+          envelope_id?: string;
+          target_cents?: number;
+          target_month?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "envelope_goals_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "household_members";
+            referencedColumns: ["user_id"];
+          },
+          {
+            foreignKeyName: "envelope_goals_envelope_id_fkey";
+            columns: ["envelope_id"];
+            isOneToOne: true;
+            referencedRelation: "envelopes";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       envelopes: {
         Row: {
           archived_at: string | null;
@@ -1149,6 +1192,7 @@ export type Database = {
       delete_account: { Args: { target_id: string }; Returns: undefined };
       delete_debt: { Args: { debt_id: string }; Returns: Json };
       delete_envelope: { Args: { target_id: string }; Returns: undefined };
+      delete_envelope_goal: { Args: { goal_envelope: string }; Returns: Json };
       delete_month: { Args: { target_month: string }; Returns: undefined };
       delete_operation: { Args: { op_id: string }; Returns: Json };
       delete_service: { Args: { service_id: string }; Returns: Json };
@@ -1170,6 +1214,44 @@ export type Database = {
       };
       is_household_member: { Args: Record<PropertyKey, never>; Returns: boolean };
       month_is_closed: { Args: { target_day: string }; Returns: boolean };
+      monthly_envelope_moves: {
+        Args: { since: string };
+        Returns: {
+          currency: string;
+          envelope_id: string;
+          given_cents: number;
+          month: string;
+          received_cents: number;
+        }[];
+      };
+      monthly_fees: {
+        Args: { since: string };
+        Returns: {
+          account_id: string;
+          currency: string;
+          fee_cents: number;
+          month: string;
+        }[];
+      };
+      monthly_rates: {
+        Args: { since: string };
+        Returns: {
+          bought_usd_cents: number;
+          month: string;
+          received_usd_cents: number;
+          received_ves_cents: number;
+          sold_ves_cents: number;
+        }[];
+      };
+      monthly_spending: {
+        Args: { since: string };
+        Returns: {
+          currency: string;
+          envelope_id: string;
+          month: string;
+          spent_cents: number;
+        }[];
+      };
       open_month: { Args: { target_month: string }; Returns: string };
       pay_debt: {
         Args: {
@@ -1210,6 +1292,15 @@ export type Database = {
       save_debts: { Args: { debt_rows: Json }; Returns: undefined };
       save_envelope: {
         Args: { is_archived: boolean; new_emoji: string; new_name: string; target_id: string };
+        Returns: undefined;
+      };
+      save_envelope_goal: {
+        Args: {
+          goal_cents: number;
+          goal_currency: string;
+          goal_envelope: string;
+          goal_month?: string;
+        };
         Returns: undefined;
       };
       save_month: {
