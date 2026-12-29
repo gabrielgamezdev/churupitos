@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
+import { Money } from "@/components/money";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { undoDeletedOperation, useDeleteOperation } from "@/features/operations/save";
 import { showToast } from "@/lib/toast";
@@ -7,6 +8,7 @@ import { useOnline } from "@/lib/use-online";
 import { cn } from "@/lib/utils";
 import { writeErrorMessage } from "@/lib/write-error";
 
+import type { Installment } from "./debt-view";
 import type { Debt } from "./queries";
 import { undoDebtPaid, undoDeletedDebt, useDeleteDebt, useSetDebtPaid } from "./write";
 
@@ -14,7 +16,7 @@ import { undoDebtPaid, undoDeletedDebt, useDeleteDebt, useSetDebtPaid } from "./
 // paso (M13, R17); marcarla pagada sin gasto, si se pagó por otro medio; corregirla y
 // borrarla, que no pregunta: el aviso de abajo lo deshace (M7). Una pagada con un gasto se
 // deshace borrándolo, o se corrige el gasto: la deuda lo sigue. Sin red, todo se apaga.
-export function DebtActions({ debt }: { debt: Debt }) {
+export function DebtActions({ debt, installment }: { debt: Debt; installment?: Installment }) {
   const online = useOnline();
   const setPaid = useSetDebtPaid();
   const remove = useDeleteDebt();
@@ -55,6 +57,14 @@ export function DebtActions({ debt }: { debt: Debt }) {
 
   return (
     <div className="flex flex-col gap-2 rounded-md bg-surface-sunken p-3">
+      {installment && installment.left > 0 && (
+        // De la compra entera, no solo de esta cuota (M19).
+        <p className="text-caption text-ink-muted">
+          De esta compra{" "}
+          {installment.left === 1 ? "queda 1 cuota" : `quedan ${installment.left} cuotas`}:{" "}
+          <Money cents={installment.leftCents} currency={debt.currency} />
+        </p>
+      )}
       {error && (
         <p role="alert" className="text-body text-destructive">
           {remove.error ? "No se borró." : removePayment.error ? "No se deshizo." : "No se guardó."}{" "}

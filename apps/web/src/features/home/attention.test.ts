@@ -9,6 +9,7 @@ const TODAY = "2026-10-20";
 const debt = (id: string, dueOn: string | null, extra: Partial<Debt> = {}): Debt => ({
   id,
   direction: "payable",
+  groupId: null,
   description: id,
   amountCents: 1000,
   currency: "USD",

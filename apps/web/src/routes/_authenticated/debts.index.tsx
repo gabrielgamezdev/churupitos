@@ -12,7 +12,7 @@ import { Segmented } from "@/components/ui/segmented";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DebtActions } from "@/features/debts/debt-actions";
 import { DebtGroupList, DebtRow, DebtTotals } from "@/features/debts/debt-row";
-import { summarizeDebts } from "@/features/debts/debt-view";
+import { installmentsOf, summarizeDebts } from "@/features/debts/debt-view";
 import { debtsQuery, debtTotalsQuery, type Debt } from "@/features/debts/queries";
 import { ServicesView } from "@/features/services/services-view";
 import { monthOf, today } from "@/lib/months";
@@ -96,6 +96,8 @@ function DebtsPage({ header }: { header: React.ReactNode }) {
 
   const currentMonth = monthOf(todayDay);
   const { groups, paid } = summarizeDebts(debts.data, "payable", currentMonth);
+  // «3 de 6» y lo que queda de cada compra (M19).
+  const installments = installmentsOf(debts.data);
   const receivable = summarizeDebts(debts.data, "receivable", currentMonth);
   return (
     <Screen>
@@ -124,7 +126,10 @@ function DebtsPage({ header }: { header: React.ReactNode }) {
               key={group.month ?? "sin-fecha"}
               group={group}
               today={todayDay}
-              renderActions={(debt) => <DebtActions debt={debt} />}
+              installments={installments}
+              renderActions={(debt) => (
+                <DebtActions debt={debt} installment={installments[debt.id]} />
+              )}
             />
           ))
         )}

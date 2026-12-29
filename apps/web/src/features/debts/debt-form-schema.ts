@@ -91,6 +91,9 @@ export type DebtInput = {
   amount_cents: number;
   currency: Currency;
   due_on: string | null;
+  // Las cuotas de una compra, agregadas juntas (M19). Al corregir una, no va: la base
+  // conserva el que tenía.
+  group_id?: string;
 };
 
 // Lo que se guarda: una deuda, o una por cuota con su fecha. `ids` son los que se
@@ -108,5 +111,7 @@ export function debtRows(values: DebtFormValues, ids: string[]): DebtInput[] {
     amount_cents: amountCents,
     currency: values.currency,
     due_on: dueOn,
+    // El grupo es el id de la primera cuota: único, y no hace falta otro.
+    ...(dates.length > 1 ? { group_id: ids[0]! } : {}),
   }));
 }

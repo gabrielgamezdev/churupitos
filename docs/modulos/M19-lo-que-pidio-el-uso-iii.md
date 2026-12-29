@@ -45,7 +45,8 @@
 2. [x] **El selector de cuenta**, en Registrar, al pagar, en Mover y en Cobrar (2026-12-28).
 3. [x] **Enlazar un gasto con su servicio** al registrar (2026-12-28): por el concepto de su
    último pago o por las palabras de su nombre.
-4. [ ] **Las cuotas de una compra juntas**, y agrupar las de antes.
+4. [x] **Las cuotas de una compra juntas**, y agrupar las de antes (2026-12-28): las de antes
+   se reconocen por concepto, monto y moneda creados en el mismo instante.
 5. [ ] **Pagar una cuota en partes.**
 6. [ ] **Exportar a CSV.**
 7. [ ] **En los teléfonos.**

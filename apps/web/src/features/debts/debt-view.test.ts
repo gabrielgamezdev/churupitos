@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { daysBetween, dueLabel, paymentLabel, summarizeDebts } from "./debt-view";
+import { daysBetween, dueLabel, paymentLabel, summarizeDebts, installmentsOf } from "./debt-view";
 import type { Debt } from "./queries";
 
 let position = 0;
@@ -19,6 +19,7 @@ const debt = (
   paidOn: null,
   payment: null,
   position: ++position,
+  groupId: null,
   ...extra,
 });
 
@@ -112,5 +113,42 @@ describe("lo que se pagó de una deuda (M13)", () => {
 
   it("en la misma moneda pero por otro monto, dice cuánto", () => {
     expect(paymentLabel({ ...usd, payment: { currency: "USD", cents: 4500 } })).toBe("$ 45,00");
+  });
+});
+
+describe("el lugar de una cuota en su compra", () => {
+  const cuota = (
+    id: string,
+    dueOn: string | null,
+    paidOn: string | null = null,
+    groupId: string | null = "g",
+  ) =>
+    ({
+      id,
+      direction: "payable",
+      description: "Compra",
+      amountCents: 1000,
+      currency: "USD",
+      dueOn,
+      paidOn,
+      payment: null,
+      position: 0,
+      groupId,
+    }) satisfies Debt;
+
+  it("su número por fecha dentro del grupo, y cuántas quedan sin pagar y cuánto suman", () => {
+    const result = installmentsOf([
+      cuota("c3", "2027-02-07"),
+      cuota("c1", "2027-01-10", "2027-01-10"),
+      cuota("c2", "2027-01-24"),
+      cuota("suelta", "2027-01-15", null, null),
+    ]);
+    expect(result.c1).toEqual({ number: 1, count: 3, left: 2, leftCents: 2000 });
+    expect(result.c3).toEqual({ number: 3, count: 3, left: 2, leftCents: 2000 });
+    expect(result.suelta).toBeUndefined();
+  });
+
+  it("un grupo de una sola cuota no dice «1 de 1»", () => {
+    expect(installmentsOf([cuota("sola", "2027-01-10")])).toEqual({});
   });
 });

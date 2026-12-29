@@ -81,7 +81,8 @@ mantener en bolívares…) y si ya se entregó (✅/⏳).
 fecha límite opcional, concepto, monto y moneda. Es una lista aparte del libro: pagar
 una cuota es un gasto normal (`R17`). Cada mes lleva la lista de las cuotas de ese mes;
 desde octubre de 2026, cada una con ✅ si ya se pagó o ⏳ si no, en vez de borrar las
-pagadas.
+pagadas. Las cuotas de una compra van juntas en un grupo (M19), y de él sale
+«3 de 6» y lo que queda de la compra; el número es su orden por fecha, no se guarda.
 
 **Servicio.** Lo que se cobra solo, cada mes o cada año, un día fijo: una suscripción, el
 internet, el plan del teléfono (M18). Tiene un precio en una moneda, aunque se pague en

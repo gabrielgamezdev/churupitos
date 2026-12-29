@@ -83,6 +83,7 @@ describe("el formulario de una deuda", () => {
     expect(
       debtFormValues({
         id: "a",
+        groupId: null,
         direction: "payable",
         description: "Tarjeta",
         amountCents: 3005,

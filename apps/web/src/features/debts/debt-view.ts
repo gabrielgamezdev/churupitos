@@ -82,3 +82,33 @@ export function paymentLabel(
       : formatRate(debt.amountCents, payment.cents);
   return `${paid} · tasa ${rate}`;
 }
+
+// El lugar de una cuota en su compra (M19): «3 de 6», y cuántas quedan sin pagar y cuánto
+// suman. El número es su orden por fecha dentro del grupo (las sin fecha, al final).
+export type Installment = { number: number; count: number; left: number; leftCents: number };
+
+export function installmentsOf(debts: Debt[]): Record<string, Installment> {
+  const groups = new Map<string, Debt[]>();
+  for (const debt of debts) {
+    if (!debt.groupId) continue;
+    groups.set(debt.groupId, [...(groups.get(debt.groupId) ?? []), debt]);
+  }
+  const result: Record<string, Installment> = {};
+  for (const members of groups.values()) {
+    if (members.length < 2) continue;
+    const ordered = [...members].sort(
+      (a, b) => (a.dueOn ?? "9999").localeCompare(b.dueOn ?? "9999") || a.position - b.position,
+    );
+    const unpaid = ordered.filter((debt) => debt.paidOn === null);
+    const leftCents = unpaid.reduce((sum, debt) => sum + debt.amountCents, 0);
+    ordered.forEach((debt, index) => {
+      result[debt.id] = {
+        number: index + 1,
+        count: ordered.length,
+        left: unpaid.length,
+        leftCents,
+      };
+    });
+  }
+  return result;
+}

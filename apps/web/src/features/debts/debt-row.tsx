@@ -9,7 +9,7 @@ import type { Currency } from "@/lib/money";
 import { dayMonthLabel } from "@/lib/months";
 import { cn } from "@/lib/utils";
 
-import { dueLabel, paymentLabel, type DebtGroup } from "./debt-view";
+import { dueLabel, paymentLabel, type DebtGroup, type Installment } from "./debt-view";
 import type { Debt, DebtDirection, DebtTotal } from "./queries";
 
 const CURRENCIES: Currency[] = ["VES", "USD"];
@@ -20,12 +20,14 @@ interface DebtRowProps {
   // Lo que se despliega al tocarla: marcarla pagada, corregirla, borrarla. Sin ello, la
   // fila solo se lee (la galería).
   actions?: React.ReactNode;
+  // Su lugar en la compra, si es una cuota (M19): «3 de 6».
+  installment?: Installment;
 }
 
 // Una deuda: su concepto, cuándo vence y cuánto es, en su moneda. Una pagada lleva su
 // pastilla «Pagada» y va en `ink-muted`; una vencida sin pagar dice desde cuándo, en
 // `danger` (M7).
-export function DebtRow({ debt, today, actions }: DebtRowProps) {
+export function DebtRow({ debt, today, actions, installment }: DebtRowProps) {
   const paid = debt.paidOn !== null;
   const due = debt.dueOn && !paid ? dueLabel(debt.dueOn, today) : null;
   const paidWith = paymentLabel(debt);
@@ -35,10 +37,16 @@ export function DebtRow({ debt, today, actions }: DebtRowProps) {
         <span className="text-body">{debt.description}</span>
         {paid && <StatusBadge done>Pagada</StatusBadge>}
         {paidWith && <span className="text-caption text-ink-muted">{paidWith}</span>}
+        {installment && !debt.dueOn && (
+          <span className="text-caption text-ink-muted">
+            Cuota {installment.number} de {installment.count}
+          </span>
+        )}
         {debt.dueOn && (
           <span className={cn("text-caption", due?.overdue ? "text-danger" : "text-ink-muted")}>
             {dayMonthLabel(debt.dueOn)}
             {due && ` · ${due.text}`}
+            {installment && ` · ${installment.number} de ${installment.count}`}
           </span>
         )}
       </span>
@@ -77,10 +85,12 @@ export function DebtGroupList({
   group,
   today,
   renderActions,
+  installments = {},
 }: {
   group: DebtGroup;
   today: string;
   renderActions?: (debt: Debt) => React.ReactNode;
+  installments?: Record<string, Installment>;
 }) {
   return (
     <section aria-label={group.label} className="flex flex-col gap-1">
@@ -90,7 +100,13 @@ export function DebtGroupList({
       </h3>
       <List>
         {group.debts.map((debt) => (
-          <DebtRow key={debt.id} debt={debt} today={today} actions={renderActions?.(debt)} />
+          <DebtRow
+            key={debt.id}
+            debt={debt}
+            today={today}
+            actions={renderActions?.(debt)}
+            installment={installments[debt.id]}
+          />
         ))}
       </List>
     </section>

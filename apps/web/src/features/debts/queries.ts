@@ -25,6 +25,8 @@ export type Debt = {
   // Pagada sin gasto, o pendiente, `null`.
   payment: DebtPayment | null;
   position: number;
+  // Las cuotas de una compra comparten grupo (M19); una deuda suelta, `null`.
+  groupId: string | null;
 };
 
 // Todas, por fecha límite y las que no tienen al final, como se miran.
@@ -35,7 +37,7 @@ export const debtsQuery = queryOptions({
       supabase
         .from("debts")
         .select(
-          "id, direction, description, amount_cents, currency, due_on, paid_on, paid_operation_id, position",
+          "id, direction, description, amount_cents, currency, due_on, paid_on, paid_operation_id, position, group_id",
         )
         .order("due_on", { nullsFirst: false })
         .order("position"),
@@ -63,6 +65,7 @@ export const debtsQuery = queryOptions({
               }
             : null,
         position: row.position,
+        groupId: row.group_id,
       };
     });
   },

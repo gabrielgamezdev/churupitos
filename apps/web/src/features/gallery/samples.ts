@@ -315,6 +315,7 @@ const sampleDebt = (
 ): Debt => ({
   id,
   direction: "payable",
+  groupId: null,
   description,
   amountCents,
   currency: "USD",

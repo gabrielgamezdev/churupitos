@@ -178,6 +178,7 @@ export type Database = {
           description: string;
           direction: string;
           due_on: string | null;
+          group_id: string | null;
           id: string;
           is_paid: boolean | null;
           paid_on: string | null;
@@ -193,6 +194,7 @@ export type Database = {
           description: string;
           direction: string;
           due_on?: string | null;
+          group_id?: string | null;
           id?: string;
           is_paid?: never;
           paid_on?: string | null;
@@ -207,6 +209,7 @@ export type Database = {
           description?: string;
           direction?: string;
           due_on?: string | null;
+          group_id?: string | null;
           id?: string;
           is_paid?: never;
           paid_on?: string | null;
