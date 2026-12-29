@@ -54,9 +54,9 @@ Por qué este stack: [ADR 0001](docs/adr/0001-stack.md) y
 apps/web/      la PWA
 supabase/      migraciones, pruebas de la base y datos inventados para desarrollar
 tools/importer el importador: de los Excels a la base, sin un solo dato dentro
-ops/           barrido de privacidad, guardia de costos, copias de la base y su restauración
+ops/           barrido de privacidad, guardia de costos, copias de la base, su restauración y la demo
 .githooks/     hooks de git: barrido y Conventional Commits
-.github/       CI: el check en cada push y las pruebas de la base cuando cambia
+.github/       CI: el check en cada push, las pruebas de la base cuando cambia y la demo cada noche
 .claude/       las guías de movimiento y diseño que siguen los asistentes (M17)
 docs/          estado, módulos, trampas y decisiones de arquitectura
 ```
@@ -160,6 +160,22 @@ npm run import:load:cloud      # lo mismo, y se quedaba escrito solo si todo coi
 En la base de la nube, la *Site URL* de Supabase Auth es la URL de la app (ADR 0005).
 Ningún secreto va en Cloudflare ni en el repositorio: la clave secreta de Supabase y
 la contraseña de la base no las usa la app.
+
+**La demo** (ADR 0011) es otra instalación, gratis y sin tarjeta, que se monta una vez:
+
+1. **Supabase:** un proyecto nuevo. En *Authentication*, apagar los registros, crear un
+   usuario con *Auto Confirm* (su correo y su contraseña serán los públicos de la demo) y
+   poner la URL de la demo como *Site URL*.
+2. **GitHub** (*Settings → Secrets and variables → Actions*): el secreto
+   `DEMO_DATABASE_URL`, con la cadena del *Session pooler* de la demo (Supabase →
+   *Connect*), y la variable `DEMO_PASSWORD`. *Actions → Demo → Run workflow* la llena, y
+   cada noche se rehace sola. A mano: `npm run demo:load -- --demo`, con
+   `DEMO_DATABASE_URL` en `privado/.env`.
+3. **Cloudflare:** otro Worker desde el mismo repositorio, como el de la tabla, pero con
+   deploy `npx wrangler deploy --config wrangler.demo.jsonc`, `wrangler.demo.jsonc` entre
+   las rutas, y las variables de Supabase de la demo, `VITE_DEMO_MODE=true`,
+   `VITE_DEMO_EMAIL`, `VITE_DEMO_PASSWORD` y `NODE_VERSION=24`.
+4. Para enlazarla desde el login de verdad, `VITE_DEMO_URL` en el Worker de verdad.
 
 ## Licencia
 

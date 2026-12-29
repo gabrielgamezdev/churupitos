@@ -162,7 +162,7 @@ firman con la identidad pública del autor, configurada en el repositorio
 apps/web/            la PWA: React + Vite + Tailwind + shadcn/ui        (M0)
 supabase/            migraciones, vistas de saldos, funciones, RLS      (M0–M1)
 tools/importer/      Excels → base de datos, sin datos dentro           (M1)
-ops/                 barrido, guardia de costos, copias de la base y pruebas en la nube
+ops/                 barrido, guardia de costos, copias, pruebas en la nube y la demo
 .githooks/           pre-commit y commit-msg
 docs/                estado, módulos, trampas, ADR
 privado/             FUERA DE GIT: todo lo real

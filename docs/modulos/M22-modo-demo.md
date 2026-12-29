@@ -38,7 +38,9 @@
 3. [x] **El recorrido guiado** (2026-12-29): seis pasos sobre Inicio; `npm run demo:load` llena
    la base local con la demo.
 4. [ ] **Publicarla**: el proyecto y la publicación nuevos (los crea el autor, con la guía
-   del README), el reinicio de cada noche y su ADR.
+   del README), el reinicio de cada noche y su ADR. Lo del repositorio está (2026-12-29):
+   `wrangler.demo.jsonc`, `.github/workflows/demo.yml`, `npm run demo:load -- --demo` y el
+   ADR 0011. Falta montarla.
 5. [ ] **Enseñársela a alguien.**
 
 Cada paso termina con su commit y con un push.
