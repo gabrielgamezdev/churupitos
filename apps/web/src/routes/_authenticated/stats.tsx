@@ -13,6 +13,7 @@ import { envelopesQuery, type Envelope } from "@/features/envelopes/queries";
 import { MonthPicker } from "@/features/ledger/month-picker";
 import { serviceMonthQuery, servicesQuery } from "@/features/services/queries";
 import { BarList } from "@/features/stats/bar-list";
+import { YearTrend } from "@/features/stats/year-trend";
 import { monthlyStatsQuery, type MonthlyStats } from "@/features/stats/queries";
 import {
   cobroRate,
@@ -94,6 +95,7 @@ function StatsPage() {
       <Fees stats={stats.data} month={month} />
       <Services month={month} />
       <Rates stats={stats.data} month={month} />
+      <YearTrend stats={stats.data} month={month} envelopes={envelopes.data} />
     </Screen>
   );
 }

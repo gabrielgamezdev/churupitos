@@ -1,4 +1,5 @@
 import type { Currency } from "@/lib/money";
+import { addMonths } from "@/lib/months";
 
 import type { FeeRow, MoveRow, RateRow, SpendingRow } from "./queries";
 
@@ -110,4 +111,31 @@ export function exchangeGap(rates: RateRow[], month: string) {
     compra: { vesCents: row.soldVesCents, usdCents: row.boughtUsdCents },
     costUsdCents: atCobroRate - row.boughtUsdCents,
   };
+}
+
+export type TrendPoint = { month: string; usdCents: number; amounts: Amounts };
+
+// Lo que se fue en un sobre cada mes, los `months` que acaban en `endMonth`, del más viejo al
+// más nuevo; cada mes comparado en dólares con su propia tasa. Un mes sin gasto, en cero.
+export function envelopeTrend(
+  rows: SpendingRow[],
+  rates: RateRow[],
+  envelopeId: string,
+  endMonth: string,
+  months = 12,
+): TrendPoint[] {
+  const points: TrendPoint[] = [];
+  for (let back = months - 1; back >= 0; back -= 1) {
+    const month = addMonths(endMonth, -back);
+    const rate = cobroRate(rates, month);
+    const amounts: Amounts = {};
+    let usdCents = 0;
+    for (const row of rows) {
+      if (row.month !== month || row.envelopeId !== envelopeId || row.cents <= 0) continue;
+      amounts[row.currency] = (amounts[row.currency] ?? 0) + row.cents;
+      usdCents += toUsd(row.cents, row.currency, rate) ?? 0;
+    }
+    points.push({ month, usdCents, amounts });
+  }
+  return points;
 }

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { MoveRow, RateRow, SpendingRow } from "./queries";
 import {
   cobroRate,
+  envelopeTrend,
   exchangeGap,
   feesByAccount,
   lendingByEnvelope,
@@ -112,5 +113,21 @@ describe("la tasa de los cobros y la de compra de dólares", () => {
   it("sin cobros o sin compras ese mes, no hay comparación", () => {
     expect(exchangeGap([rate("2026-12", 10_000_000, 10_000)], "2026-12")).toBeNull();
     expect(exchangeGap([], "2026-12")).toBeNull();
+  });
+});
+
+describe("cómo va un sobre en el año", () => {
+  it("un punto por mes, del más viejo al más nuevo, cada mes con su tasa, y en cero si no hubo gasto", () => {
+    const rows: SpendingRow[] = [
+      { month: "2026-11", envelopeId: "comida", currency: "VES", cents: 900_000 },
+      { month: "2026-12", envelopeId: "comida", currency: "USD", cents: 2_000 },
+      { month: "2026-12", envelopeId: "ocio", currency: "USD", cents: 9_999 },
+    ];
+    const rates = [rate("2026-11", 9_000_000, 10_000), rate("2026-12", 10_000_000, 10_000)];
+    expect(envelopeTrend(rows, rates, "comida", "2026-12", 3)).toEqual([
+      { month: "2026-10", usdCents: 0, amounts: {} },
+      { month: "2026-11", usdCents: 1_000, amounts: { VES: 900_000 } },
+      { month: "2026-12", usdCents: 2_000, amounts: { USD: 2_000 } },
+    ]);
   });
 });
