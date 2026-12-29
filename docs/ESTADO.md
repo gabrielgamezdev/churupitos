@@ -1,6 +1,6 @@
 # Estado
 
-## Ahora: M20 · Estadísticas (y M19, por probar)
+## Ahora: M22 · Modo demo (y M19 y M20, por probar)
 
 El **2026-11-01 fue el corte**: octubre se terminó en el Excel, la base se recargó una
 última vez (todo hasta octubre, y el presupuesto y las deudas de noviembre), con los 468
@@ -11,9 +11,9 @@ ya estaba en el Excel; su copia está en `privado/respaldos/`.
 El autor revisó lo pendiente el 2026-12-28: lo que vale la pena va en cuatro módulos
 seguidos, M19 a M22, y lo que falta evaluar, en «Ideas por evaluar». Van uno detrás de otro
 sin esperar a probar cada uno en los teléfonos, y se cierran al probarlos (decisión del
-autor; M21 queda para después). M19, hecho y por probar:
-`docs/modulos/M19-lo-que-pidio-el-uso-iii.md`. M20, las estadísticas:
-`docs/modulos/M20-estadisticas.md`.
+autor; M21 queda para después). M19 y M20, hechos y por probar:
+`docs/modulos/M19-lo-que-pidio-el-uso-iii.md` y `M20-estadisticas.md`. M22, la demo:
+`docs/modulos/M22-modo-demo.md`.
 
 Desde el corte, la marca está puesta (la recarga se niega), lo importado se corrige como
 lo demás, los meses se cierran solos el día 5 del siguiente (`R21`) y hay copias de la base
