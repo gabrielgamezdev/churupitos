@@ -1,6 +1,7 @@
 # M18 · Servicios y suscripciones
 
-- **Estado:** en curso (desde 2026-12-28). El plan está aprobado.
+- **Estado:** cerrado el 2026-12-28 (empezó ese mismo día). Congelado: lo que siga vigente
+  vive en `docs/DOMINIO.md` (`R23`), `docs/DESIGN_SYSTEM.md`, el código y las migraciones.
 - **Objetivo:** que los servicios y las suscripciones de cada mes (el streaming, el
   almacenamiento en la nube, el internet, el plan del teléfono…) tengan su sitio: saber
   cuáles hay, cuánto se va en ellos, cuáles faltan por pagar este mes, y que ninguno se
@@ -57,7 +58,7 @@ Ninguna sección nueva: la vista Servicios dentro de Deudas, y su formulario.
 6. [x] **La carga inicial** (2026-12-28): nueve servicios del hogar, siete con su pago de
    diciembre enlazado y dos que empiezan en enero; con copia de la base antes, prueba en seco,
    la lista aprobada por el autor y los saldos de todas las celdas iguales antes y después.
-7. [ ] **En los teléfonos.**
+7. [x] **En los teléfonos** (2026-12-28): el autor lo da por bueno.
 
 Cada paso termina con su commit y con un push, para probarlo en el teléfono.
 

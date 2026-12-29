@@ -1,6 +1,6 @@
 # Estado
 
-## Ahora: M18 · Servicios y suscripciones
+## Ahora: M19 · Lo que pidió el uso, III
 
 El **2026-11-01 fue el corte**: octubre se terminó en el Excel, la base se recargó una
 última vez (todo hasta octubre, y el presupuesto y las deudas de noviembre), con los 468
@@ -8,10 +8,9 @@ saldos iguales al Excel, y desde ese día la fuente es la app. El Excel se jubil
 libros quedan en `privado/excels/` como histórico. Lo registrado en la app hasta octubre
 ya estaba en el Excel; su copia está en `privado/respaldos/`.
 
-M18 lo pide el autor: los servicios y las suscripciones de cada mes, que hoy se anotan
-en Deudas o no se anotan, con su propio sitio dentro de Deudas, y avisos para que ninguno
-se quede sin cobrar por falta de dinero a mano. Su plan:
-`docs/modulos/M18-servicios-y-suscripciones.md`.
+El autor revisó lo pendiente el 2026-12-28: lo que vale la pena va en cuatro módulos seguidos,
+M19 a M22, y lo que falta evaluar, en «Ideas por evaluar». M19 hace registrar y pagar más
+cortos y junta las cuotas de cada compra. Su plan: `docs/modulos/M19-lo-que-pidio-el-uso-iii.md`.
 
 Desde el corte, la marca está puesta (la recarga se niega), lo importado se corrige como
 lo demás, los meses se cierran solos el día 5 del siguiente (`R21`) y hay copias de la base
@@ -33,8 +32,9 @@ M9 · Cobros y reparto, M10 · El mes y M11 · Sobres y cuentas el 2026-11-01
 (`docs/modulos/M13-lo-que-pidio-el-uso.md`), M14 · Lo que pidió el uso, II y M15 ·
 Registrar desde una captura el 2026-12-11 (`docs/modulos/M14-lo-que-pidio-el-uso-ii.md` y
 `M15-registrar-desde-una-captura.md`), M16 · Cobros en partes el 2026-12-11
-(`docs/modulos/M16-cobros-en-partes.md`), y M17 · Pulido visual y escritorio el 2026-12-28
-(`docs/modulos/M17-pulido-visual-y-escritorio.md`).
+(`docs/modulos/M16-cobros-en-partes.md`), y M17 · Pulido visual y escritorio y M18 ·
+Servicios y suscripciones el 2026-12-28 (`docs/modulos/M17-pulido-visual-y-escritorio.md` y
+`M18-servicios-y-suscripciones.md`).
 
 ## Cómo se publica
 
@@ -67,6 +67,10 @@ dispara una sola CI y un solo despliegue. Las migraciones van a la nube a mano
 | M16 | Cobros en partes | Un ingreso esperado se cobra en varias partes, cada una con su tasa, y dice cuánto falta | Lo usan a diario |
 | M17 | Pulido visual y escritorio | Movimiento, paletas que se eligen, microinteracciones, transiciones y escritorio | En los teléfonos se siente cuidada y en el PC aprovecha la pantalla |
 | M18 | Servicios y suscripciones | Los cobros de cada mes con su sitio en Deudas: pagarlos en un paso y avisos antes de que falte el dinero | Lo usan cada mes |
+| M19 | Lo que pidió el uso, III | La comisión propuesta, un selector de cuenta más claro, el servicio enlazado al registrar, las cuotas de una compra juntas y en partes, y exportar a CSV | Lo usan a diario |
+| M20 | Estadísticas | Cómo fue el mes y las preguntas de las finanzas (qué sobre se usó más, cuál prestó más…), lo que ya tiene destino en el mes y las metas de ahorro | Responden lo que se preguntan |
+| M21 | Avisos en el teléfono | Notificaciones de servicios y cuotas sin abrir la app, a costo cero (con su ADR) | Les llegan a los dos |
+| M22 | Modo demo | La app con datos inventados para enseñarla, separada de la de verdad, con un recorrido guiado | Se la enseñan a alguien |
 
 ## Decisiones ya tomadas — no volver a preguntarlas
 
@@ -96,19 +100,12 @@ del producto:
 
 Nada abierto: lo de cada módulo se decide al planearlo.
 
-## Más adelante
+## Ideas por evaluar
 
-Ideas del autor que no son de ningún módulo todavía. No son indispensables, pero no se
-pierden:
+Lo que todavía no es de ningún módulo. Lo descartado el 2026-12-28 (cuadrar con el banco,
+la parte de cada fuente a mano, deslizar para borrar, un teclado propio, un menú desde el
+«+») ya no está aquí:
 
-- **El selector de cuenta de Registrar** (2026-10-21): a una de las dos personas le
-  abrumó la lista del sistema, con las cuentas agrupadas por moneda. Opciones: botones
-  como los de los sobres, con las más usadas primero, o solo las de la moneda de siempre.
-- **Cuotas de montos distintos** (2026-10-21). Hoy cada cuota es una deuda aparte, así
-  que una se corrige sola después de agregarlas; faltaría poder cambiar el monto de cada
-  una en la lista, antes de guardar. Junto con «3 de 6» (fuera de M7).
-- **Proponer la comisión del 0,3 %** (2026-11-15): 23 de las 31 comisiones de la primera
-  quincena de noviembre fueron justo el 0,3 % del gasto. Registrar podría proponerla.
-- **La parte de cada fuente, a mano** (2026-11-15, del autor): escribir en el plan cuánto
-  pone cada ingreso en un sobre con varias fuentes, guardarlo y copiarlo a los meses
-  siguientes hasta que se cambie. Por ahora se deduce del plan (M14); esto, si no basta.
+- **Leer más cosas de una captura** (traspasos entre cuentas propias, cobros, tickets): la
+  lectura mínima ya existe (M15); se mejora cuando se use más.
+- **Un conversor Bs ↔ $**: falta decidir a qué tasa, si la de un cobro no basta.

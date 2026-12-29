@@ -9,7 +9,7 @@ bancos, y cada ingreso llega con su propia tasa de cambio.
 
 > **Estado:** en uso a diario desde el corte (2026-11-01): la app es la fuente y el Excel quedó
 > jubilado.
-> **M18 · Servicios y suscripciones**, en curso. El plan completo está en
+> **M19 · Lo que pidió el uso, III**, en curso. El plan completo está en
 > [`docs/ESTADO.md`](docs/ESTADO.md).
 
 ## Qué hace
