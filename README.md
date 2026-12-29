@@ -7,9 +7,23 @@ presupuesto por sobres y varias cuentas**. Es una PWA pensada para el teléfono,
 sustituye unos Excels mensuales donde cada sobre tiene dinero repartido entre varios
 bancos, y cada ingreso llega con su propia tasa de cambio.
 
-> **Estado:** en uso: desde el corte (2026-11-01), la app es la fuente y el Excel se jubila.
+> **Estado:** en uso a diario desde el corte (2026-11-01): la app es la fuente y el Excel quedó
+> jubilado.
 > **M18 · Servicios y suscripciones**, en curso. El plan completo está en
 > [`docs/ESTADO.md`](docs/ESTADO.md).
+
+## Qué hace
+
+- **Inicio**: cuánto hay en cada moneda, lo que pide atención (un sobre en descubierto, una
+  cuota o un servicio que se cobra ya) y lo último registrado.
+- **Registrar** un gasto, un ingreso o un movimiento entre sobres, cuentas y monedas; también
+  leyendo la captura de un pago, en el propio teléfono, sin mandarla a ningún sitio.
+- **Presupuesto por sobres**: lo que se espera cobrar en el mes, cada cobro con su tasa (y en
+  partes, si llega así), su reparto entre sobres y el plan del mes siguiente.
+- **Deudas y servicios**: las cuotas por fecha, y las suscripciones y servicios de cada mes,
+  que se pagan en un paso y avisan antes de que falte el dinero.
+- **Instalada en el teléfono**, se consulta sin conexión; en el PC, con barra lateral. Claro u
+  oscuro, y cuatro paletas.
 
 ## Qué la hace distinta
 
@@ -40,9 +54,10 @@ Por qué este stack: [ADR 0001](docs/adr/0001-stack.md) y
 apps/web/      la PWA
 supabase/      migraciones, pruebas de la base y datos inventados para desarrollar
 tools/importer el importador: de los Excels a la base, sin un solo dato dentro
-ops/           barrido de privacidad
+ops/           barrido de privacidad, guardia de costos, copias de la base y su restauración
 .githooks/     hooks de git: barrido y Conventional Commits
 .github/       CI: el check en cada push y las pruebas de la base cuando cambia
+.claude/       las guías de movimiento y diseño que siguen los asistentes (M17)
 docs/          estado, módulos, trampas y decisiones de arquitectura
 ```
 
@@ -115,13 +130,14 @@ npm run backup:restore -- privado/respaldos/AAAA-MM-DD_HHMM
 `db:push` nunca sube `supabase/seed.sql`: las cuentas inventadas solo existen en local.
 Las cuentas reales se crean a mano en el panel de Supabase.
 
-**Los datos.** El importador entra en la base de la nube con el servidor que dejó
-`supabase link` y con la contraseña de la base, que el autor escribe en `privado/.env`
-(`CLOUD_DATABASE_PASSWORD=`) y que no pasa por ningún otro sitio:
+**Los datos.** Los scripts que entran en la base de la nube (las copias, el importador)
+usan el servidor que dejó `supabase link` y la contraseña de la base, que el autor escribe
+en `privado/.env` (`CLOUD_DATABASE_PASSWORD=`) y que no pasa por ningún otro sitio. El
+importador cargó la nube hasta el corte; desde entonces se niega:
 
 ```bash
-npm run import:dry-run:cloud   # lo carga en la nube, lo compara con el Excel y lo deshace
-npm run import:load:cloud      # lo mismo, y se queda escrito solo si todo coincide
+npm run import:dry-run:cloud   # lo cargaba en la nube, lo comparaba con el Excel y lo deshacía
+npm run import:load:cloud      # lo mismo, y se quedaba escrito solo si todo coincidía
 ```
 
 **La app.** Cloudflare la construye y la publica sola en cada push a `main`, según

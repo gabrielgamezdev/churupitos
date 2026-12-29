@@ -65,7 +65,8 @@ migración. Lo avisan los tipos regenerados (`SelectQueryError`). **Se nombra la
 Si Docker perdió las imágenes de Supabase (una limpieza de Docker, o la de otro proyecto),
 `db:start` las vuelve a descargar, varios GB, sin enseñar el progreso, y parece colgado.
 Se ve con `docker images | grep supabase`: si falta `supabase/postgres`, está descargando.
-Pasa una vez; la base local vuelve vacía, y se llena con `npm run import:load`.
+Pasa una vez; la base local vuelve vacía, y se llena restaurando la última copia de la nube
+(`npm run backup:restore`).
 
 ### Parar `npm run preview` deja vivo el servidor de Vite
 En Windows, cerrar el `npm` que se lanzó en segundo plano no cierra el `node` de
@@ -239,7 +240,7 @@ Puppeteer que guarda, deshace y corrige seguido lo pasa: la siguiente escritura 
 con «Inténtalo de nuevo» y se busca el fallo en la función de la base. Peor: si falla
 un «Deshacer», la base local queda a medias.
 **Recargar la página entre bloques de escrituras, comparar la base antes y después, y
-si algo quedó a medias, `npm run import:load`.**
+si algo quedó a medias, restaurar la última copia (`npm run backup:restore`).**
 
 ### Una captura de Puppeteer con `clip` deforma una View Transition
 Con `clip`, Puppeteer captura más allá de la ventana (`captureBeyondViewport`) y para ello
