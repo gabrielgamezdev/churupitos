@@ -155,7 +155,9 @@ operación `envelope_transfer`: `(Banco A, Salidas, −50)` y `(Banco A, Transpo
 - **R15 — Fecha aproximada.** Un asiento sin fecha toma la de la fila anterior de su
   hoja y queda marcado como aproximado.
 - **R16 — Las comisiones se registran a mano**, como asiento de comisión, que
-  siempre es una salida: importe negativo.
+  siempre es una salida: importe negativo. La app puede proponer el monto (M19): en un pago
+  en Bs, el 0,3 % con un mínimo de Bs 14, como cobran los bancos; en una suelta, la de la
+  última vez. Quien registra lo acepta o lo cambia.
 - **R17 — Las deudas son una lista aparte del libro.** Pagar una cuota es un gasto;
   la cuota pagada guarda el día en que se pagó, deja de estar pendiente y no suma en lo
   que se debe. Las pagadas en el mes en curso se siguen viendo, marcadas ✅, como en el

@@ -1203,6 +1203,15 @@ export type Database = {
         Args: { paid: boolean; paid_day?: string; target_month: string; target_service: string };
         Returns: undefined;
       };
+      standalone_fees: {
+        Args: { since: string };
+        Returns: {
+          account_id: string;
+          amount_cents: number;
+          description: string;
+          occurred_on: string;
+        }[];
+      };
     };
     Enums: {
       [_ in never]: never;

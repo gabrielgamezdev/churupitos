@@ -41,7 +41,7 @@
 
 ## Pasos
 
-1. [ ] **La comisión propuesta**, en un pago y en una suelta.
+1. [x] **La comisión propuesta**, en un pago y en una suelta (2026-12-28).
 2. [ ] **El selector de cuenta**, en Registrar y al pagar.
 3. [ ] **Enlazar un gasto con su servicio** al registrar.
 4. [ ] **Las cuotas de una compra juntas**, y agrupar las de antes.

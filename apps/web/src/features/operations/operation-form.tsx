@@ -19,6 +19,7 @@ import { captureHintsQuery } from "@/features/capture/queries";
 import { useAccountBalances } from "@/features/balances/use-account-balances";
 import {
   conceptUsageQuery,
+  standaloneFeesQuery,
   envelopesQuery,
   envelopeUsageQuery,
   type EnvelopeUsage,
@@ -34,6 +35,7 @@ import { cn } from "@/lib/utils";
 import { writeErrorMessage } from "@/lib/write-error";
 
 import { conceptSuggestions, type ConceptSuggestion } from "./concept-suggestions";
+import { proposedPaymentFee, usualFees, type UsualFee } from "./fee-proposal";
 import { DayField } from "./day-field";
 import { budgetOrder, envelopeOrder } from "./envelope-order";
 import { KeptFeesNote } from "./kept-fees-note";
@@ -59,6 +61,8 @@ import { savedDetail } from "./saved-detail";
 const USAGE_DAYS = 60;
 // Y para proponer conceptos: medio año, para que salgan también los de cada tanto.
 const CONCEPT_DAYS = 180;
+// Las comisiones sueltas habituales salen de las de este tiempo: casi todas son de cada mes.
+const USUAL_FEE_DAYS = 120;
 
 const KINDS: { value: OperationKind | "move"; label: string }[] = [
   { value: "expense", label: "Gasto" },
@@ -121,7 +125,7 @@ export function OperationForm({
     handleSubmit,
     setValue,
     getValues,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, dirtyFields },
   } = useForm<OperationFormValues>({
     resolver: zodResolver(operationFormSchema),
     defaultValues: initial,
@@ -287,6 +291,8 @@ export function OperationForm({
       setValue("hasFee", false);
       return;
     }
+    // Sin monto escrito, se propone el del banco mientras no se escriba otro (M19).
+    setProposingFee(!getValues("fee.amount"));
     // La comisión sale, si no se cambia, del mismo sobre que el gasto.
     if (!getValues("fee.envelopeId")) setValue("fee.envelopeId", getValues("lines.0.envelopeId"));
     setValue("hasFee", true);
@@ -295,9 +301,38 @@ export function OperationForm({
   // Una comisión suelta (M13): sin concepto escrito, se llama así.
   const markFee = () => {
     if (!getValues("description").trim()) setValue("description", FEE_DESCRIPTION);
+    // Las habituales de la cuenta ya se proponen con su monto: las sugerencias de concepto
+    // esperan a que se escriba algo (M19).
+    setPickedConcept(getValues("description"));
     setValue("isFee", true);
   };
   const standaloneFee = values.kind === "expense" && values.isFee === true;
+
+  // La comisión de un pago en Bs, propuesta (M19, D4): el 0,3 % con un mínimo de Bs 14,
+  // que sigue al monto mientras no se escriba otra. Solo al agregarla aquí: la de un gasto
+  // que se corrige no se toca.
+  const [proposingFee, setProposingFee] = useState(false);
+  const feeProposal =
+    values.kind === "expense" && values.hasFee && account
+      ? proposedPaymentFee(parseAmountInput(values.total) ?? 0, account.currency)
+      : null;
+  const feeTyped = Boolean(dirtyFields.fee?.amount);
+  useEffect(() => {
+    if (!proposingFee || feeTyped || feeProposal === null) return;
+    setValue("fee.amount", amountInputText(feeProposal));
+  }, [proposingFee, feeProposal, feeTyped, setValue]);
+  const showsFeeProposal = feeProposal !== null && !feeTyped && proposingFee;
+
+  // Las comisiones sueltas habituales de la cuenta (M19): el mantenimiento, el SMS…, con
+  // su monto de la última vez.
+  const [feesSince] = useState(() => addDays(today(), -USUAL_FEE_DAYS));
+  const standaloneFees = useQuery({ ...standaloneFeesQuery(feesSince), enabled: standaloneFee });
+  const usual = standaloneFee ? usualFees(standaloneFees.data ?? [], values.accountId) : [];
+  const pickUsualFee = (fee: UsualFee) => {
+    setValue("description", fee.description);
+    setPickedConcept(fee.description);
+    setValue("total", amountInputText(fee.amountCents), { shouldValidate: Boolean(errors.total) });
+  };
 
   const lineError = errors.lines?.[0];
   const split = lines.fields.length > 1;
@@ -575,11 +610,36 @@ export function OperationForm({
       />
 
       {standaloneFee ? (
-        <div className="flex items-center justify-between gap-3 rounded-lg bg-surface-raised p-4">
-          <span className="text-body">Este gasto es una comisión</span>
-          <Button type="button" variant="ghost" onClick={() => setValue("isFee", false)}>
-            Quitar
-          </Button>
+        <div className="flex flex-col gap-3 rounded-lg bg-surface-raised p-4">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-body">Este gasto es una comisión</span>
+            <Button type="button" variant="ghost" onClick={() => setValue("isFee", false)}>
+              Quitar
+            </Button>
+          </div>
+          {usual.length > 0 && account && (
+            <div className="flex flex-col gap-2">
+              <span className="text-caption text-ink-muted">Las habituales de {account.name}</span>
+              <div className="flex flex-wrap gap-2">
+                {usual.map((fee) => (
+                  <Button
+                    key={fee.description}
+                    type="button"
+                    variant="outline"
+                    className="h-auto min-h-tap flex-col items-start gap-0 px-3 py-2 text-left whitespace-normal"
+                    onClick={() => pickUsualFee(fee)}
+                  >
+                    <span>{fee.description}</span>
+                    <Money
+                      cents={fee.amountCents}
+                      currency={account.currency}
+                      className="text-caption text-ink-muted"
+                    />
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       ) : values.hasFee ? (
         <fieldset className="flex flex-col gap-4 rounded-lg bg-surface-raised p-4">
@@ -602,6 +662,11 @@ export function OperationForm({
               {...register("fee.amount")}
             />
           </Field>
+          {showsFeeProposal && (
+            <p className="-mt-2 text-caption text-ink-muted">
+              El 0,3 % del pago, y como mínimo Bs 14. Si fue otra, se cambia.
+            </p>
+          )}
           <Field
             label="Sale del sobre"
             htmlFor="fee-envelope"

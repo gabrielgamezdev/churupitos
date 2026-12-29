@@ -3,6 +3,8 @@ import { queryOptions } from "@tanstack/react-query";
 import type { Currency } from "@/lib/money";
 import { supabase } from "@/lib/supabase";
 
+import type { StandaloneFee } from "@/features/operations/fee-proposal";
+
 // Los sobres y lo que tiene cada uno. Toda suma la hace la base (R2): aquí solo se
 // lee y se le da forma. Su libro está en features/ledger.
 
@@ -119,6 +121,24 @@ export function conceptUsageQuery(since: string) {
         envelopeId: row.envelope_id,
         uses: row.uses,
         lastOn: row.last_on,
+      }));
+    },
+  });
+}
+
+// Las comisiones sueltas desde un día (M19), de la más reciente a la más vieja: Registrar
+// propone las habituales de cada cuenta.
+export function standaloneFeesQuery(since: string) {
+  return queryOptions({
+    queryKey: ["standalone-fees", since],
+    queryFn: async (): Promise<StandaloneFee[]> => {
+      const { data, error } = await supabase.rpc("standalone_fees", { since });
+      if (error) throw error;
+      return data.map((row) => ({
+        accountId: row.account_id,
+        description: row.description,
+        amountCents: row.amount_cents,
+        occurredOn: row.occurred_on,
       }));
     },
   });
