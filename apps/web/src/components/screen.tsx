@@ -3,6 +3,7 @@ import { useRouterState } from "@tanstack/react-router";
 
 import { PullToRefresh } from "@/components/pull-to-refresh";
 import { isFormScreen } from "@/components/sections";
+import { DemoNotice } from "@/features/demo/demo-notice";
 import { cn } from "@/lib/utils";
 
 // El marco de cada pantalla: una columna para el pulgar, que respeta las barras del
@@ -22,6 +23,7 @@ export function Screen({ className, children }: { className?: string; children: 
           className,
         )}
       >
+        <DemoNotice />
         {children}
       </main>
     </PullToRefresh>

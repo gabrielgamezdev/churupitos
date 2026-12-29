@@ -1,6 +1,8 @@
 import { createFileRoute, redirect, useRouter } from "@tanstack/react-router";
 
 import { LoginForm } from "@/features/auth/login-form";
+import { DemoSignIn } from "@/features/demo/demo-sign-in";
+import { DEMO_URL, IS_DEMO } from "@/lib/demo";
 import type { LoginValues } from "@/features/auth/login-schema";
 import { safeRedirect } from "@/lib/safe-redirect";
 import { supabase } from "@/lib/supabase";
@@ -34,9 +36,30 @@ function LoginPage() {
       <div className="flex flex-col items-center gap-3 text-center">
         <img src="/favicon.svg" alt="" className="size-16" />
         <h1 className="text-title">Churupitos</h1>
-        <p className="text-body text-ink-muted">Inicia sesión para ver las finanzas del hogar.</p>
+        <p className="text-body text-ink-muted">
+          {IS_DEMO
+            ? "Las finanzas de un hogar en Venezuela: bolívares y dólares, sobres y cuentas."
+            : "Inicia sesión para ver las finanzas del hogar."}
+        </p>
       </div>
-      <LoginForm onSubmit={signIn} />
+      {IS_DEMO ? (
+        <DemoSignIn onSubmit={signIn} />
+      ) : (
+        <>
+          <LoginForm onSubmit={signIn} />
+          {DEMO_URL && (
+            <p className="text-center text-body text-ink-muted">
+              ¿Solo quieres verla?{" "}
+              <a
+                href={DEMO_URL}
+                className="font-medium text-brand underline-offset-4 hover:underline"
+              >
+                Ver la demo
+              </a>
+            </p>
+          )}
+        </>
+      )}
     </main>
   );
 }

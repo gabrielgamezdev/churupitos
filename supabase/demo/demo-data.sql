@@ -82,12 +82,12 @@ begin
     income_one := gen_random_uuid();
     income_two := gen_random_uuid();
     plan := jsonb_build_array(
-      jsonb_build_object('envelope_id', savings, 'planned_usd_cents', 12000, 'funding_note', 'Quincena', 'action_note', 'Cambiar a dólares'),
+      jsonb_build_object('envelope_id', savings, 'planned_usd_cents', 11000, 'funding_note', 'Quincena', 'action_note', 'Cambiar a dólares'),
       jsonb_build_object('envelope_id', food, 'planned_usd_cents', 20000, 'funding_note', 'Quincena', 'action_note', ''),
       jsonb_build_object('envelope_id', home, 'planned_usd_cents', 12000, 'funding_note', 'Quincena', 'action_note', ''),
       jsonb_build_object('envelope_id', transport, 'planned_usd_cents', 6000, 'funding_note', 'Quincena', 'action_note', ''),
       jsonb_build_object('envelope_id', outings, 'planned_usd_cents', 5000, 'funding_note', 'Quincena', 'action_note', ''),
-      jsonb_build_object('envelope_id', health, 'planned_usd_cents', 3000, 'funding_note', 'Quincena', 'action_note', ''),
+      jsonb_build_object('envelope_id', health, 'planned_usd_cents', 4000, 'funding_note', 'Quincena', 'action_note', ''),
       jsonb_build_object('envelope_id', digital, 'planned_usd_cents', 2000, 'funding_note', 'Quincena', 'action_note', 'Cambiar a dólares'));
     perform public.save_month(month_start,
       jsonb_build_array(
@@ -119,7 +119,8 @@ begin
     for n in 1..20 loop
       on_day := month_start + (random() * (month_end - month_start))::int;
       exit when on_day > today;
-      envelope := (array[food, food, food, home, transport, transport, outings, health])[1 + floor(random() * 8)::int];
+      -- Más en lo que más presupuesto tiene, para que los sobres casi siempre alcancen.
+      envelope := (array[food, food, food, food, home, home, transport, outings, health])[1 + floor(random() * 9)::int];
       concepts := case envelope
         when food then array['Mercado', 'Panadería', 'Verduras', 'Carne']
         when home then array['Productos de limpieza', 'Bombillos', 'Gas']
@@ -127,7 +128,7 @@ begin
         when outings then array['Cine', 'Helados', 'Cena']
         else array['Farmacia', 'Consulta']
       end;
-      usd := 300 + floor(random() * 2500)::bigint;
+      usd := 300 + floor(random() * 2000)::bigint;
       ves := round(usd * rate);
       fee := greatest(round(ves * 0.003), 1400);
       perform public.save_operation(gen_random_uuid(), 'expense', on_day,
@@ -148,12 +149,12 @@ begin
           jsonb_build_object('account_id', bank_one, 'envelope_id', outings, 'amount_cents', round(1500 * rate))));
       perform public.save_operation(gen_random_uuid(), 'exchange', month_start + 16,
         'Cambiar a dólares', jsonb_build_array(
-          jsonb_build_object('account_id', bank_one, 'envelope_id', savings, 'amount_cents', -round(10000 * rate * 1.08)),
-          jsonb_build_object('account_id', wallet, 'envelope_id', savings, 'amount_cents', 10000)));
+          jsonb_build_object('account_id', bank_one, 'envelope_id', savings, 'amount_cents', -round(8000 * rate * 1.08)),
+          jsonb_build_object('account_id', wallet, 'envelope_id', savings, 'amount_cents', 8000)));
       perform public.save_operation(gen_random_uuid(), 'exchange', month_start + 16,
         'Cambiar a dólares', jsonb_build_array(
-          jsonb_build_object('account_id', bank_one, 'envelope_id', digital, 'amount_cents', -round(2000 * rate * 1.08)),
-          jsonb_build_object('account_id', wallet, 'envelope_id', digital, 'amount_cents', 2000)));
+          jsonb_build_object('account_id', bank_one, 'envelope_id', digital, 'amount_cents', -round(1800 * rate * 1.08)),
+          jsonb_build_object('account_id', wallet, 'envelope_id', digital, 'amount_cents', 1800)));
     end if;
 
     -- Un mercado con la tarjeta de comida, que llega en dinero de otros.
@@ -225,7 +226,7 @@ begin
         1000);
     else
       perform public.pay_debt(tv_ids[n + 1], gen_random_uuid(), on_day, 'Cuotas del televisor',
-        jsonb_build_array(jsonb_build_object('account_id', wallet, 'envelope_id', home, 'amount_cents', -2500)));
+        jsonb_build_array(jsonb_build_object('account_id', bank_one, 'envelope_id', home, 'amount_cents', -round(2500 * rate))));
     end if;
   end loop;
   perform public.save_debts(jsonb_build_array(

@@ -33,7 +33,8 @@
 
 1. [x] **Los datos inventados**, con su script, en la base local (2026-12-29):
    `supabase/demo/demo-data.sql`, un año que acaba el día en que se corre.
-2. [ ] **El modo demo en la app**: el aviso, «Entrar a la demo» y «Ver la demo».
+2. [x] **El modo demo en la app**: el aviso, «Entrar a la demo» y «Ver la demo» (2026-12-29),
+   según las variables de entorno de cada publicación.
 3. [ ] **El recorrido guiado.**
 4. [ ] **Publicarla**: el proyecto y la publicación nuevos (los crea el autor, con la guía
    del README), el reinicio de cada noche y su ADR.

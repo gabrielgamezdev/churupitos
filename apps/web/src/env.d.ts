@@ -1,6 +1,12 @@
 interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL: string;
   readonly VITE_SUPABASE_PUBLISHABLE_KEY: string;
+  // El modo demo (M22): solo en la publicación de la demo.
+  readonly VITE_DEMO_MODE?: string;
+  readonly VITE_DEMO_EMAIL?: string;
+  readonly VITE_DEMO_PASSWORD?: string;
+  // En la de verdad, si se quiere enlazar la demo desde el login.
+  readonly VITE_DEMO_URL?: string;
 }
 
 interface ImportMeta {
