@@ -10,6 +10,7 @@ const debt = (id: string, dueOn: string | null, extra: Partial<Debt> = {}): Debt
   id,
   direction: "payable",
   groupId: null,
+  coveredCents: 0,
   description: id,
   amountCents: 1000,
   currency: "USD",

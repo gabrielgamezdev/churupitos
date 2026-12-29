@@ -4,7 +4,15 @@ import type { Currency } from "@/lib/money";
 // R23). Registrar lo enseña arriba, propone su monto si la cuenta es de su moneda y, al
 // guardar, lo deja pagado en el mismo paso.
 export type Paying =
-  | { kind: "debt"; id: string; description: string; amountCents: number; currency: Currency }
+  | {
+      kind: "debt";
+      id: string;
+      description: string;
+      amountCents: number;
+      currency: Currency;
+      // Lo que ya cubrieron sus partes (M19): se paga lo que falta, entero o en otra parte.
+      coveredCents: number;
+    }
   | {
       kind: "service";
       id: string;

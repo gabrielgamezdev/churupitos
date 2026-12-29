@@ -78,7 +78,7 @@ export function DebtActions({ debt, installment }: { debt: Debt; installment?: I
           disabled={!online}
           className={cn(buttonVariants(), !online && "opacity-50")}
         >
-          Pagar
+          {debt.coveredCents > 0 ? "Pagar el resto" : "Pagar"}
         </Link>
       )}
       {debt.payment ? (

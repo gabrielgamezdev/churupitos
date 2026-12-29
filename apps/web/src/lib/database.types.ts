@@ -169,6 +169,71 @@ export type Database = {
         };
         Relationships: [];
       };
+      debt_parts: {
+        Row: {
+          covers_cents: number;
+          created_at: string;
+          debt_id: string;
+          operation_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          covers_cents: number;
+          created_at?: string;
+          debt_id: string;
+          operation_id: string;
+        };
+        Update: {
+          covers_cents?: number;
+          created_at?: string;
+          debt_id?: string;
+          operation_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "debt_parts_debt_id_fkey";
+            columns: ["debt_id"];
+            isOneToOne: false;
+            referencedRelation: "debt_payments";
+            referencedColumns: ["debt_id"];
+          },
+          {
+            foreignKeyName: "debt_parts_debt_id_fkey";
+            columns: ["debt_id"];
+            isOneToOne: false;
+            referencedRelation: "debts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "debt_parts_operation_id_fkey";
+            columns: ["operation_id"];
+            isOneToOne: true;
+            referencedRelation: "expected_income_summary";
+            referencedColumns: ["operation_id"];
+          },
+          {
+            foreignKeyName: "debt_parts_operation_id_fkey";
+            columns: ["operation_id"];
+            isOneToOne: true;
+            referencedRelation: "income_receipts";
+            referencedColumns: ["operation_id"];
+          },
+          {
+            foreignKeyName: "debt_parts_operation_id_fkey";
+            columns: ["operation_id"];
+            isOneToOne: true;
+            referencedRelation: "operations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "debt_parts_operation_id_fkey";
+            columns: ["operation_id"];
+            isOneToOne: true;
+            referencedRelation: "service_summary";
+            referencedColumns: ["last_operation_id"];
+          },
+        ];
+      };
       debts: {
         Row: {
           amount_cents: number;
@@ -1112,6 +1177,7 @@ export type Database = {
           op_description: string;
           op_entries: Json;
           op_id: string;
+          part_cents?: number;
           target_debt: string;
         };
         Returns: string;

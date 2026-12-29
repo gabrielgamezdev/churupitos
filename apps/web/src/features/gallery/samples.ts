@@ -316,6 +316,7 @@ const sampleDebt = (
   id,
   direction: "payable",
   groupId: null,
+  coveredCents: 0,
   description,
   amountCents,
   currency: "USD",

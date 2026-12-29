@@ -100,7 +100,7 @@ export function installmentsOf(debts: Debt[]): Record<string, Installment> {
       (a, b) => (a.dueOn ?? "9999").localeCompare(b.dueOn ?? "9999") || a.position - b.position,
     );
     const unpaid = ordered.filter((debt) => debt.paidOn === null);
-    const leftCents = unpaid.reduce((sum, debt) => sum + debt.amountCents, 0);
+    const leftCents = unpaid.reduce((sum, debt) => sum + debt.amountCents - debt.coveredCents, 0);
     ordered.forEach((debt, index) => {
       result[debt.id] = {
         number: index + 1,

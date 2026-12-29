@@ -20,6 +20,7 @@ const debt = (
   payment: null,
   position: ++position,
   groupId: null,
+  coveredCents: 0,
   ...extra,
 });
 
@@ -134,6 +135,7 @@ describe("el lugar de una cuota en su compra", () => {
       payment: null,
       position: 0,
       groupId,
+      coveredCents: 0,
     }) satisfies Debt;
 
   it("su número por fecha dentro del grupo, y cuántas quedan sin pagar y cuánto suman", () => {
@@ -146,6 +148,14 @@ describe("el lugar de una cuota en su compra", () => {
     expect(result.c1).toEqual({ number: 1, count: 3, left: 2, leftCents: 2000 });
     expect(result.c3).toEqual({ number: 3, count: 3, left: 2, leftCents: 2000 });
     expect(result.suelta).toBeUndefined();
+  });
+
+  it("lo que queda de la compra descuenta lo que cubrieron las partes de una cuota", () => {
+    const result = installmentsOf([
+      { ...cuota("c1", "2027-01-10"), coveredCents: 400 },
+      cuota("c2", "2027-01-24"),
+    ]);
+    expect(result.c1?.leftCents).toBe(1600);
   });
 
   it("un grupo de una sola cuota no dice «1 de 1»", () => {

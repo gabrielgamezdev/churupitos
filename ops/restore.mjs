@@ -73,6 +73,8 @@ const ORDER = [
   "entries",
   // Después de los movimientos: una deuda pagada apunta a su gasto.
   "debts",
+  // Después de las deudas y de los gastos: cada parte de una cuota apunta a los dos (M19).
+  "debt_parts",
   "backup_log",
   "month_openings",
   "cutover",

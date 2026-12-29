@@ -84,6 +84,7 @@ describe("el formulario de una deuda", () => {
       debtFormValues({
         id: "a",
         groupId: null,
+        coveredCents: 0,
         direction: "payable",
         description: "Tarjeta",
         amountCents: 3005,

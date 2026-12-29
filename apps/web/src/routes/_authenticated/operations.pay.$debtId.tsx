@@ -78,6 +78,7 @@ function PayDebt({ debt }: { debt: Debt }) {
           description: debt.description,
           amountCents: debt.amountCents,
           currency: debt.currency,
+          coveredCents: debt.coveredCents,
         }}
         rememberFor={session.user.id}
         onSaved={close}

@@ -147,16 +147,22 @@ export function OperationForm({
     if (accountId) setValue("accountId", accountId);
   }, [accounts.data, getValues, onlyCurrency, rememberFor, setValue]);
 
+  // De una deuda pagada en otra moneda, cuánto cubre (M19); vacío, lo que falta.
+  const [coversText, setCoversText] = useState("");
   const lines = useFieldArray({ control, name: "lines" });
   const values = useWatch({ control }) as OperationFormValues;
   const account = accounts.data?.find((row) => row.accountId === values.accountId);
+  // Lo que falta de lo que se paga: de una deuda con partes, lo que no cubrieron (M19).
+  const payingLeft = paying
+    ? paying.amountCents - (paying.kind === "debt" ? paying.coveredCents : 0)
+    : 0;
   // Pagando en la moneda de lo que se paga, el monto es el suyo; en otra, lo dice quien paga.
   const accountCurrency = account?.currency;
   useEffect(() => {
     if (paying && accountCurrency === paying.currency && !getValues("total")) {
-      setValue("total", amountInputText(paying.amountCents));
+      setValue("total", amountInputText(payingLeft));
     }
-  }, [accountCurrency, paying, getValues, setValue]);
+  }, [accountCurrency, paying, payingLeft, getValues, setValue]);
   const cells = useQuery({
     ...accountCellsQuery(values.accountId),
     enabled: values.accountId !== "",
@@ -222,6 +228,7 @@ export function OperationForm({
         description: submitted.description.trim(),
         entries,
         debtId: paying?.kind === "debt" ? paying.id : undefined,
+        debtPartCents: debtPart ?? undefined,
         service:
           paying?.kind === "service"
             ? { id: paying.id, month: paying.month }
@@ -244,7 +251,9 @@ export function OperationForm({
       showToast({
         message: paying
           ? paying.kind === "debt"
-            ? "Deuda pagada"
+            ? debtPart !== null
+              ? "Parte pagada"
+              : "Deuda pagada"
             : "Servicio pagado"
           : linkedService
             ? "Servicio pagado"
@@ -373,6 +382,16 @@ export function OperationForm({
   };
   // La tasa a la que se pagó, si es en otra moneda: sale de los dos montos (R8). Y de un
   // servicio pagado en otra moneda que su precio, lo de la última vez, como guía.
+  // Una deuda se puede pagar en partes (M19): en su moneda, lo pagado es lo que cubre; en
+  // otra, se dice cuánto de la deuda cubre, y sin decirlo cubre lo que falta. Si no llega a
+  // lo que falta, es una parte.
+  const otherCurrency = Boolean(paying && account && account.currency !== paying.currency);
+  const covers = paying
+    ? otherCurrency
+      ? (parseAmountInput(coversText) ?? payingLeft)
+      : total
+    : 0;
+  const debtPart = paying?.kind === "debt" && covers > 0 && covers < payingLeft ? covers : null;
   const lastPaid =
     paying?.kind === "service" &&
     paying.lastPaid &&
@@ -382,14 +401,16 @@ export function OperationForm({
       ? paying.lastPaid
       : null;
   const paidRate =
-    paying && account && total > 0 && account.currency !== paying.currency
+    paying && account && total > 0 && account.currency !== paying.currency && covers > 0
       ? account.currency === "VES"
-        ? formatRate(total, paying.amountCents)
-        : formatRate(paying.amountCents, total)
+        ? formatRate(total, covers)
+        : formatRate(covers, total)
       : null;
   const saveLabel = paying
     ? paying.kind === "debt"
-      ? "Pagar deuda"
+      ? debtPart !== null
+        ? "Pagar la parte"
+        : "Pagar deuda"
       : "Pagar servicio"
     : previous
       ? "Guardar corrección"
@@ -402,7 +423,15 @@ export function OperationForm({
     <form onSubmit={submit} noValidate className="flex flex-1 flex-col gap-5">
       {paying ? (
         <div className="flex items-center justify-between gap-3 rounded-lg bg-surface-raised p-4">
-          <span className="min-w-0 text-body">{paying.description}</span>
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <span className="text-body">{paying.description}</span>
+            {paying.kind === "debt" && paying.coveredCents > 0 && (
+              <span className="text-caption text-ink-muted">
+                Ya se pagó <Money cents={paying.coveredCents} currency={paying.currency} />: falta{" "}
+                <Money cents={payingLeft} currency={paying.currency} />
+              </span>
+            )}
+          </span>
           <Money
             cents={paying.amountCents}
             currency={paying.currency}
@@ -455,8 +484,25 @@ export function OperationForm({
           La última vez: <Money cents={lastPaid.cents} currency={lastPaid.currency} />
         </p>
       )}
+      {paying?.kind === "debt" && otherCurrency && (
+        <Field label="De la deuda, cubre" htmlFor="covers">
+          <AmountInput
+            id="covers"
+            currency={paying.currency}
+            invalid={false}
+            placeholder={amountInputText(payingLeft)}
+            value={coversText}
+            onChange={(event) => setCoversText(event.target.value)}
+          />
+        </Field>
+      )}
       {paidRate && (
         <p className="-mt-3 text-caption text-ink-muted">Tasa: Bs {paidRate} por dólar</p>
+      )}
+      {debtPart !== null && paying && (
+        <p className="-mt-3 text-caption text-ink-muted">
+          Es una parte: faltarán <Money cents={payingLeft - debtPart} currency={paying.currency} />
+        </p>
       )}
 
       <Field label="Cuenta" htmlFor="account" error={errors.accountId?.message}>

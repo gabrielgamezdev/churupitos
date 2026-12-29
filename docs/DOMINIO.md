@@ -166,6 +166,9 @@ operación `envelope_transfer`: `(Banco A, Salidas, −50)` y `(Banco A, Transpo
   vez, enlazados, y la deuda conserva su monto, aunque se pague en otra moneda. El gasto
   manda: corregir su fecha cambia el día del pago, y borrarlo la devuelve a pendiente.
   También se puede marcar pagada sin gasto: lo pagado por otro medio o perdonado.
+  Una deuda se puede pagar en partes (M19): cada parte es un gasto que dice cuánto de la deuda
+  cubre, en su moneda; la que llega a lo que falta la deja pagada con su gasto. Lo que se
+  debe de una a medias es lo que falta, y se calcula.
 - **R18 — Los ✅/⏳ se calculan.** Un ingreso esperado está cobrado cuando lo reconocido
   en dólares de sus cobros llega a lo esperado; con menos, va a medias y admite otra parte.
   Lo que pase de lo esperado se guarda y se avisa, no se rechaza. El plan de un sobre está entregado cuando lo que recibió del reparto del

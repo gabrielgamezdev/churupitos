@@ -37,6 +37,13 @@ export function DebtRow({ debt, today, actions, installment }: DebtRowProps) {
         <span className="text-body">{debt.description}</span>
         {paid && <StatusBadge done>Pagada</StatusBadge>}
         {paidWith && <span className="text-caption text-ink-muted">{paidWith}</span>}
+        {!paid && debt.coveredCents > 0 && (
+          // Pagada en partes (M19): lo que va, y lo que falta.
+          <span className="text-caption text-ink-muted">
+            Pagado <Money cents={debt.coveredCents} currency={debt.currency} /> · falta{" "}
+            <Money cents={debt.amountCents - debt.coveredCents} currency={debt.currency} />
+          </span>
+        )}
         {installment && !debt.dueOn && (
           <span className="text-caption text-ink-muted">
             Cuota {installment.number} de {installment.count}

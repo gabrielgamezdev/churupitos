@@ -47,7 +47,8 @@
    último pago o por las palabras de su nombre.
 4. [x] **Las cuotas de una compra juntas**, y agrupar las de antes (2026-12-28): las de antes
    se reconocen por concepto, monto y moneda creados en el mismo instante.
-5. [ ] **Pagar una cuota en partes.**
+5. [x] **Pagar una cuota en partes** (2026-12-28), en su moneda o en otra, con lo que cubre
+   cada parte.
 6. [ ] **Exportar a CSV.**
 7. [ ] **En los teléfonos.**
 

@@ -17,6 +17,8 @@ export type SaveOperationArgs = {
   entries: EntryInput[];
   // Si este gasto paga una deuda: la deja pagada en el mismo paso (M13, R17).
   debtId?: string;
+  // Si solo cubre una parte de la deuda, cuánto, en su moneda (M19); sin él, la completa.
+  debtPartCents?: number;
   // Si paga un mes de un servicio («2026-12»): lo deja pagado en el mismo paso (M18, R23).
   service?: { id: string; month: string };
 };
@@ -29,6 +31,7 @@ async function saveOperation({
   description,
   entries,
   debtId,
+  debtPartCents,
   service,
 }: SaveOperationArgs) {
   if (service) {
@@ -50,6 +53,7 @@ async function saveOperation({
       op_date: day,
       op_description: description,
       op_entries: entries,
+      part_cents: debtPartCents,
     });
     if (error) throw error;
     return;

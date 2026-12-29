@@ -27,13 +27,15 @@ export type Debt = {
   position: number;
   // Las cuotas de una compra comparten grupo (M19); una deuda suelta, `null`.
   groupId: string | null;
+  // Lo que cubrieron sus partes, en su moneda (M19): sin pagar del todo, falta el resto.
+  coveredCents: number;
 };
 
 // Todas, por fecha límite y las que no tienen al final, como se miran.
 export const debtsQuery = queryOptions({
   queryKey: ["debts"],
   queryFn: async (): Promise<Debt[]> => {
-    const [debts, payments] = await Promise.all([
+    const [debts, payments, parts] = await Promise.all([
       supabase
         .from("debts")
         .select(
@@ -42,9 +44,15 @@ export const debtsQuery = queryOptions({
         .order("due_on", { nullsFirst: false })
         .order("position"),
       supabase.from("debt_payments").select("debt_id, currency, paid_cents"),
+      supabase.from("debt_parts").select("debt_id, covers_cents"),
     ]);
     if (debts.error) throw debts.error;
     if (payments.error) throw payments.error;
+    if (parts.error) throw parts.error;
+    const coveredOf = new Map<string, number>();
+    for (const part of parts.data) {
+      coveredOf.set(part.debt_id, (coveredOf.get(part.debt_id) ?? 0) + part.covers_cents);
+    }
     const paymentOf = new Map(payments.data.map((row) => [row.debt_id, row]));
     return debts.data.map((row) => {
       const payment = paymentOf.get(row.id);
@@ -66,6 +74,7 @@ export const debtsQuery = queryOptions({
             : null,
         position: row.position,
         groupId: row.group_id,
+        coveredCents: coveredOf.get(row.id) ?? 0,
       };
     });
   },
