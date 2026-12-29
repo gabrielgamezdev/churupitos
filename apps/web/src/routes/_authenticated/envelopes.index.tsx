@@ -55,7 +55,7 @@ function EnvelopesPage() {
       {withMoney.length === 0 ? (
         <EmptyState>Todavía no hay datos importados.</EmptyState>
       ) : (
-        <List>
+        <List data-tour="envelopes">
           {withMoney.map((summary) => (
             <EnvelopeRow key={summary.envelope.id} {...summary} linked />
           ))}

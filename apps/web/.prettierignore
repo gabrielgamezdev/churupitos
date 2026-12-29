@@ -1,3 +1,4 @@
 dist
 dev-dist
 src/routeTree.gen.ts
+src/features/demo/snapshot.json

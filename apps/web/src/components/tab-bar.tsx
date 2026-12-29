@@ -101,7 +101,6 @@ export function TabBar() {
       <li key={section.id} className="flex min-w-0 flex-1 md:flex-none">
         <Link
           to={section.path}
-          data-tour={section.id}
           aria-current={active ? "page" : undefined}
           onClick={(event) => {
             event.preventDefault();
@@ -152,7 +151,6 @@ export function TabBar() {
               con su cuenta o su sobre ya elegidos, y al guardar vuelve a ella. */}
           <Link
             to="/operations/new"
-            data-tour="register"
             search={registerContext(location.pathname)}
             className="group/plus flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-label whitespace-nowrap text-brand md:h-12 md:flex-row md:gap-2 md:rounded-full md:bg-accent md:text-body md:font-semibold md:text-on-accent md:shadow-overlay md:transition-transform md:duration-(--dur-press) md:ease-out md:hover:bg-accent/90 md:active:scale-[0.97]"
           >

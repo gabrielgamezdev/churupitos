@@ -5,7 +5,19 @@
 const pad = (value: number) => String(value).padStart(2, "0");
 
 // El día de hoy en el teléfono, que está en Caracas.
-export function today(now: Date = new Date()): string {
+// En la demo, el reloj se queda en el día de su foto (M22): sus datos son de ese día, y
+// «vence en 3 días» o el mes en curso tienen que cuadrar con ellos.
+let frozenNow: Date | null = null;
+
+export function freezeClock(at: Date | null) {
+  frozenNow = at;
+}
+
+export function currentDate(): Date {
+  return frozenNow ? new Date(frozenNow) : new Date();
+}
+
+export function today(now: Date = currentDate()): string {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 

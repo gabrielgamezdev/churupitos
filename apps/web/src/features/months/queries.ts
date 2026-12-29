@@ -1,6 +1,6 @@
 import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { firstDay, monthOf, today } from "@/lib/months";
+import { currentDate, firstDay, monthOf, today } from "@/lib/months";
 import { supabase } from "@/lib/supabase";
 
 import { isDayClosed, isMonthClosed, openedMonths, type MonthLocks } from "./locks";
@@ -31,7 +31,7 @@ export const monthLocksQuery = queryOptions({
 export function useMonthLocks() {
   const locks = useQuery(monthLocksQuery);
   const day = today();
-  const now = new Date();
+  const now = currentDate();
   const data = locks.data ?? { cutOn: null, openings: [] };
   return {
     afterCutover: data.cutOn !== null,

@@ -1,7 +1,7 @@
 # ADR 0011 — La demo, en una instalación aparte
 
 - **Fecha:** 2026-12-29
-- **Estado:** aceptada
+- **Estado:** sustituida por el ADR 0012 (2026-12-29), antes de montarse
 
 ## Contexto
 El repositorio es público y sirve de portafolio, pero la app solo enseña las finanzas del

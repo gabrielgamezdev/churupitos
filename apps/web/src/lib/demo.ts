@@ -1,13 +1,54 @@
-// El modo demo (M22): la misma app, construida contra la base de la demo, con datos
-// inventados. Lo deciden las variables de entorno de cada publicación; en la de verdad no
-// hay ninguna de estas, salvo, si se quiere, la dirección de la demo para enlazarla.
+import type { Session } from "@supabase/supabase-js";
 
-export const IS_DEMO = import.meta.env.VITE_DEMO_MODE === "true";
+// La demo (M22, ADR 0012): la misma app, sin red, con una foto de datos inventados y un
+// recorrido guiado encima. Se entra desde el login o desde Ajustes, y la pestaña se queda en
+// la demo hasta salir de ella, aunque se recargue.
+const DEMO_KEY = "churupitos.demo";
 
-// La cuenta pública de la demo: no es un secreto, es para que cualquiera entre sin
-// escribir nada. La base de la demo solo tiene datos inventados y se rehace cada noche.
-export const DEMO_EMAIL = import.meta.env.VITE_DEMO_EMAIL ?? "";
-export const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD ?? "";
+// Adónde se vuelve al salir: de donde se entró.
+export type DemoExit = "/login" | "/settings";
 
-// En la app de verdad, dónde está la demo, para enlazarla desde el login.
-export const DEMO_URL = import.meta.env.VITE_DEMO_URL ?? "";
+function readExit(): DemoExit | null {
+  try {
+    const value = sessionStorage.getItem(DEMO_KEY);
+    return value === "/login" || value === "/settings" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export const DEMO_EXIT = readExit();
+export const IS_DEMO = DEMO_EXIT !== null;
+
+// Quien «está dentro» en la foto: Ana, la de supabase/seed.sql.
+export const DEMO_USER_ID = "00000000-0000-4000-8000-0000000000a1";
+
+// Se recarga la página entera para que nada de la sesión de verdad (su caché, su cliente)
+// quede en memoria junto a los datos inventados, ni al entrar ni al salir.
+export function enterDemo(from: DemoExit) {
+  sessionStorage.setItem(DEMO_KEY, from);
+  window.location.assign("/");
+}
+
+export function exitDemo(clear: () => void) {
+  sessionStorage.removeItem(DEMO_KEY);
+  clear();
+  window.location.assign(DEMO_EXIT ?? "/login");
+}
+
+// Una sesión de mentira: las pantallas solo leen el id de quien está dentro.
+export function demoSession(): Session {
+  return {
+    access_token: "",
+    refresh_token: "",
+    expires_in: 0,
+    token_type: "bearer",
+    user: {
+      id: DEMO_USER_ID,
+      aud: "authenticated",
+      app_metadata: {},
+      user_metadata: {},
+      created_at: "",
+    },
+  };
+}

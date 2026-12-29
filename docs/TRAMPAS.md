@@ -100,6 +100,14 @@ obligó a reescribir el historial.
 **Los ejemplos de comentarios, pruebas y documentos se inventan siempre**, con
 «Banco A», «Ahorro» y cifras redondas, aunque el caso real se haya visto en privado/.
 
+### La foto de la demo se saca de una base local con gente de verdad
+Con una copia de la nube restaurada en local, `npm run demo:load` vacía los datos pero no
+los miembros del hogar, que no son datos sino cuentas. El año inventado se registró a
+nombre del miembro más antiguo, uno real, y su nombre habría salido en la foto (que va a
+git) como autor de cada movimiento.
+**Antes de la foto, `npm run db:reset`**: solo quedan Ana y Beto. `demo:snapshot` se niega
+si encuentra otra cuenta, otro sobre u otro miembro.
+
 ## Supabase
 
 ### Una tabla nueva sin `grant` da «permission denied» desde la app

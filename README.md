@@ -56,7 +56,7 @@ supabase/      migraciones, pruebas de la base y datos inventados para desarroll
 tools/importer el importador: de los Excels a la base, sin un solo dato dentro
 ops/           barrido de privacidad, guardia de costos, copias de la base, su restauración y la demo
 .githooks/     hooks de git: barrido y Conventional Commits
-.github/       CI: el check en cada push, las pruebas de la base cuando cambia y la demo cada noche
+.github/       CI: el check en cada push y las pruebas de la base cuando cambia
 .claude/       las guías de movimiento y diseño que siguen los asistentes (M17)
 docs/          estado, módulos, trampas y decisiones de arquitectura
 ```
@@ -79,6 +79,7 @@ npm run db:test      # pruebas de la base: permisos por fila incluidos
 npm run db:reset     # borra la base local y la rehace: migraciones + datos inventados
 npm run db:types     # regenera los tipos de TypeScript desde la base local
 npm run demo:load    # vacía la base local y la llena con el año inventado de la demo (M22)
+npm run demo:snapshot # saca la foto de la demo de esa base, con la app en marcha (npm run dev)
 npm run db:stop      # apaga Supabase y libera la PC
 npm run privacy:scan # solo el barrido de privacidad, sobre todo el repositorio
 npm run costs:check  # comprueba que Cloudflare solo sirve estáticos (nada que cobre por uso)
@@ -106,10 +107,11 @@ que enviaría el login se ven en http://localhost:54324. Las cuentas de prueba, 
 datos inventados, son `ana@ejemplo.test` y `beto@ejemplo.test`, con la contraseña
 `churupitos-dev-1`.
 
-**La demo** (M22) es la misma app con `VITE_DEMO_MODE=true` y su cuenta pública en
-`VITE_DEMO_EMAIL` y `VITE_DEMO_PASSWORD` (ver `apps/web/.env.example`): su login entra con
-un botón, cada pantalla avisa de que los datos son inventados y Inicio enseña el recorrido
-guiado la primera vez. Con `VITE_DEMO_URL`, el login de verdad la enlaza.
+**La demo** (M22, ADR 0012) es la misma app sin red, con una foto de datos inventados y un
+recorrido guiado encima: se entra con «Ver cómo funciona», en el login o en Ajustes. La foto
+se rehace cuando cambia una pantalla del recorrido: con la base local rehecha
+(`npm run db:reset`), `npm run demo:load`, `npm run dev` en otra terminal y
+`npm run demo:snapshot`, que se niega si la base tiene algo que no sea de la demo.
 
 El *service worker* solo existe en lo construido: para probar la instalación o el
 aviso de versión nueva, `npm run build` y `npm run preview`, no `npm run dev`.
@@ -161,21 +163,6 @@ En la base de la nube, la *Site URL* de Supabase Auth es la URL de la app (ADR 0
 Ningún secreto va en Cloudflare ni en el repositorio: la clave secreta de Supabase y
 la contraseña de la base no las usa la app.
 
-**La demo** (ADR 0011) es otra instalación, gratis y sin tarjeta, que se monta una vez:
-
-1. **Supabase:** un proyecto nuevo. En *Authentication*, apagar los registros, crear un
-   usuario con *Auto Confirm* (su correo y su contraseña serán los públicos de la demo) y
-   poner la URL de la demo como *Site URL*.
-2. **GitHub** (*Settings → Secrets and variables → Actions*): el secreto
-   `DEMO_DATABASE_URL`, con la cadena del *Session pooler* de la demo (Supabase →
-   *Connect*), y la variable `DEMO_PASSWORD`. *Actions → Demo → Run workflow* la llena, y
-   cada noche se rehace sola. A mano: `npm run demo:load -- --demo`, con
-   `DEMO_DATABASE_URL` en `privado/.env`.
-3. **Cloudflare:** otro Worker desde el mismo repositorio, como el de la tabla, pero con
-   deploy `npx wrangler deploy --config wrangler.demo.jsonc`, `wrangler.demo.jsonc` entre
-   las rutas, y las variables de Supabase de la demo, `VITE_DEMO_MODE=true`,
-   `VITE_DEMO_EMAIL`, `VITE_DEMO_PASSWORD` y `NODE_VERSION=24`.
-4. Para enlazarla desde el login de verdad, `VITE_DEMO_URL` en el Worker de verdad.
 
 ## Licencia
 

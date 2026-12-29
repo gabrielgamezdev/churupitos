@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AppearanceSettings } from "@/features/appearance/appearance-settings";
 import { ExportMonth } from "@/features/export/export-month";
 import { useCurrentMember } from "@/features/household/use-current-member";
+import { enterDemo } from "@/lib/demo";
 import { supabase } from "@/lib/supabase";
 import { useOnline } from "@/lib/use-online";
 
@@ -67,11 +68,17 @@ function SettingsPage() {
               <ChevronRight aria-hidden="true" className="size-5 text-ink-muted" />
             </Link>
           </ListRow>
+          {/* La demo (M22): para enseñarle la app a alguien sin enseñarle estas cuentas. */}
           <ListRow asChild>
-            <Link to="/" search={{ tour: true }}>
-              <span className="text-body">Ver el recorrido</span>
+            <button type="button" onClick={() => enterDemo("/settings")} className="text-left">
+              <span className="flex flex-col">
+                <span className="text-body">Ver cómo funciona</span>
+                <span className="text-caption text-ink-muted">
+                  Un recorrido con datos inventados
+                </span>
+              </span>
               <ChevronRight aria-hidden="true" className="size-5 text-ink-muted" />
-            </Link>
+            </button>
           </ListRow>
           <ListRow asChild>
             <Link to="/gallery">

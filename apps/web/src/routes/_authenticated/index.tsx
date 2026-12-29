@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { useCallback, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChartColumn, ChevronRight, Settings } from "lucide-react";
 
@@ -18,17 +17,10 @@ import { serviceMonthQuery, servicesQuery } from "@/features/services/queries";
 import { AttentionBlock } from "@/features/home/attention-block";
 import { useCurrentMember } from "@/features/household/use-current-member";
 import { useFirstVisit } from "@/lib/first-visit";
-import { IS_DEMO } from "@/lib/demo";
-import { Tour } from "@/features/tour/tour";
-import { tourSeen } from "@/features/tour/steps";
 import { currencySlug } from "@/lib/money";
 import { monthName, monthOf, today } from "@/lib/months";
 
 export const Route = createFileRoute("/_authenticated/")({
-  // `?tour=1` abre el recorrido guiado (M22): lo pide Ajustes.
-  validateSearch: (search: Record<string, unknown>): { tour?: boolean } => ({
-    tour: search.tour === 1 || search.tour === "1" || search.tour === true ? true : undefined,
-  }),
   component: HomePage,
 });
 
@@ -38,14 +30,6 @@ export const Route = createFileRoute("/_authenticated/")({
 function HomePage() {
   // Al abrir la app, los bloques suben uno tras otro, a 50 ms (M17); al volver, ya están.
   const stagger = useFirstVisit("inicio");
-  const { tour } = Route.useSearch();
-  const navigate = Route.useNavigate();
-  // En la demo, el recorrido sale solo la primera vez; en cualquiera, cuando se pide.
-  const [touring, setTouring] = useState(() => tour === true || (IS_DEMO && !tourSeen()));
-  const closeTour = useCallback(() => {
-    setTouring(false);
-    void navigate({ search: {}, replace: true });
-  }, [navigate]);
   return (
     <Screen
       className={cn(
@@ -58,7 +42,6 @@ function HomePage() {
       <StatsLink />
       <AttentionBlock />
       <RecentOperations />
-      {(touring || tour) && <Tour onClose={closeTour} />}
     </Screen>
   );
 }
@@ -68,7 +51,6 @@ function StatsLink() {
   return (
     <Link
       to="/stats"
-      data-tour="stats"
       className="group/stats flex min-h-tap items-center gap-3 rounded-xl bg-surface-raised px-4 py-3 shadow-card transition-transform duration-(--dur-press) ease-out active:scale-[0.98] motion-reduce:active:scale-100"
     >
       <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand">

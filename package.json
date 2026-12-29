@@ -31,10 +31,12 @@
     "backup": "node ops/backup.mjs",
     "backup:restore": "node ops/restore.mjs",
     "demo:load": "node ops/demo-load.mjs",
+    "demo:snapshot": "node ops/demo-snapshot.mjs",
     "db:push": "supabase db push",
     "db:types": "supabase gen types typescript --local > apps/web/src/lib/database.types.ts && prettier --write apps/web/src/lib/database.types.ts"
   },
   "devDependencies": {
+    "puppeteer-core": "26.3.0",
     "supabase": "2.120.0",
     "wrangler": "4.148.0"
   }
