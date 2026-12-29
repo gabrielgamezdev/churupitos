@@ -10,7 +10,6 @@ import { Field } from "@/components/field";
 import { Money } from "@/components/money";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { NativeSelect } from "@/components/ui/native-select";
 import { Segmented } from "@/components/ui/segmented";
 import { accountCellsQuery } from "@/features/accounts/queries";
 import { CaptureReader } from "@/features/capture/capture-reader";
@@ -25,7 +24,7 @@ import {
   type EnvelopeUsage,
 } from "@/features/envelopes/queries";
 import { amountInputText, parseAmountInput } from "@/lib/amount-input";
-import { CURRENCY_NAMES, formatMoney, formatRate, type Currency } from "@/lib/money";
+import { formatMoney, formatRate, type Currency } from "@/lib/money";
 import { addDays, monthOf, today } from "@/lib/months";
 import { ClosedMonthNotice } from "@/features/months/closed-month-notice";
 import { useMonthLocks } from "@/features/months/queries";
@@ -42,6 +41,7 @@ import { KeptFeesNote } from "./kept-fees-note";
 import { usableAccounts, usableEnvelopes } from "./usable";
 import { EnvelopePicker } from "./envelope-picker";
 import { EnvelopeSelect } from "./envelope-select";
+import { AccountPicker } from "./account-picker";
 import { rememberAccount, rememberedAccount } from "./last-account";
 import { draftEntries, projectCells, type EntryInput, type OperationKind } from "./operation-draft";
 import {
@@ -71,8 +71,6 @@ const KINDS: { value: OperationKind | "move"; label: string }[] = [
 
 // Al registrar, la tercera opción: lo que se mueve sin gastarse (M8).
 const MOVE = { value: "move" as const, label: "Mover" };
-
-const CURRENCIES: Currency[] = ["VES", "USD"];
 
 interface OperationFormProps {
   // Lo pone quien abre el formulario, una sola vez: guardar dos veces lo mismo corrige
@@ -436,26 +434,16 @@ export function OperationForm({
       )}
 
       <Field label="Cuenta" htmlFor="account" error={errors.accountId?.message}>
-        <NativeSelect
+        <AccountPicker
           id="account"
-          aria-invalid={errors.accountId ? true : undefined}
-          {...register("accountId")}
-        >
-          <option value="">Elige la cuenta</option>
-          {CURRENCIES.filter((currency) => !onlyCurrency || currency === onlyCurrency).map(
-            (currency) => (
-              <optgroup key={currency} label={CURRENCY_NAMES[currency]}>
-                {usableAccounts(accounts.data ?? [], [values.accountId])
-                  .filter((row) => row.currency === currency)
-                  .map((row) => (
-                    <option key={row.accountId} value={row.accountId}>
-                      {row.name}
-                    </option>
-                  ))}
-              </optgroup>
-            ),
+          title={values.kind === "income" ? "¿A qué cuenta llega?" : "¿De qué cuenta sale?"}
+          accounts={usableAccounts(accounts.data ?? [], [values.accountId]).filter(
+            (row) => !onlyCurrency || row.currency === onlyCurrency,
           )}
-        </NativeSelect>
+          selected={values.accountId}
+          invalid={Boolean(errors.accountId)}
+          {...register("accountId")}
+        />
       </Field>
 
       {split ? (

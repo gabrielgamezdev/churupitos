@@ -7,7 +7,6 @@ import { AmountInput } from "@/components/amount-field";
 import { Field } from "@/components/field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { NativeSelect } from "@/components/ui/native-select";
 import { Segmented } from "@/components/ui/segmented";
 import { accountCellsQuery } from "@/features/accounts/queries";
 import { useAccountBalances } from "@/features/balances/use-account-balances";
@@ -17,7 +16,7 @@ import {
   type EnvelopeUsage,
 } from "@/features/envelopes/queries";
 import { amountInputText, parseAmountInput } from "@/lib/amount-input";
-import { CURRENCY_NAMES, formatMoney, formatRate, type Currency } from "@/lib/money";
+import { formatMoney, formatRate } from "@/lib/money";
 import { addDays, monthOf, today } from "@/lib/months";
 import { ClosedMonthNotice } from "@/features/months/closed-month-notice";
 import { useMonthLocks } from "@/features/months/queries";
@@ -31,6 +30,7 @@ import { KeptFeesNote } from "./kept-fees-note";
 import { usableAccounts, usableEnvelopes } from "./usable";
 import { EnvelopePicker } from "./envelope-picker";
 import { EnvelopeSelect } from "./envelope-select";
+import { AccountPicker } from "./account-picker";
 import { rememberAccount, rememberedAccount } from "./last-account";
 import { moveEntries, moveKind, type MoveKind } from "./move-draft";
 import {
@@ -69,8 +69,6 @@ const KIND_NAMES: Record<MoveKind, { title: string; save: string; saved: string 
   },
   exchange: { title: "Cambio de divisa", save: "Guardar cambio", saved: "Cambio guardado" },
 };
-
-const CURRENCIES: Currency[] = ["VES", "USD"];
 
 interface MoveFormProps {
   // Lo pone quien abre el formulario, una sola vez: guardar dos veces no duplica (ADR 0008).
@@ -257,25 +255,7 @@ export function MoveForm({
         : formatRate(amountCents, arrivedCents)
       : null;
   const envelopeOptions = budgetOrder(choosable);
-  const accountOptions = (props: React.ComponentProps<"select"> & { invalid: boolean }) => {
-    const { invalid, ...rest } = props;
-    return (
-      <NativeSelect aria-invalid={invalid ? true : undefined} {...rest}>
-        <option value="">Elige la cuenta</option>
-        {CURRENCIES.map((currency) => (
-          <optgroup key={currency} label={CURRENCY_NAMES[currency]}>
-            {usableAccounts(accounts.data ?? [], [values.fromAccount, values.toAccount])
-              .filter((row) => row.currency === currency)
-              .map((row) => (
-                <option key={row.accountId} value={row.accountId}>
-                  {row.name}
-                </option>
-              ))}
-          </optgroup>
-        ))}
-      </NativeSelect>
-    );
-  };
+  const pickable = usableAccounts(accounts.data ?? [], [values.fromAccount, values.toAccount]);
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-1 flex-col gap-5">
@@ -317,15 +297,18 @@ export function MoveForm({
       <fieldset className="flex flex-col gap-3">
         <legend className="pb-2 text-heading">Sale de</legend>
         <Field label="Cuenta" htmlFor="from-account" error={errors.fromAccount?.message}>
-          {accountOptions({
-            id: "from-account",
-            invalid: Boolean(errors.fromAccount),
-            ...register("fromAccount", {
+          <AccountPicker
+            id="from-account"
+            title="¿De qué cuenta sale?"
+            accounts={pickable}
+            selected={values.fromAccount}
+            invalid={Boolean(errors.fromAccount)}
+            {...register("fromAccount", {
               onChange: (event: React.ChangeEvent<HTMLSelectElement>) => {
                 if (!toTouched) setValue("toAccount", event.target.value);
               },
-            }),
-          })}
+            })}
+          />
         </Field>
         <EnvelopePicker
           id="from-envelope"
@@ -345,11 +328,14 @@ export function MoveForm({
       <fieldset className="flex flex-col gap-3">
         <legend className="pb-2 text-heading">Llega a</legend>
         <Field label="Cuenta" htmlFor="to-account" error={errors.toAccount?.message}>
-          {accountOptions({
-            id: "to-account",
-            invalid: Boolean(errors.toAccount),
-            ...register("toAccount", { onChange: () => setToTouched(true) }),
-          })}
+          <AccountPicker
+            id="to-account"
+            title="¿A qué cuenta llega?"
+            accounts={pickable}
+            selected={values.toAccount}
+            invalid={Boolean(errors.toAccount)}
+            {...register("toAccount", { onChange: () => setToTouched(true) })}
+          />
         </Field>
         {kind && <p className="text-caption text-ink-muted">{KIND_NAMES[kind].title}</p>}
         <EnvelopePicker

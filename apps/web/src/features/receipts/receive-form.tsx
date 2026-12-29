@@ -14,7 +14,7 @@ import { accountCellsQuery } from "@/features/accounts/queries";
 import { useAccountBalances } from "@/features/balances/use-account-balances";
 import type { BudgetLine } from "@/features/budget/queries";
 import { envelopesQuery } from "@/features/envelopes/queries";
-import { AccountSelect } from "@/features/operations/account-select";
+import { AccountPicker } from "@/features/operations/account-picker";
 import { DayField } from "@/features/operations/day-field";
 import { budgetOrder } from "@/features/operations/envelope-order";
 import { KeptFeesNote } from "@/features/operations/kept-fees-note";
@@ -222,9 +222,11 @@ export function ReceiveForm({
       </div>
 
       <Field label="Cuenta donde llegó" htmlFor="account" error={errors.accountId?.message}>
-        <AccountSelect
+        <AccountPicker
           id="account"
+          title="¿A qué cuenta llegó?"
           accounts={usableAccounts(accounts.data ?? [], [values.accountId])}
+          selected={values.accountId}
           invalid={Boolean(errors.accountId)}
           {...register("accountId")}
         />

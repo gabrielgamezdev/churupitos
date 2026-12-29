@@ -9,8 +9,9 @@ libros quedan en `privado/excels/` como histórico. Lo registrado en la app hast
 ya estaba en el Excel; su copia está en `privado/respaldos/`.
 
 El autor revisó lo pendiente el 2026-12-28: lo que vale la pena va en cuatro módulos seguidos,
-M19 a M22, y lo que falta evaluar, en «Ideas por evaluar». M19 hace registrar y pagar más
-cortos y junta las cuotas de cada compra. Su plan: `docs/modulos/M19-lo-que-pidio-el-uso-iii.md`.
+M19 a M22, y lo que falta evaluar, en «Ideas por evaluar». Van uno detrás de otro, sin esperar a probar
+cada uno en los teléfonos: se cierran al probarlos (decisión del autor; M21 queda para
+después). M19 hace registrar y pagar más cortos y junta las cuotas de cada compra. Su plan: `docs/modulos/M19-lo-que-pidio-el-uso-iii.md`.
 
 Desde el corte, la marca está puesta (la recarga se niega), lo importado se corrige como
 lo demás, los meses se cierran solos el día 5 del siguiente (`R21`) y hay copias de la base
