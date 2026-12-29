@@ -142,7 +142,11 @@ export function AttentionList({
     return null;
   }
   return (
-    <section aria-labelledby="attention-title" className="flex flex-col gap-3">
+    <section
+      aria-labelledby="attention-title"
+      data-tour="attention"
+      className="flex flex-col gap-3"
+    >
       <h2 id="attention-title" className="text-heading">
         Para revisar
       </h2>

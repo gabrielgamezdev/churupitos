@@ -78,6 +78,7 @@ npm run check        # tipos, lint, pruebas, build y barrido de privacidad
 npm run db:test      # pruebas de la base: permisos por fila incluidos
 npm run db:reset     # borra la base local y la rehace: migraciones + datos inventados
 npm run db:types     # regenera los tipos de TypeScript desde la base local
+npm run demo:load    # vacía la base local y la llena con el año inventado de la demo (M22)
 npm run db:stop      # apaga Supabase y libera la PC
 npm run privacy:scan # solo el barrido de privacidad, sobre todo el repositorio
 npm run costs:check  # comprueba que Cloudflare solo sirve estáticos (nada que cobre por uso)
@@ -104,6 +105,11 @@ Con Supabase levantado, el panel local está en http://localhost:54323 y los cor
 que enviaría el login se ven en http://localhost:54324. Las cuentas de prueba, con
 datos inventados, son `ana@ejemplo.test` y `beto@ejemplo.test`, con la contraseña
 `churupitos-dev-1`.
+
+**La demo** (M22) es la misma app con `VITE_DEMO_MODE=true` y su cuenta pública en
+`VITE_DEMO_EMAIL` y `VITE_DEMO_PASSWORD` (ver `apps/web/.env.example`): su login entra con
+un botón, cada pantalla avisa de que los datos son inventados y Inicio enseña el recorrido
+guiado la primera vez. Con `VITE_DEMO_URL`, el login de verdad la enlaza.
 
 El *service worker* solo existe en lo construido: para probar la instalación o el
 aviso de versión nueva, `npm run build` y `npm run preview`, no `npm run dev`.

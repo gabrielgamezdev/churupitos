@@ -68,6 +68,12 @@ function SettingsPage() {
             </Link>
           </ListRow>
           <ListRow asChild>
+            <Link to="/" search={{ tour: true }}>
+              <span className="text-body">Ver el recorrido</span>
+              <ChevronRight aria-hidden="true" className="size-5 text-ink-muted" />
+            </Link>
+          </ListRow>
+          <ListRow asChild>
             <Link to="/gallery">
               <span className="text-body">Galería de componentes</span>
               <ChevronRight aria-hidden="true" className="size-5 text-ink-muted" />

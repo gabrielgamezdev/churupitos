@@ -2,10 +2,11 @@
 -- cuentas, los sobres, los conceptos y los montos son de mentira, y las cifras, redondas o
 -- sacadas al azar con una semilla fija, así que salen siempre iguales.
 --
--- Va sobre una base con las migraciones y con supabase/seed.sql (las cuentas de Ana y
--- Beto), y sin la marca del corte: la de la demo no la tiene. Vacía la base y la rellena
--- pasando por las mismas funciones que la app, como Ana, así que se cumplen las mismas
--- reglas. Cómo se corre, en el README («La demo»).
+-- Va sobre una base con las migraciones y algún miembro del hogar (en local, los de
+-- supabase/seed.sql), y sin la marca del corte: con ella, reset_imported_data se niega, así
+-- que la base de verdad no se puede vaciar con esto. Vacía la base y la rellena pasando por
+-- las mismas funciones que la app, como el primer miembro, así que se cumplen las mismas
+-- reglas. Se corre con `npm run demo:load`.
 
 begin;
 
@@ -27,9 +28,10 @@ insert into public.envelopes (id, name, emoji, is_third_party, position) values
   ('00000000-0000-4000-b000-00000000d007', 'Ocio digital', '📺', false, 7),
   ('00000000-0000-4000-b000-00000000d008', 'Otro', null, true, 8);
 
--- Desde aquí, como Ana: las funciones de la app comprueban que es del hogar.
+-- Desde aquí, como el primer miembro: las funciones de la app comprueban que es del hogar.
 select set_config('request.jwt.claims',
-  '{"sub": "00000000-0000-4000-8000-0000000000a1", "role": "authenticated"}', true);
+  jsonb_build_object('sub', (select user_id from public.household_members order by created_at, user_id limit 1),
+    'role', 'authenticated')::text, true);
 set local role authenticated;
 
 do $$
