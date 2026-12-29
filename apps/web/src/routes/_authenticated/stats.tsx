@@ -9,7 +9,9 @@ import { ScreenHeader } from "@/components/screen-header";
 import { EmptyState, MissingData } from "@/components/states";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAccountBalances } from "@/features/balances/use-account-balances";
-import { envelopesQuery, type Envelope } from "@/features/envelopes/queries";
+import { envelopeBalancesQuery, envelopesQuery, type Envelope } from "@/features/envelopes/queries";
+import { GoalProgressView } from "@/features/goals/goal-section";
+import { envelopeGoalsQuery } from "@/features/goals/queries";
 import { MonthPicker } from "@/features/ledger/month-picker";
 import { serviceMonthQuery, servicesQuery } from "@/features/services/queries";
 import { BarList } from "@/features/stats/bar-list";
@@ -96,6 +98,7 @@ function StatsPage() {
       <Services month={month} />
       <Rates stats={stats.data} month={month} />
       <YearTrend stats={stats.data} month={month} envelopes={envelopes.data} />
+      <Goals envelopeById={envelopeById} />
     </Screen>
   );
 }
@@ -363,6 +366,33 @@ function Rates({ stats, month }: { stats: MonthlyStats; month: string }) {
           </p>
         </>
       )}
+    </Question>
+  );
+}
+
+// Cómo van las metas de ahorro (M20), cada una con lo que lleva su sobre en su moneda.
+function Goals({ envelopeById }: { envelopeById: Map<string, Envelope> }) {
+  const goals = useQuery(envelopeGoalsQuery);
+  const balances = useQuery(envelopeBalancesQuery());
+  if (!goals.data || !balances.data || goals.data.length === 0) return null;
+  return (
+    <Question id="goals-title" title="¿Cómo van las metas?">
+      {goals.data.map((goal) => (
+        <GoalProgressView
+          key={goal.envelopeId}
+          goal={goal}
+          savedCents={
+            balances.data.find(
+              (row) => row.envelopeId === goal.envelopeId && row.currency === goal.currency,
+            )?.balanceCents ?? 0
+          }
+          title={
+            <h3 className="text-body font-medium">
+              <EnvelopeLabel envelope={envelopeById.get(goal.envelopeId)} />
+            </h3>
+          }
+        />
+      ))}
     </Question>
   );
 }

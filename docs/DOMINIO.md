@@ -90,6 +90,9 @@ otra, y puede llevar quién pone el dinero si no es del hogar. No es una deuda: 
 termina de pagar, se da de baja. Cada mes que le toca es un cobro, pagado o pendiente
 (`R23`).
 
+**Meta de ahorro.** Lo que se quiere juntar en un sobre, en una moneda y, si se quiere, para
+un mes (M20). Lo que lleva es el saldo del sobre en esa moneda, y se calcula (`R2`).
+
 **Mes y arrastre.** El mes de una operación lo da su fecha. Cada celda abre el mes con
 lo que cerró el anterior, sin teclear nada (`R7`).
 

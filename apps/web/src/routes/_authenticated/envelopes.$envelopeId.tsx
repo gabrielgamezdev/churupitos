@@ -6,6 +6,7 @@ import { List } from "@/components/list";
 import { Money } from "@/components/money";
 import { Screen } from "@/components/screen";
 import { ScreenHeader } from "@/components/screen-header";
+import { GoalSection } from "@/features/goals/goal-section";
 import { EmptyState, MissingData, StaleDataBanner } from "@/components/states";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AccountRow, AccountRowSkeleton } from "@/features/balances/account-row";
@@ -146,6 +147,8 @@ function EnvelopeScreen({ envelope }: { envelope: Envelope }) {
           />
         )}
       </section>
+
+      <GoalSection envelope={envelope} />
 
       <section aria-labelledby="month-title" className="flex flex-col gap-3">
         <MonthPicker

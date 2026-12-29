@@ -41,7 +41,7 @@
 3. [x] **Cómo va cada sobre en el año** (2026-12-29).
 4. [x] **Lo que ya tiene destino este mes**, en Inicio (2026-12-29): «Por pagar este mes»
    debajo del total, sin restarlo.
-5. [ ] **Las metas de ahorro.**
+5. [x] **Las metas de ahorro** (2026-12-29): en la pantalla del sobre y en Estadísticas.
 6. [ ] **En los teléfonos.**
 
 Cada paso termina con su commit y con un push, para probarlo en el teléfono.
