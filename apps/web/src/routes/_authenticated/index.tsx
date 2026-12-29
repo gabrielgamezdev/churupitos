@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Settings } from "lucide-react";
+import { ChartColumn, ChevronRight, Settings } from "lucide-react";
 
 import { Screen } from "@/components/screen";
 import { EmptyState, MissingData, StaleDataBanner } from "@/components/states";
@@ -14,6 +14,7 @@ import { AttentionBlock } from "@/features/home/attention-block";
 import { useCurrentMember } from "@/features/household/use-current-member";
 import { useFirstVisit } from "@/lib/first-visit";
 import { currencySlug } from "@/lib/money";
+import { monthName, monthOf, today } from "@/lib/months";
 
 export const Route = createFileRoute("/_authenticated/")({
   component: HomePage,
@@ -34,9 +35,32 @@ function HomePage() {
     >
       <Greeting />
       <TodayByCurrency />
+      <StatsLink />
       <AttentionBlock />
       <RecentOperations />
     </Screen>
+  );
+}
+
+// La entrada a Estadísticas (M20): una fila, que en el teléfono no hay pestaña para ella.
+function StatsLink() {
+  return (
+    <Link
+      to="/stats"
+      className="group/stats flex min-h-tap items-center gap-3 rounded-xl bg-surface-raised px-4 py-3 shadow-card transition-transform duration-(--dur-press) ease-out active:scale-[0.98] motion-reduce:active:scale-100"
+    >
+      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand">
+        <ChartColumn aria-hidden="true" className="size-5" />
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="text-body font-medium">Estadísticas de {monthName(monthOf(today()))}</span>
+        <span className="text-caption text-ink-muted">En qué se fue, comisiones, tasas…</span>
+      </span>
+      <ChevronRight
+        aria-hidden="true"
+        className="size-5 text-ink-muted transition-transform duration-(--dur-base) ease-out group-hover/stats:translate-x-0.5"
+      />
+    </Link>
   );
 }
 

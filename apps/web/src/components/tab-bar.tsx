@@ -1,5 +1,14 @@
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
-import { ChartPie, HandCoins, House, Mail, Plus, Settings, type LucideIcon } from "lucide-react";
+import {
+  ChartColumn,
+  ChartPie,
+  HandCoins,
+  House,
+  Mail,
+  Plus,
+  Settings,
+  type LucideIcon,
+} from "lucide-react";
 import { useEffect, useRef } from "react";
 
 import {
@@ -153,11 +162,20 @@ export function TabBar() {
         </li>
         {SECTIONS.slice(SECTIONS_BEFORE_REGISTER).map(tab)}
       </ul>
-      {/* Ajustes, que en el teléfono se abre desde Inicio, aquí tiene sitio abajo. */}
+      {/* Estadísticas y Ajustes, que en el teléfono se abren desde Inicio, aquí tienen sitio
+          abajo (M20). */}
+      <Link
+        to="/stats"
+        aria-current={location.pathname.startsWith("/stats") ? "page" : undefined}
+        className="mt-auto hidden h-11 items-center gap-3 rounded-full px-3 text-body font-medium text-ink-muted transition-colors duration-(--dur-base) ease-out hover:bg-surface-sunken aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand md:flex"
+      >
+        <ChartColumn aria-hidden="true" className="size-6" />
+        Estadísticas
+      </Link>
       <Link
         to="/settings"
         aria-current={location.pathname.startsWith("/settings") ? "page" : undefined}
-        className="mt-auto hidden h-11 items-center gap-3 rounded-full px-3 text-body font-medium text-ink-muted transition-colors duration-(--dur-base) ease-out hover:bg-surface-sunken aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand md:flex"
+        className="hidden h-11 items-center gap-3 rounded-full px-3 text-body font-medium text-ink-muted transition-colors duration-(--dur-base) ease-out hover:bg-surface-sunken aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand md:flex"
       >
         <Settings aria-hidden="true" className="size-6" />
         Ajustes

@@ -36,7 +36,8 @@
 
 1. [x] **La base** (2026-12-29): las sumas por mes y sobre (gasto y comisiones), los préstamos entre
    sobres, las tasas de cobros y de cambios, y las metas; con permisos y pruebas.
-2. [ ] **La pantalla** con las preguntas del mes.
+2. [x] **La pantalla** con las preguntas del mes (2026-12-29). «Otro» no cuenta como gasto del
+   hogar: se dice aparte.
 3. [ ] **Cómo va cada sobre en el año.**
 4. [ ] **Lo que ya tiene destino este mes**, en Inicio.
 5. [ ] **Las metas de ahorro.**
