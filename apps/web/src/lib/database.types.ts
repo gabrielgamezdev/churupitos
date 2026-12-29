@@ -982,6 +982,7 @@ export type Database = {
           funded_by: string | null;
           id: string | null;
           last_account_id: string | null;
+          last_description: string | null;
           last_envelope_id: string | null;
           last_operation_id: string | null;
           last_paid_cents: number | null;

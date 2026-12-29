@@ -43,7 +43,8 @@
 
 1. [x] **La comisión propuesta**, en un pago y en una suelta (2026-12-28).
 2. [x] **El selector de cuenta**, en Registrar, al pagar, en Mover y en Cobrar (2026-12-28).
-3. [ ] **Enlazar un gasto con su servicio** al registrar.
+3. [x] **Enlazar un gasto con su servicio** al registrar (2026-12-28): por el concepto de su
+   último pago o por las palabras de su nombre.
 4. [ ] **Las cuotas de una compra juntas**, y agrupar las de antes.
 5. [ ] **Pagar una cuota en partes.**
 6. [ ] **Exportar a CSV.**

@@ -17,6 +17,8 @@ export type LastPayment = {
   envelopeId: string;
   currency: Currency;
   cents: number;
+  // Con qué concepto se registró: Registrar reconoce así otro gasto del mismo servicio.
+  description: string;
 };
 
 export type Service = {
@@ -59,7 +61,7 @@ export const servicesQuery = queryOptions({
     const { data, error } = await supabase
       .from("service_summary")
       .select(
-        "id, name, price_cents, currency, every_months, charge_day, first_month, ended_on, account_id, envelope_id, funded_by, last_operation_id, last_paid_on, last_account_id, last_envelope_id, last_paid_currency, last_paid_cents",
+        "id, name, price_cents, currency, every_months, charge_day, first_month, ended_on, account_id, envelope_id, funded_by, last_operation_id, last_paid_on, last_account_id, last_envelope_id, last_paid_currency, last_paid_cents, last_description",
       )
       .order("name");
     if (error) throw error;
@@ -81,7 +83,8 @@ export const servicesQuery = queryOptions({
         row.last_account_id &&
         row.last_envelope_id &&
         row.last_paid_currency &&
-        row.last_paid_cents !== null
+        row.last_paid_cents !== null &&
+        row.last_description
           ? {
               operationId: row.last_operation_id,
               paidOn: row.last_paid_on,
@@ -89,6 +92,7 @@ export const servicesQuery = queryOptions({
               envelopeId: row.last_envelope_id,
               currency: row.last_paid_currency as Currency,
               cents: row.last_paid_cents,
+              description: row.last_description,
             }
           : null,
     }));

@@ -91,6 +91,7 @@ describe("dónde se paga", () => {
             envelopeId: "b-ultima",
             currency: "USD",
             cents: 1000,
+            description: "Pago anterior",
           },
         }),
       ),

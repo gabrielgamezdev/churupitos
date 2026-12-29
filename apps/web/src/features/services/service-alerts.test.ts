@@ -95,6 +95,7 @@ describe("los avisos de los servicios", () => {
         envelopeId: "internet",
         currency: "VES",
         cents: 2_000_000,
+        description: "Pago anterior",
       },
     });
     const never = service({ id: "b", accountId: "banco", envelopeId: "otro-sobre" });

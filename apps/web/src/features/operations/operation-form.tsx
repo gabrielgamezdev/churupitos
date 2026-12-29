@@ -25,7 +25,7 @@ import {
 } from "@/features/envelopes/queries";
 import { amountInputText, parseAmountInput } from "@/lib/amount-input";
 import { formatMoney, formatRate, type Currency } from "@/lib/money";
-import { addDays, monthOf, today } from "@/lib/months";
+import { addDays, monthName, monthOf, today } from "@/lib/months";
 import { ClosedMonthNotice } from "@/features/months/closed-month-notice";
 import { useMonthLocks } from "@/features/months/queries";
 import { showToast } from "@/lib/toast";
@@ -35,6 +35,9 @@ import { writeErrorMessage } from "@/lib/write-error";
 
 import { conceptSuggestions, type ConceptSuggestion } from "./concept-suggestions";
 import { proposedPaymentFee, usualFees, type UsualFee } from "./fee-proposal";
+import { serviceMonthQuery, servicesQuery } from "@/features/services/queries";
+import { matchingCharge } from "@/features/services/service-match";
+import { Switch } from "@/components/ui/switch";
 import { DayField } from "./day-field";
 import { budgetOrder, envelopeOrder } from "./envelope-order";
 import { KeptFeesNote } from "./kept-fees-note";
@@ -219,7 +222,12 @@ export function OperationForm({
         description: submitted.description.trim(),
         entries,
         debtId: paying?.kind === "debt" ? paying.id : undefined,
-        service: paying?.kind === "service" ? { id: paying.id, month: paying.month } : undefined,
+        service:
+          paying?.kind === "service"
+            ? { id: paying.id, month: paying.month }
+            : linkedService
+              ? { id: linkedService.service.id, month: linkedService.charge.month }
+              : undefined,
       });
       if (rememberFor) rememberAccount(rememberFor, submitted.accountId);
       // Cómo quedó, con los saldos de antes de guardar: los de después aún no llegaron.
@@ -238,13 +246,15 @@ export function OperationForm({
           ? paying.kind === "debt"
             ? "Deuda pagada"
             : "Servicio pagado"
-          : previous
-            ? "Corrección guardada"
-            : submitted.kind === "income"
-              ? "Ingreso guardado"
-              : submitted.isFee
-                ? "Comisión guardada"
-                : "Gasto guardado",
+          : linkedService
+            ? "Servicio pagado"
+            : previous
+              ? "Corrección guardada"
+              : submitted.kind === "income"
+                ? "Ingreso guardado"
+                : submitted.isFee
+                  ? "Comisión guardada"
+                  : "Gasto guardado",
         detail,
         action: { label: "Deshacer", run: undoSavedOperation(operationId, previous) },
       });
@@ -305,6 +315,22 @@ export function OperationForm({
     setValue("isFee", true);
   };
   const standaloneFee = values.kind === "expense" && values.isFee === true;
+
+  // El servicio que paga este gasto, por su concepto (M19): se propone enlazarlo aunque no
+  // se haya entrado por «Pagar», y se puede decir que no. Solo al registrar un gasto nuevo.
+  const linksServices = values.kind === "expense" && !paying && !previous;
+  const services = useQuery({ ...servicesQuery, enabled: linksServices });
+  const serviceCharges = useQuery({
+    ...serviceMonthQuery(monthOf(values.day || today())),
+    enabled: linksServices,
+  });
+  const serviceMatch =
+    linksServices && services.data && serviceCharges.data
+      ? matchingCharge(values.description, services.data, serviceCharges.data)
+      : null;
+  const matchKey = serviceMatch ? `${serviceMatch.service.id}:${serviceMatch.charge.month}` : null;
+  const [declinedLink, setDeclinedLink] = useState<string | null>(null);
+  const linkedService = serviceMatch && declinedLink !== matchKey ? serviceMatch : null;
 
   // La comisión de un pago en Bs, propuesta (M19, D4): el 0,3 % con un mínimo de Bs 14,
   // que sigue al monto mientras no se escriba otra. Solo al agregarla aquí: la de un gasto
@@ -586,6 +612,25 @@ export function OperationForm({
               );
             })}
           </ul>
+        )}
+        {serviceMatch && (
+          // Toda la fila enciende y apaga: el <label> lleva al interruptor.
+          <label
+            htmlFor="link-service"
+            className="flex cursor-pointer items-center justify-between gap-3 rounded-lg bg-surface-raised p-4"
+          >
+            <span className="flex min-w-0 flex-col gap-0.5">
+              <span className="text-body">Es el pago de {serviceMatch.service.name}</span>
+              <span className="text-caption text-ink-muted">
+                El de {monthName(serviceMatch.charge.month)}: queda pagado en Servicios
+              </span>
+            </span>
+            <Switch
+              id="link-service"
+              checked={linkedService !== null}
+              onCheckedChange={(on) => setDeclinedLink(on ? null : matchKey)}
+            />
+          </label>
         )}
       </div>
 

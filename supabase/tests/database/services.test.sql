@@ -8,7 +8,7 @@ create extension if not exists pgtap with schema extensions;
 -- (M12): se quita dentro de la prueba, y el rollback del final la devuelve.
 delete from public.cutover;
 
-select plan(25);
+select plan(26);
 
 select public.reset_imported_data(include_app_data => true);
 
@@ -135,6 +135,12 @@ select results_eq(
   $$ values (1000::bigint, 'USD'::text, '00000000-0000-4000-a000-0000000000a2',
        '00000000-0000-4000-b000-0000000000b2', 1000000::bigint, 'VES'::text, '2026-12-31'::date) $$,
   'se paga en otra moneda sin tocar el precio, y el resumen dice dónde y cuánto fue la última vez'
+);
+select results_eq(
+  $$ select last_description from public.service_summary
+     where id = '00000000-0000-4000-e000-0000000000e1' $$,
+  $$ values ('Streaming'::text) $$,
+  'y con qué concepto se registró ese pago'
 );
 
 -- El gasto manda: corregir su fecha cambia el día del pago.
